@@ -114,7 +114,8 @@ document.addEventListener("DOMContentLoaded", () => {
       num.textContent = d;
       unit.textContent = d === 0 ? "יום הטיפול" : d === 1 ? "יום אחרי הטיפול" : "ימים אחרי הטיפול";
       healRange.setAttribute("aria-valuetext", d === 0 ? "יום הטיפול" : d + " ימים אחרי הטיפול, " + items[on].querySelector("h3").textContent);
-      if (touched) { healRange.classList.remove("hint"); if (mobile()) items[on].scrollIntoView({ block: "nearest", inline: "start", behavior: reduced ? "auto" : "smooth" }); }
+      if (touched) healRange.classList.remove("hint");
+      document.dispatchEvent(new CustomEvent("heal:day", { detail: { d, li: items[on] } }));
     };
     healRange.addEventListener("input", () => setDay(+healRange.value, true));
     items.forEach(li => li.addEventListener("click", () => setDay(+li.dataset.d, true)));
@@ -181,12 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- scroll seasoning ---------- */
   if (hasG && !reduced) {
     gsap.fromTo("[data-drift-num]", { yPercent: 14 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".now", start: "top bottom", end: "bottom bottom", scrub: true } });
-    gsap.from(".six", { yPercent: 30, ease: "none", scrollTrigger: { trigger: ".about", start: "top 60%", end: "bottom bottom", scrub: true } });
-    gsap.fromTo(".about__photo img", { yPercent: -8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(".hb", { opacity: 0, scaleX: -.6, duration: 1.1, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".heal__line", start: "top 80%", once: true } });
-    gsap.from(".stats div", { y: 30, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 85%", once: true } });
-    gsap.from(".calc", { y: 60, opacity: 0, scale: .96, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".calc", start: "top 85%", once: true } });
-    gsap.from(".deck", { y: 80, rotate: RTL_ROT(), opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".wa", start: "top 70%", once: true } });
   }
   function RTL_ROT() { return -6; }
 
@@ -244,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- FAQ: accordion on phone only ---------- */
-  if (mobile()) $$(".faq details").forEach((d, i) => { if (i > 0) d.removeAttribute("open"); });
+  $$(".faq details").forEach((d, i) => { if (i > 0) d.removeAttribute("open"); });
 
   /* ---------- WhatsApp ---------- */
   if (RUTH_WA) { const wa = $("[data-wa]"); wa.href = "https://wa.me/" + RUTH_WA + "?text=" + encodeURIComponent("היי רות, אשמח לשמוע פרטים על איפור קבוע"); wa.target = "_blank"; wa.rel = "noopener"; }
@@ -259,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const err = $("[data-err]", form);
     if (bad.some(([, b]) => b)) { err.hidden = false; (bad.find(([, b]) => b)[0]).focus(); return; }
     err.hidden = true;
-    const data = { name, phone, kind: form.kind.value, minutes: picks.minutes, sensitivity: picks.sens, source: "landing-v5" };
+    const data = { name, phone, kind: form.kind.value, minutes: picks.minutes, sensitivity: picks.sens, source: "landing-v7" };
     try { if (FORM_ENDPOINT) await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); } catch (_) {}
     const ok = $("[data-ok]", form); ok.hidden = false; ok.focus();
   });

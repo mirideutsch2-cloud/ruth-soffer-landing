@@ -116,4 +116,42 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+
+  /* ---------- 5 · healing: one brow carries the days ---------- */
+  const hb = $("[data-heal-brow]"), hh = $("[data-heal-h]"), hp = $("[data-heal-p]");
+  const paintHeal = li => {
+    if (!hb || !li) return;
+    ["--o", "--c", "--b"].forEach(k => hb.style.setProperty(k, li.style.getPropertyValue(k)));
+    const d = +li.dataset.d; hb.classList.toggle("is-peel", d >= 7 && d < 14);
+    if (hh.textContent !== li.querySelector("h3").textContent) {
+      hh.textContent = li.querySelector("h3").textContent; hp.textContent = li.querySelector("p:not(.heal__d)").textContent;
+      if (hasG && !reduced) gsap.fromTo([hh, hp], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .05, ease: "expo.out" });
+    }
+  };
+  document.addEventListener("heal:day", e => paintHeal(e.detail.li));
+  paintHeal($(".heal7__ticks li.is-on") || $(".heal7__ticks li"));
+  if (hb && hasG && !reduced) gsap.fromTo(hb, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", ease: "none", scrollTrigger: { trigger: ".heal7__stage", start: "top 80%", end: "center 55%", scrub: .5 } });
+
+  /* ---------- 6 · process: the rail under the film follows the step ---------- */
+  const stepN = $("[data-step-n]"), rail = $(".process7__rail");
+  if (stepN && rail) new MutationObserver(() => rail.style.setProperty("--sp", (+stepN.textContent / 6).toFixed(4))).observe(stepN, { childList: true, characterData: true, subtree: true });
+
+  /* ---------- reveals that carry an idea (not generic fades) ---------- */
+  if (hasG && !reduced) {
+    // the portrait is uncovered top-down like a page being turned
+    const ph = $(".about7__ph");
+    if (ph) {
+      gsap.fromTo(ph, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "none", scrollTrigger: { trigger: ".about7", start: "top 75%", end: "top 20%", scrub: .5 } });
+      gsap.fromTo(ph.querySelector("img"), { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".about7", start: "top bottom", end: "bottom top", scrub: true } });
+    }
+    // the quote's stroke and the lips are drawn with the hand's direction (right → left)
+    [".quote7__stroke", ".hurt7__lips"].forEach(sel => { const el = $(sel); if (el) gsap.fromTo(el, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "top 45%", scrub: .5 } }); });
+    // real messages arrive one by one
+    $$(".wa7__wall figure").forEach((f, i) => gsap.fromTo(f, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 88%", once: true } }));
+    // the price list is set like type on a press: rule, then the line
+    $$(".price > div").forEach((r, i) => gsap.fromTo(r, { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.1, delay: i * .08, ease: "expo.inOut", scrollTrigger: { trigger: ".price", start: "top 80%", once: true } }));
+    // the last scene: the headline rises out of the gold
+    const ch = $(".contact7 .contact__h");
+    if (ch) gsap.fromTo(ch, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: ".contact7", start: "top 85%", end: "top 35%", scrub: .5 } });
+  }
 });
