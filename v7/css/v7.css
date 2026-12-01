@@ -276,3 +276,111 @@ body.v7{color:var(--ink);font:400 var(--t-body)/1.6 var(--font-body);font-synthe
   .v7 .btn::after{transition:none}
   .v7 .door{transition:none}
 }
+
+/* =====================================================================
+   v7.1 · her notes: no dark colour, the logo gradient leads, more life.
+   Espresso leaves every field and button. Gold gradient = headline, buttons,
+   ribbon, numbers, strokes. Text stays a warm taupe for readability.
+   ===================================================================== */
+:root{
+  --ink:#4A4033;              /* headings that are not gradient — warm taupe, 9:1 on pearl */
+  --ink-2:#655A4B;            /* body — 5.9:1 on pearl */
+  --rule:rgba(143,129,104,.3);
+  --g-logo:linear-gradient(0deg,#DFD5BF 0%,#C9B99C 38%,#8F8168 100%);           /* the logo itself */
+  --g-text:linear-gradient(180deg,#6E6250 0%,#8F8168 55%,#B3A27F 100%);           /* logo order, anchored for type on pearl */
+  --g-btn:linear-gradient(180deg,#9C8B6E 0%,#7A6C55 100%);                         /* white text ≥ 4.5:1 */
+  --g-band:linear-gradient(90deg,#7A6C55 0%,#8F8168 30%,#A39274 50%,#8F8168 70%,#7A6C55 100%);
+  --g-soft:linear-gradient(160deg,#FFFFFF 0%,#F3EBDF 45%,#E4D6BE 100%);
+  --g-cham:linear-gradient(135deg,#EFE6D6 0%,#DFD5BF 45%,#C9B99C 100%);
+}
+.v7 ::selection{background:#DFD5BF;color:#4A4033}
+.v7 :focus-visible{outline-color:#8F8168}
+.v7 .h2{color:var(--ink)}
+.v7 .label{color:#7A6C55}
+
+/* the button: logo gold gradient, white text, no border, no dot */
+.v7 .btn,.v7 .dark .btn,.v7 .hero .btn,.v7 .wash .btn,.v7 .hdr.is-solid .btn,.v7 .mnav .btn{background:var(--g-btn);color:#fff}
+.v7 .btn:hover{background:linear-gradient(180deg,#A8987A 0%,#85775E 100%)}
+.v7 .fab{background:var(--g-btn);box-shadow:0 0 0 2px #fff,0 10px 26px rgba(122,108,85,.35)}
+.v7 .fab svg{fill:#fff}
+.v7 .hdr.is-solid{background:rgba(250,246,243,.96)}
+.v7 .hdr__prog{height:2px;background:var(--g-band)}
+
+/* hero: a warm light from the right, "להתעורר" flows in the logo gold */
+.v7 .hero{background:radial-gradient(70% 90% at 100% 30%,#F3E9DA 0%,rgba(243,233,218,0) 70%),var(--pearl)}
+.v7 .hl--1 .hl__in.gt{color:#8F8168;background-image:var(--gt-gradient,var(--g-text));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-block:.08em;display:block}
+.v7 .hl--2 .hl__in{color:#A39274}
+.v7 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,185,156,0) 55%,rgba(201,185,156,.28) 100%);pointer-events:none}
+
+/* ribbon: the gold band */
+.v7 .ribbon{background:var(--g-band);color:#fff}
+.v7 .ribbon__track{font-weight:400}
+.v7 .ribbon svg{fill:#fff}
+
+/* morning: the light changes with the hour */
+.v7 .story__sky{display:none}
+.v7 .story.is-live .story__sky{display:block;position:absolute;inset:0;z-index:0}
+.v7 .story__sky i{position:absolute;inset:0;opacity:0}
+.v7 .story__sky i:nth-child(1){background:radial-gradient(80% 70% at 15% 20%,#F6E3CF 0%,rgba(246,227,207,0) 70%),linear-gradient(180deg,#FBF5EE 0%,#F4E6D6 100%);opacity:1}   /* 07:10 dawn, peach */
+.v7 .story__sky i:nth-child(2){background:radial-gradient(70% 60% at 85% 10%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#FFFDF9 0%,#F1EADF 100%)}                 /* 09:40 bright day */
+.v7 .story__sky i:nth-child(3){background:radial-gradient(90% 80% at 20% 30%,#EBD9B8 0%,rgba(235,217,184,0) 70%),linear-gradient(180deg,#F3E8D5 0%,#DCC9A6 100%)}               /* Shabbat, candle gold */
+.v7 .story.is-live .story__clock,.v7 .story.is-live .scene{z-index:1}
+.v7 .story__clock .gt{display:inline-block;background-image:var(--gt-gradient,var(--g-text));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:200;padding-block:.05em}
+.v7 .scene__art .ln{stroke:#8F8168;stroke-width:1.7}
+.v7 .scene__art .fl,.v7 .scene__art .fl path{fill:url(#v7gold)}
+.v7 .story__bar{background:rgba(143,129,104,.25)!important}
+.v7 .story__bar i{background:var(--g-band)}
+
+/* calculator: a champagne field, the number in gold */
+.v7 .calc{background:var(--g-cham);color:var(--ink)}
+.v7 .calc__in label{color:var(--ink)}
+.v7 .calc__val{color:var(--ink-2)}
+.v7 .calc__val b{color:var(--ink)}
+.v7 .calc__out{border-inline-start-color:rgba(122,108,85,.35)}
+.v7 .calc__out .calc__h{background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:200;padding-block:.06em}
+.v7 .calc__out p{color:var(--ink-2)}
+.v7 .calc__out p b{color:var(--ink)}
+.v7 .calc__note{color:#6E6250!important}
+.v7 .wedge__base{background:rgba(122,108,85,.28)}
+.v7 .wedge__fill span{background:linear-gradient(270deg,#B3A27F,#7A6C55)}
+.v7 .calc .range::-webkit-slider-thumb{background:#fff;box-shadow:0 0 0 1px #8F8168,0 6px 14px rgba(122,108,85,.35)}
+.v7 .calc .range::-moz-range-thumb{background:#fff;box-shadow:0 0 0 1px #8F8168}
+
+/* the turn: the stroke in the logo gradient */
+.v7 .turn{background:var(--pearl)}
+.v7 .turn__p{color:var(--ink)}
+.v7 .turn__p em{background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.v7 .turn__stroke{fill:url(#v7goldV)}
+
+/* works: gold words, colour blocks behind the feature frames, a living hover */
+.v7 .works{background:linear-gradient(180deg,var(--pearl) 0%,#F6EFE5 100%)}
+.v7 .door:hover .door__w,.v7 .door[aria-pressed="true"] .door__w{background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.v7 .door .door__w{padding-block:.06em}
+.v7 .doors.has-pick .door[aria-pressed="false"]{color:rgba(74,64,51,.35)}
+.v7 .spread{position:relative;z-index:0}
+.v7 .spread .s1::before,.v7 .spread .s6::before{content:"";position:absolute;z-index:-1;background:var(--g-cham)}
+.v7 .spread .s1::before{inset:10% -7% 14% 22%}
+.v7 .spread .s6::before{inset:12% 24% 10% -7%}
+.v7 .spread .ph{background:#EFE6D8}
+.v7 .spread img{transition:filter .6s var(--ease)}
+.v7 .spread figure{cursor:default}
+.v7 .spread figure:hover img{filter:saturate(1.08) brightness(1.03)}
+.v7 .spread figcaption span{background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.v7 .spread figure::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--g-band);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease)}
+.v7 .spread figure:hover::after{transform:scaleX(1)}
+
+@media (max-width:820px){
+  .v7 .spread .s1::before{inset:12% -20px 10% 30%}
+  .v7 .spread .s6::before{inset:12% 30% 10% -20px}
+}
+
+/* hero inset: the second service, a real lips macro crossing the photo edge */
+.v7 .hero__inset{position:absolute;z-index:3;margin:0;inset-inline-end:calc(55vw - 8vw);bottom:clamp(40px,8vh,96px);width:clamp(150px,14vw,240px);aspect-ratio:4/5;overflow:hidden;box-shadow:0 0 0 8px var(--pearl)}
+.v7 .hero__inset img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;display:block}
+.v7 .hero__inset::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;background:var(--g-band)}
+@media (max-width:820px){
+  .v7 .hero__inset{inset-inline-start:auto;inset-inline-end:20px;bottom:auto;top:calc(var(--hdr) + 18px);width:28vw;box-shadow:0 0 0 5px var(--pearl)}
+}
+@media (min-width:821px) and (max-width:1100px){ .v7 .hero__inset{inset-inline-end:calc(52vw - 8vw)} }
+.v7 .hdr__logo{width:172px;height:34px}
+@media (max-width:820px){.v7 .hdr__logo{width:140px;height:28px}}

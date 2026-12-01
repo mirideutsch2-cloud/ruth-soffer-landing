@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- React Bits ports ---------- */
   if (window.RB) {
-    $$("[data-gt]").forEach(el => RB.gradientText(el, { colors: ["#7E7058", "#A8987A", "#C9B99C", "#A8987A"] }));
+    $$("[data-gt]").forEach(el => RB.gradientText(el, { colors: ["#6E6250", "#8F8168", "#BBAA89", "#8F8168"], speed: 6 }));
     $$("[data-sr]").forEach(el => RB.scrollReveal(el, { highlight: el.hasAttribute("data-sr-hl") ? "#8F8168" : "" }));
     $$("[data-count]").forEach(el => RB.countUp(el));
     const track = $("[data-velocity]"); if (track) RB.scrollVelocity(track);

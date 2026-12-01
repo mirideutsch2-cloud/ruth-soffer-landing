@@ -29,7 +29,7 @@
 <!-- ================= HEADER (v7: a quiet editorial bar, no capsule) ================= -->
 <header class="hdr" data-hdr>
   <a class="hdr__logo" href="#top" aria-label="רות סופר · לראש הדף">
-    <img src="assets/logo/name-deep.svg" alt="" width="180" height="34">
+    <img src="assets/logo/name.svg" alt="" width="180" height="34">
   </a>
   <nav class="hdr__nav" aria-label="ניווט ראשי">
     <a href="#works">עבודות</a>
@@ -57,8 +57,9 @@
       <img src="assets/v7/hero-brow.webp" alt="תקריב של גבה בשיטת שערות, עבודה של רות" width="1514" height="1244" fetchpriority="high">
     </picture>
   </figure>
+  <figure class="hero__inset" data-hero-inset><img src="assets/real/l2.jpg" alt="שפתיים מהצד, עבודה של רות" width="1120" height="1400"></figure>
   <h1 class="hero__h" id="h-hero">
-    <span class="hl hl--1"><span class="hl__in" data-wake>להתעורר</span></span>
+    <span class="hl hl--1"><span class="hl__in gt" data-gt data-wake>להתעורר</span></span>
     <span class="hl hl--2"><span class="hl__in">יפה.</span></span>
   </h1>
   <div class="hero__copy">
@@ -85,7 +86,8 @@
 
   <div class="story" data-story>
     <div class="story__stage">
-      <p class="story__clock" aria-hidden="true"><bdi dir="ltr" data-clock>07:10</bdi></p>
+      <div class="story__sky" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="story__clock" aria-hidden="true"><bdi class="gt" dir="ltr" data-gt data-clock>07:10</bdi></p>
       <ol class="story__list">
         <li class="scene" data-time="07:10">
           <svg class="scene__art" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
@@ -489,6 +491,8 @@
 <!-- shared brow path, gold gradient, peel mask -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="v7gold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9B99C"/><stop offset="1" stop-color="#8F8168"/></linearGradient>
+    <linearGradient id="v7goldV" x1="0" y1="1" x2="0" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#C9B99C"/><stop offset=".45" stop-color="#A8987A"/><stop offset="1" stop-color="#7A6C55"/></linearGradient>
     <linearGradient id="browGold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9B99C"/><stop offset=".38" stop-color="#A8987A"/><stop offset="1" stop-color="#8F8168"/></linearGradient>
     <path id="browPath" d="M 2764.6 156.8 C 2759.7 161.9 2753.1 164.2 2743.9 164.2 C 2730.6 164.2 2710.5 159.3 2678.9 148.2 C 2657.0 140.0 2639.9 135.9 2626.7 135.9 C 2617.0 135.9 2607.9 137.5 2600.7 141.2 C 2589.9 146.7 2581.8 153.4 2576.8 158.5 C 2579.5 153.2 2584.6 140.5 2606.5 129.5 C 2615.9 124.9 2627.1 121.9 2640.5 121.9 C 2653.6 121.9 2668.8 124.4 2685.5 129.1 L 2685.6 129.2 C 2692.6 131.5 2699.4 133.9 2705.9 136.1 C 2728.5 144.0 2748.1 150.8 2756.8 150.8 C 2759.2 150.8 2759.8 150.2 2759.8 150.2 C 2760.3 149.7 2760.5 149.1 2760.8 148.3 C 2761.1 147.5 2761.5 146.5 2762.3 145.7 C 2762.6 145.4 2763.4 144.5 2764.8 144.5 C 2765.5 144.5 2766.4 144.7 2767.3 145.6 C 2770.9 149.0 2766.1 155.3 2764.6 156.8"/>
     <filter id="peelNoise" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.6"/></filter>

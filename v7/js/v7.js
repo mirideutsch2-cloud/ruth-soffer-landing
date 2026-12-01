@@ -23,6 +23,17 @@ document.addEventListener("DOMContentLoaded", () => {
       .fromTo(".hero__copy > *", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: "power3.out" }, 1.5);
     // scroll: the photo slowly closes in, the type lifts a touch faster than the page
     gsap.to(img, { scale: 1.08, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    const inset = document.querySelector("[data-hero-inset]");
+    if (inset) {
+      tl.fromTo(inset, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut" }, 1.2)
+        .fromTo(inset.querySelector("img"), { scale: 1.3 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 1.25);
+      gsap.to(inset, { yPercent: -45, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
+    // a breath of life: on a mouse, the photo leans toward the pointer
+    if (matchMedia("(pointer:fine)").matches) {
+      const qx = gsap.quickTo(img, "x", { duration: 1.2, ease: "power3.out" }), qy = gsap.quickTo(img, "y", { duration: 1.2, ease: "power3.out" });
+      document.querySelector(".hero").addEventListener("pointermove", e => { qx((e.clientX / innerWidth - .5) * -24); qy((e.clientY / innerHeight - .5) * -16); });
+    }
     gsap.to(".hero__h", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
   }
 
@@ -30,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const story = $("[data-story]");
   if (story && hasG && !reduced) {
     story.classList.add("is-live");
-    const scenes = $$(".scene", story), clock = $("[data-clock]"), bar = $("[data-story-bar]");
+    const scenes = $$(".scene", story), clock = $("[data-clock]"), bar = $("[data-story-bar]"), sky = $$(".story__sky i", story);
     const n = scenes.length;
     const setOn = i => scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
     setOn(0);
@@ -39,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const lines = $$(".ln", s), fills = $$(".fl", s), text = $$(".h3, p:not(.label)", s);
       const at = i * 1;                     // each scene owns one unit of the timeline
       tl.call(() => { setOn(i); clock.textContent = s.dataset.time; }, null, at + .001);
+      if (i > 0 && sky[i]) tl.fromTo(sky[i], { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.inOut" }, at - .15);
       tl.fromTo(text, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .18, stagger: .04, ease: "power2.out" }, at);
       tl.fromTo(lines, { strokeDashoffset: 1.02 }, { strokeDashoffset: 0, duration: .3, stagger: .035 }, at + .02);
       tl.fromTo(fills, { opacity: 0 }, { opacity: 1, duration: .12 }, at + .42);
