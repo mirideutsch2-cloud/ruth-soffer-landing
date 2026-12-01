@@ -308,3 +308,10 @@
 .v7 .depth__intro{font-weight:200}
 .v7 .door sup,.v7 .spread figcaption b,.v7 .heal7__ticks h3{font-weight:400}
 .v7 .contact7 .picks b,.v7 .form b{font-weight:700}
+
+/* works: the stacked logo, huge and translucent, held on screen while the photos pass over it */
+.v7 .works{position:relative}
+.v7 .works__mark{position:sticky;top:calc(var(--hdr) + 2vh);height:0;z-index:0;pointer-events:none}
+.v7 .works__mark img{display:block;width:min(96vw,1600px);height:auto;margin-inline:auto;opacity:.3}
+.v7 .works>*:not(.works__mark){position:relative;z-index:1}
+@media (max-width:820px){ .v7 .works__mark{top:calc(var(--hdr) + 12svh)} .v7 .works__mark img{width:118vw;margin-inline:-9vw;opacity:.26} }
