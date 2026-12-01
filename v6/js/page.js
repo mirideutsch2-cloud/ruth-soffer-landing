@@ -54,17 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- hero intro ---------- */
-  const heroVid = $(".chip video");
-  if (reduced && heroVid) { heroVid.removeAttribute("autoplay"); heroVid.pause(); }
   if (hasG && !reduced) {
     const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: .15 });
     tl.from(".hl__in", { yPercent: 108, duration: 1.25, stagger: .13 })
-      .from(".chip", { scaleX: 0, transformOrigin: "100% 50%", duration: 1.3 }, "-=.9")
-      .fromTo(".brow", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power2.inOut" }, "-=.8")
-      .from(".hero__copy > *, .hero__facts li", { y: 22, opacity: 0, duration: .8, stagger: .07, ease: "power3.out" }, "-=.7")
-      .from(".hero__top .label", { opacity: 0, duration: .6 }, 0);
+      .from(".hero__copy > *", { y: 22, opacity: 0, duration: .8, stagger: .07, ease: "power3.out" }, "-=.7");
     gsap.to(".hero__h", { yPercent: -14, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".chip", { scaleY: 1.18, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
   }
 
   /* ---------- the morning clock ---------- */
@@ -202,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
     else v.pause();
   }), { rootMargin: "200px 0px" });
   $$("[data-lazy-video]").forEach(v => vio.observe(v));
-  if (heroVid && !reduced) new IntersectionObserver(([e]) => e.isIntersecting ? heroVid.play().catch(() => {}) : heroVid.pause()).observe(heroVid);
 
   /* ---------- scroll seasoning ---------- */
   if (hasG && !reduced) {
