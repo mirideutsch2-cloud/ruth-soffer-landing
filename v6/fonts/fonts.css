@@ -1,0 +1,48 @@
+/* miri-web-design — fonts.css
+   Copy this file + the fonts/ folder into a project (keep relative paths ./<slug>/…).
+   All files are woff2, subset to Hebrew + Latin-1 + punctuation + ₪.  Private licensed fonts — never publish. */
+
+/* ---------- Variable families (wght 100–800) ---------- */
+@font-face{font-family:"Sprinter";src:url("./sprinter/Sprinter-VF.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Discovery";src:url("./discovery/Discovery-VF.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Nostela";src:url("./nostela/Nostela-VF.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Pompei Narrow";src:url("./pompei-narrow/PompeiNarrow-VF.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+
+/* ---------- Static families ---------- */
+@font-face{font-family:"Atletico";src:url("./atletico/Atletico-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hangar";src:url("./hangar/Hangar-ExtraBlack.woff2") format("woff2");font-weight:950;font-display:swap}
+@font-face{font-family:"Michal";src:url("./michal/Michal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* Hebrew-only families: Tanya (serif), Kissufim (soft rounded). Latin must come from a partner. */
+@font-face{font-family:"Tanya";src:url("./tanya/Tanya-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tanya";src:url("./tanya/Tanya-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kissufim";src:url("./kissufim/Kissufim-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kissufim";src:url("./kissufim/Kissufim-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kissufim";src:url("./kissufim/Kissufim-Extrablack.woff2") format("woff2");font-weight:950;font-display:swap}
+
+/* ---------- Size-adjusted fallbacks (prevent layout shift; measured vs Arial, Hebrew-weighted) ---------- */
+@font-face{font-family:"Sprinter Fallback";src:local("Arial");size-adjust:108%;ascent-override:88%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:"Discovery Fallback";src:local("Arial");size-adjust:103%;ascent-override:85%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:"Nostela Fallback";src:local("Arial");size-adjust:160%;ascent-override:59%;descent-override:18%;line-gap-override:0%}
+@font-face{font-family:"Pompei Narrow Fallback";src:local("Arial");size-adjust:96%;ascent-override:120%;descent-override:33%;line-gap-override:0%}
+
+/* ---------- Pair Hebrew-only fonts with a Latin partner (optional Google Fonts link in references/typography.md) ---------- */
+@font-face{font-family:"Accent Serif";src:local("Tanya"),url("./tanya/Tanya-Regular.woff2") format("woff2");unicode-range:U+0590-05FF,U+200E-200F,U+20AA,U+FB1D-FB4F;font-weight:400;font-display:swap}
+/* Latin half of "Accent Serif" falls through to --font-latin-serif (see :root) */
+
+:root{
+  --font-display:  "Nostela","Nostela Fallback","Arial Black",Arial,sans-serif;   /* hero, huge numerals */
+  --font-condensed:"Atletico","Pompei Narrow","Arial Narrow",sans-serif;           /* poster / compact display */
+  --font-headline: "Discovery","Discovery Fallback",Arial,sans-serif;              /* h1–h3 */
+  --font-body:     "Sprinter","Sprinter Fallback",Arial,"Noto Sans Hebrew",system-ui,sans-serif;
+  --font-label:    "Pompei Narrow","Pompei Narrow Fallback",Arial,system-ui,sans-serif; /* nav, tags, captions */
+  --font-serif:    "Tanya","Frank Ruhl Libre","Times New Roman",serif;             /* Hebrew serif accent word */
+  --font-latin-serif:"Cormorant Garamond","Instrument Serif",Georgia,serif;         /* Latin italic accent (if loaded) */
+}
+html{font-family:var(--font-body);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+
+/* ---------- Dan Reisinger (Hafontia/Conson) — added 2026-12-01, Miri's own, cleared for use ---------- */
+@font-face{font-family:"Reisinger Michal";src:url("./reisinger-michal/Reisinger-Michal-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Reisinger Michal";src:url("./reisinger-michal/Reisinger-Michal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Reisinger Michal";src:url("./reisinger-michal/Reisinger-Michal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Reisinger Amir";src:url("./reisinger-amir/Reisinger-Amir-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
