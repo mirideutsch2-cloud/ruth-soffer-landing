@@ -105,16 +105,41 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const li = ticks[i], prev = healCur; healCur = i;
     ticks.forEach((x, k) => x.classList.toggle("is-on", k === i));
     $$(".heal__ph", hs).forEach((x, k) => { x.classList.toggle("is-prev", k === prev); x.classList.toggle("is-on", k === i); });
-    const ring = $(".heal__ring-fg"); if (ring) ring.style.strokeDashoffset = 100 - (i / (ticks.length - 1)) * 100;
+    if (!healPinned()) healRing(i / (ticks.length - 1));
     const day = $(".heal__day"); if (day && prev > -1) { day.classList.remove("is-pop"); void day.offsetWidth; day.classList.add("is-pop"); }
     hs.style.setProperty("--o", li.dataset.o); hs.style.setProperty("--c", li.dataset.c); hs.style.setProperty("--b", li.dataset.b + "px");
     const d = li.querySelector(".ticks__d").textContent.trim(), h = li.querySelector("h3").textContent;
     $("[data-heal-num]").textContent = d;
     $("[data-heal-unit]").textContent = d === "0" ? "יום הטיפול" : (d === "1" ? "יום אחרי · " : "ימים אחרי · ") + h;
   };
-  ticks.forEach((li, i) => li.addEventListener("click", () => paintHeal(i)));
-  if (window.ScrollTrigger) ticks.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom 62%", onToggle: s => s.isActive && paintHeal(i) }));
+  /* ring: thicker fill + a dot riding its head; on desktop the stage is pinned and only the days scroll */
+  const ringFg = $(".heal__ring-fg"), ringHead = $(".heal__ring-head"), pin = $(".heal__pin"), win = $(".heal__win"), list = $("[data-heal]");
+  const pinMQ = matchMedia("(min-width:821px) and (min-height:600px)");
+  function healPinned() { return pinMQ.matches && pin; }
+  function healRing(p) {
+    if (ringFg) ringFg.style.strokeDashoffset = 100 - p * 100;
+    if (ringHead) ringHead.style.transform = "rotate(" + (p * 360) + "deg)";
+  }
+  const healScroll = () => {
+    const on = healPinned();
+    pin && pin.classList.toggle("is-pinned", !!on);
+    if (!on) { if (list) list.style.transform = ""; return; }
+    const r = pin.getBoundingClientRect(), dist = pin.offsetHeight - innerHeight + 96;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, dist)));
+    const f = p * (ticks.length - 1), i0 = Math.floor(f), i1 = Math.min(ticks.length - 1, i0 + 1), t = f - i0;
+    const c = k => ticks[k].offsetTop + ticks[k].offsetHeight / 2;
+    list.style.transform = "translateY(" + (win.clientHeight * 0.42 - (c(i0) + (c(i1) - c(i0)) * t)) + "px)";
+    healRing(p);
+    paintHeal(Math.round(f));
+  };
+  ticks.forEach((li, i) => li.addEventListener("click", () => {
+    if (!healPinned()) return paintHeal(i);
+    const dist = pin.offsetHeight - innerHeight + 96, y = scrollY + pin.getBoundingClientRect().top + dist * i / (ticks.length - 1);
+    window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: "smooth" });
+  }));
+  if (window.ScrollTrigger) ticks.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: "top 67%", end: "bottom 67%", onToggle: s => s.isActive && !healPinned() && paintHeal(i) }));
   paintHeal(0);
+  addEventListener("scroll", healScroll, { passive: true }); addEventListener("resize", healScroll); healScroll();
 
   /* ---------- FAQ: gold accordion, one open at a time ---------- */
   const faq = $("#faq");
