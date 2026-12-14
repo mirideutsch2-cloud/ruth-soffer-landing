@@ -1250,3 +1250,15 @@ html:not(.js) .ft__browwrap{--rv:130}
   .depth__lips{display:block;position:relative;z-index:2;height:var(--lip-h);width:var(--lip-w);margin:calc(-1 * var(--lip-h)) 0 0;margin-inline:-35vw;
     background:var(--gold-deep);-webkit-mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat;mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat;pointer-events:none}
 }
+/* mobile menu sheet: display type, gold hairlines between items, a small arrow, staggered entrance (2026-12-14) */
+.hd__sheet{gap:0;padding:8px 22px;border-radius:24px;transform-origin:50% 0;animation:sheetIn .5s cubic-bezier(.22,1,.36,1)}
+.hd__sheet a{position:relative;min-height:64px;padding:0 2px;border-radius:0;justify-content:space-between;font-family:var(--font-display);font-weight:300;font-size:1.75rem;line-height:1;color:var(--gold-deep);
+  animation:sheetItem .55s cubic-bezier(.22,1,.36,1) both}
+.hd__sheet a+a{border-top:1px solid rgba(176,141,87,.32)}
+.hd__sheet a::after{content:"";width:9px;height:9px;border-inline-start:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.6;margin-inline-end:4px}
+.hd__sheet a:active{background:none;opacity:.6}
+.hd__sheet a:nth-child(1){animation-delay:.06s}.hd__sheet a:nth-child(2){animation-delay:.11s}.hd__sheet a:nth-child(3){animation-delay:.16s}.hd__sheet a:nth-child(4){animation-delay:.21s}.hd__sheet a:nth-child(5){animation-delay:.26s}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sheetItem{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hd__sheet,.hd__sheet a{animation:none}}
+.hd__sheet a::after{border:0;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(-45deg)}
