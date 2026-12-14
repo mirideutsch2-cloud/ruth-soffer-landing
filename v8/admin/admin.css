@@ -16,19 +16,20 @@ body{color:var(--r-ink)!important;-webkit-font-smoothing:antialiased}
 /* ---------- header ---------- */
 [class*="-AppHeader-"]{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(18px);box-shadow:none!important;border-bottom:1px solid var(--r-line)}
 [class*="-AppHeaderNavLink"],[class*="-AppHeaderButton"]{color:var(--r-dim)!important;font-weight:500!important}
-[class*="-AppHeaderNavLink"][class*="buttonActive"],[class*="-AppHeaderNavLink"].active,[class*="-AppHeaderNavLink"]:hover{color:var(--r-gold-deep)!important}
-[class*="-AppHeaderNavLink"] [class*="IconWrapper"] svg path,[class*="-AppHeaderNavLink"] svg{fill:currentColor!important}
+[class*="-AppHeaderNavLink"] *,[class*="-AppHeaderButton"] *{color:inherit!important}
+.header-link-active,[class*="-AppHeaderNavLink"]:hover,[class*="-AppHeaderButton"]:hover{color:var(--r-gold-deep)!important}
+[class*="-AppHeaderNavLink"] svg path,[class*="-AppHeaderButton"] svg path{fill:currentColor!important}
 [class*="-AppHeaderSiteLink"]{color:var(--r-faint)!important}
 
 /* ---------- cards ---------- */
-[class*="-card"]{background:var(--r-paper)!important;border-radius:20px!important;box-shadow:var(--r-shadow)!important;border:1px solid var(--r-line)}
+[class*="-card-card"],[class*="-ListCard"],[class*="-GridCard"]{background:var(--r-paper)!important;border-radius:20px!important;box-shadow:var(--r-shadow)!important;border:1px solid var(--r-line)}
 [class*="cardTopHeading"],[class*="-SidebarHeading"],[class*="-CollectionTopHeading"]{font-family:"Nostela",Arial,sans-serif!important;font-weight:400!important;color:var(--r-ink)!important;letter-spacing:0!important}
 [class*="-CollectionTopHeading"]{font-size:2rem!important}
 [class*="-SidebarHeading"]{font-size:1.6rem!important}
 
 /* ---------- sidebar ---------- */
-[class*="-SidebarNavLink"]{color:var(--r-dim)!important;border-color:transparent!important;border-radius:12px;margin-inline:8px;font-weight:500}
-[class*="-SidebarNavLink"]:hover,[class*="sidebarNavLinkActive"]{background:var(--r-gold-wash)!important;color:var(--r-gold-deep)!important;border-color:var(--r-gold)!important}
+[class*="-SidebarNavLink"]{color:var(--r-dim)!important;background:transparent!important;border-color:transparent!important;border-radius:12px;margin-inline:8px;font-weight:500}
+[class*="-SidebarNavLink"]:hover,.sidebar-active{background:var(--r-gold-wash)!important;color:var(--r-gold-deep)!important;border-color:var(--r-gold)!important}
 [class*="-SidebarNavLink"] svg path{fill:currentColor!important}
 [class*="-SearchInput"]{background:var(--r-bg)!important;border-radius:999px!important;color:var(--r-ink)!important}
 
