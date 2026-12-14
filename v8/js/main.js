@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     if (!fDlg) {
       fDlg = document.createElement("dialog");
       fDlg.className = "fsheet consult--v2";
+      fDlg.setAttribute("data-lenis-prevent", "");
       fDlg.setAttribute("aria-label", "טופס השארת פרטים");
       fDlg.innerHTML = '<button type="button" class="fsheet__x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="fsheet__in"></div>';
       document.body.append(fDlg);
