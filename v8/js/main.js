@@ -13,11 +13,44 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   const WA = window.RUTH_WA_CMS || RUTH_WA;
   if (WA) $$("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("היי רות, אשמח לשמוע פרטים על איפור קבוע"); a.rel = "noopener"; a.target = "_blank"; });
 
+  /* ---------- mobile: every "contact" button opens the form in a sheet instead of scrolling down ---------- */
+  const formMQ = matchMedia("(max-width: 820px)");
+  let fDlg, fHome;
+  function openForm() {
+    const form = $("#lead"); if (!form) return;
+    if (!fDlg) {
+      fDlg = document.createElement("dialog");
+      fDlg.className = "fsheet consult--v2";
+      fDlg.setAttribute("aria-label", "טופס השארת פרטים");
+      fDlg.innerHTML = '<button type="button" class="fsheet__x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="fsheet__in"></div>';
+      document.body.append(fDlg);
+      const done = () => {
+        document.documentElement.classList.remove("has-fsheet");
+        if (fHome && fHome.isConnected) fHome.replaceWith($("#lead"));
+        fHome = null;
+        window.__lenis?.start();
+      };
+      const shut = () => { if (fDlg.open) fDlg.close(); done(); };
+      fDlg.querySelector(".fsheet__x").addEventListener("click", shut);
+      fDlg.addEventListener("click", e => { if (e.target === fDlg) shut(); });
+      fDlg.addEventListener("close", done);
+    }
+    if (window.gsap) { gsap.killTweensOf(form); gsap.set(form, { clearProps: "opacity,transform" }); }
+    fHome = document.createComment("lead");
+    form.replaceWith(fHome);
+    fDlg.querySelector(".fsheet__in").append(form);
+    window.__lenis?.stop();
+    document.documentElement.classList.add("has-fsheet");
+    fDlg.showModal();
+    fDlg.querySelector(".fsheet__in").scrollTop = 0;
+  }
+
   /* ---------- smooth anchors ---------- */
   $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
     const id = a.getAttribute("href"); if (id.length < 2) return;
     const t = document.querySelector(id); if (!t) return;
     e.preventDefault(); closeSheet();
+    if ((id === "#lead" || id === "#consult") && formMQ.matches) { openForm(); return; }
     if (window.__lenis) window.__lenis.scrollTo(t, { offset: id === "#main" ? 0 : -24, duration: 1.2 });
     else t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     if (id === "#lead" || id === "#consult") setTimeout(() => $("#f-name")?.focus({ preventScroll: true }), reduced ? 0 : 1300);

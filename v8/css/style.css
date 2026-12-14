@@ -1262,3 +1262,21 @@ html:not(.js) .ft__browwrap{--rv:130}
 @keyframes sheetItem{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hd__sheet,.hd__sheet a{animation:none}}
 .hd__sheet a::after{border:0;border-top:1.5px solid currentColor;border-left:1.5px solid currentColor;transform:rotate(-45deg)}
+
+/* mobile: the form opens as a bottom sheet (2026-12-14) */
+.fsheet{--on-night:var(--ink);--on-night-dim:var(--ink-dim);--night-line:rgba(138,106,60,.28);color:var(--ink);
+  position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:92svh;padding:0;border:0;border-radius:28px 28px 0 0;background:#FFFDFB;
+  box-shadow:0 -30px 80px -30px rgba(70,40,16,.45);overflow:hidden;display:none}
+.fsheet[open]{display:flex;flex-direction:column;animation:fsheetUp .55s cubic-bezier(.22,1,.36,1)}
+.fsheet::backdrop{background:rgba(46,33,26,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fsheetFade .4s ease}
+.fsheet__in{overflow-y:auto;overscroll-behavior:contain;padding:8px 0 calc(16px + env(safe-area-inset-bottom))}
+.fsheet .form{margin:0;box-shadow:none!important;animation:none!important;translate:none;rotate:none;background:transparent;padding-top:28px}
+.fsheet__x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(176,141,87,.12);color:var(--gold-deep);display:grid;place-items:center;cursor:pointer}
+.fsheet__x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.fsheet::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:rgba(176,141,87,.35)}
+html.has-fsheet .dock,html.has-fsheet .wa{opacity:0;pointer-events:none}
+@keyframes fsheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fsheetFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fsheet[open],.fsheet::backdrop{animation:none}}
+/* the tattoo-section lips in the same light gold as the hero lips */
+.depth__lips{background:linear-gradient(90deg,#80603A 0%,#B08D57 35%,#D9BC86 55%,#A9844E 80%,#80603A 100%)!important;opacity:.42}
