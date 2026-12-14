@@ -88,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const arrow = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const mk = (cls, label, d, step) => { const b = document.createElement("button"); b.type = "button"; b.className = "gal__nav " + cls; b.setAttribute("aria-label", label); b.innerHTML = arrow(d); b.addEventListener("click", () => { const k = ($(".pick input:checked") || {}).value || "brows"; galGo(k, (galIdx[k] || 0) + step, step); }); return b; };
     galFig.append(mk("gal__nav--prev", "התמונה הקודמת", "M9 6l6 6-6 6", -1), mk("gal__nav--next", "התמונה הבאה", "M15 6l-6 6 6 6", 1));
+    const hint = document.createElement("p"); hint.className = "gal__hint"; hint.setAttribute("aria-hidden", "true"); hint.innerHTML = "<i>‹</i>גררי לפני ואחרי<i>›</i>"; galFig.append(hint);
     const cnt = document.createElement("p"); cnt.className = "gal__count"; cnt.setAttribute("aria-live", "polite"); galFig.append(cnt);
     $$(".pick input").forEach(r => r.addEventListener("change", galCount));
   }
