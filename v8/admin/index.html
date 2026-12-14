@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>ניהול תוכן · רות סופר</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Vercel redeploys the site.
+<!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Cloudflare Pages redeploys the site.
      Set REPO below to the GitHub repository ("owner/name"). Sign-in goes through /api/auth and /api/callback (see ADMIN.md). -->
 <script>window.CMS_MANUAL_INIT = true;</script>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 <script>
 const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
 const BRANCH = "main";
-const DIR = "v8/";   // the site lives in this folder of the repo (Vercel Root Directory = v8)
+const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
 
 const pair = [
   { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
@@ -22,9 +24,11 @@ const pair = [
   { name: "after", label: "תמונה אחרי", widget: "image", hint: "כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." }
 ];
 
+CMS.registerPreviewStyle("preview.css");
 CMS.init({
   config: {
     load_config_file: false,
+    logo_url: location.origin + "/assets/logo/name-gold-deep.svg",
     locale: "he",
     backend: { name: "github", repo: REPO, branch: BRANCH, base_url: location.origin, auth_endpoint: "api/auth",
       commit_messages: { update: "עדכון {{collection}}: {{slug}}", uploadMedia: "העלאת תמונה: {{path}}", deleteMedia: "מחיקת תמונה: {{path}}" } },

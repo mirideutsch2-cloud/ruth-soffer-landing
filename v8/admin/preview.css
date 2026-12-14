@@ -1,0 +1,7 @@
+/* the live preview beside the editor, in Ruth's type and colours */
+@font-face{font-family:"Sprinter";src:url("../fonts/sprinter/Sprinter-VF.woff2") format("woff2");font-weight:100 800}
+@font-face{font-family:"Nostela";src:url("../fonts/nostela/Nostela-VF.woff2") format("woff2");font-weight:100 800}
+html,body{background:#FFFFFF;color:#2E211A;font-family:"Sprinter",Arial,sans-serif;line-height:1.6}
+body{padding:24px 32px!important}
+h1,h2,h3,strong{font-family:"Nostela",Arial,sans-serif;font-weight:400;color:#8A6A3C}
+img{max-width:100%;border-radius:16px}
