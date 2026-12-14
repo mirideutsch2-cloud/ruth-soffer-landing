@@ -370,15 +370,15 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
 
     /* מי אני: credential cards rise in turn, then each plays its own moment */
     if ($(".creds")) {
-      gsap.from(".cred", { opacity: 0, y: 48, rotate: i => [-2, 0, 2][i] || 0, duration: 1.1, ease: "expo.out", stagger: .14,
-        scrollTrigger: { trigger: ".creds", start: "top 82%", once: true } });
-      ScrollTrigger.create({ trigger: ".creds", start: "top 72%", once: true, onEnter: () => {
+      gsap.set(".cred", { opacity: 0, y: 48 });
+      ScrollTrigger.create({ trigger: ".creds", start: "top 80%", once: true, onEnter: () => {
+        gsap.to(".cred", { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: .14, clearProps: "transform,opacity" });
         $$(".cred").forEach((c, i) => setTimeout(() => c.classList.add("is-in"), 250 + i * 220));
         const num = $(".cred__num");
         if (num) {
           const o = { v: 0 };
-          gsap.to(o, { v: +num.dataset.to, duration: 1.4, delay: .3, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(o.v)) });
-          gsap.fromTo(num, { scale: .6 }, { scale: 1, duration: 1.4, delay: .3, ease: "elastic.out(1,.55)" });
+          gsap.to(o, { v: +num.dataset.to, duration: 1.4, delay: .9, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(o.v)) });
+          gsap.fromTo(num, { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, transformOrigin: "50% 50%", duration: 1.4, delay: .9, ease: "elastic.out(1,.55)" });
         }
         const path = $(".cred__path"), car = $(".cred__car");
         if (path && car) {
@@ -419,17 +419,19 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     /* voices: each screenshot arrives like a new message: typing dots, then the message pops in */
     const wall = $(".voices__wall");
     if (wall) {
-      const figs = $$("figure", wall), tl = gsap.timeline({ paused: true });
-      figs.forEach((f, i) => {
+      /* each message waits for its own moment in the scroll */
+      $$("figure", wall).forEach(f => {
         f.classList.add("is-wait");
         f.insertAdjacentHTML("beforeend", '<span class="v-typing" aria-hidden="true"><i></i><i></i><i></i></span>');
-        const t = i * .55, dots = $(".v-typing", f), img = $("img", f);
-        tl.fromTo(dots, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)" }, t)
-          .to(dots, { opacity: 0, scale: .5, duration: .2, ease: "power2.in" }, t + .7)
-          .call(() => f.classList.remove("is-wait"), null, t + .78)
-          .fromTo(img, { opacity: 0, y: 22, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .75, ease: "back.out(1.5)", transformOrigin: "100% 100%" }, t + .78);
+        const dots = $(".v-typing", f), img = $("img", f);
+        gsap.set(dots, { opacity: 0 }); gsap.set(img, { opacity: 0 });
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(dots, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)" }, 0)
+          .to(dots, { opacity: 0, scale: .5, duration: .2, ease: "power2.in" }, .75)
+          .call(() => f.classList.remove("is-wait"), null, .85)
+          .fromTo(img, { opacity: 0, y: 22, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .75, ease: "back.out(1.5)", transformOrigin: "100% 100%" }, .85);
+        ScrollTrigger.create({ trigger: f, start: "top 82%", once: true, onEnter: () => tl.play() });
       });
-      ScrollTrigger.create({ trigger: wall, start: "top 78%", once: true, onEnter: () => tl.play() });
     }
 
     ScrollTrigger.refresh();
