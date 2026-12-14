@@ -1015,3 +1015,4 @@ html:not(.js) .ft__browwrap{--rv:130}
 .heal__pin.is-pinned .heal__ring-fg,.heal__pin.is-pinned .heal__ring-head{transition:none}
 @media (max-width:820px){.heal__copy>.heal__win{order:3;margin-top:32px}.heal__pin .heal__win .ticks{margin-top:0}}
 @media (max-width:820px){.heal .ticks li{min-height:30vh}}
+.heal__pin.is-pinned .heal__obj{width:min(100%,calc(100vh - 210px));justify-self:center}
