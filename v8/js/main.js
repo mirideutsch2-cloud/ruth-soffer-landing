@@ -97,6 +97,53 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     r.addEventListener("input", () => { set(r.value); box.classList.add("is-used"); }); set(r.value);
   });
 
+  /* ---------- mobile: morning clock as a slot reel ---------- */
+  const tlBody = $(".layer__body"), tlList = $(".layer__body .tl");
+  if (tlBody && tlList && matchMedia("(max-width: 820px)").matches && !reduced) {
+    const its = $$("li", tlList).map(li => ({ t: li.querySelector(".tl__t").textContent.trim(), b: li.querySelector("b").textContent, p: li.querySelector("p").textContent }));
+    const wrap = document.createElement("div"); wrap.className = "tlx-wrap";
+    wrap.innerHTML = '<div class="tlx"><div class="tlx__clock"><bdi dir="ltr" class="tlx__time"></bdi></div><div class="tlx__reel"><div class="tlx__track"></div></div><div class="tlx__dots" aria-hidden="true"></div></div>';
+    const track = $(".tlx__track", wrap), dots = $(".tlx__dots", wrap), timeEl = $(".tlx__time", wrap), reel = $(".tlx__reel", wrap);
+    its.forEach(x => {
+      const d = document.createElement("div"); d.className = "tlx__it";
+      const bb = document.createElement("b"); bb.textContent = x.b; const pp = document.createElement("p"); pp.textContent = x.p;
+      d.append(bb, pp); track.append(d); dots.append(document.createElement("i"));
+    });
+    tlList.before(wrap); tlBody.classList.add("has-slot");
+    const fit = () => { reel.style.setProperty("--reel-h", "auto"); const h = Math.max(...$$(".tlx__it", wrap).map(e => e.offsetHeight)) + 16; reel.style.setProperty("--reel-h", h + "px"); wrap.style.setProperty("--tlx-h", $(".tlx", wrap).offsetHeight + "px"); };
+    const toMin = t => { const m = /^(\d+):(\d+)$/.exec(t); return m ? +m[1] * 60 + +m[2] : null; };
+    const fmt = v => String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(Math.round(v % 60)).padStart(2, "0");
+    let idx = -1, shown = "";
+    const setTime = txt => { if (txt === shown) return; const wasWord = shown && toMin(shown) === null, isWord = toMin(txt) === null; timeEl.textContent = txt; if (shown && (isWord || wasWord)) { timeEl.classList.remove("is-flip"); void timeEl.offsetWidth; timeEl.classList.add("is-flip"); } shown = txt; };
+    const run = () => {
+      const r = wrap.getBoundingClientRect(), dist = wrap.offsetHeight - $(".tlx", wrap).offsetHeight - 40;
+      const f = Math.min(1, Math.max(0, (-r.top + innerHeight * .25) / Math.max(1, dist))) * (its.length - 1);
+      const k = Math.min(its.length - 1, Math.floor(f + .25));
+      const a = toMin(its[Math.floor(f)].t), nb = its[Math.min(its.length - 1, Math.floor(f) + 1)], bm = toMin(nb.t), t = f - Math.floor(f);
+      if (a !== null && bm !== null) { const q = Math.min(1, Math.max(0, (t - .1) / .65)); setTime(fmt(a + (bm - a) * q)); }
+      else setTime(t > .6 ? nb.t : its[Math.floor(f)].t);
+      if (k !== idx) { idx = k; track.style.transform = "translateY(" + (-k * reel.offsetHeight) + "px)"; track.classList.add("is-spin"); setTimeout(() => track.classList.remove("is-spin"), 450); $$("i", dots).forEach((d, j) => d.classList.toggle("is-on", j === k)); }
+    };
+    fit(); run(); document.fonts && document.fonts.ready.then(() => { fit(); idx = -1; run(); });
+    addEventListener("scroll", run, { passive: true }); addEventListener("resize", () => { fit(); idx = -1; run(); });
+  }
+
+  /* ---------- mobile: "ומה אם..." words rise in ---------- */
+  const turn = $(".turn--wide");
+  if (turn && matchMedia("(max-width: 820px)").matches && !reduced) {
+    let n = 0;
+    const walk = node => Array.from(node.childNodes).forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { frag.append(w); return; } const sp = document.createElement("span"); sp.className = "tw"; sp.style.setProperty("--i", n++); sp.textContent = w; frag.append(sp); });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    walk(turn); turn.removeAttribute("data-reveal"); turn.style.opacity = 1;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { turn.classList.add("is-in"); io.disconnect(); } }), { threshold: .35 });
+    io.observe(turn);
+  }
+
   /* ---------- healing: drag the days ---------- */
   const ticks = $$("[data-heal] li"), hs = $("[data-heal-spec]");
   let healCur = -1;

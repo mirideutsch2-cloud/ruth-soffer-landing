@@ -1058,3 +1058,41 @@ html:not(.js) .ft__browwrap{--rv:130}
   .cred__vis{height:120px}
 }
 @media (prefers-reduced-motion:reduce){.cred__ring-fg,.cred__path,.cred__names span{transition:none}}
+
+/* ===== mobile fixes round 1 (2026-12-14) ===== */
+@media (max-width:600px){
+  :root{--margin:50px}
+  .hd{inset-inline:max(1.5rem,7.5vw)}
+}
+@media (max-width:820px){
+  /* hero: no buttons, the circle sits higher */
+  .hero__act{display:none}
+  .hero__copy{padding-bottom:0}
+  .hero__obj--ruth{margin-top:-6px}
+  /* morning: no rule beside the label */
+  #morning .layer__head .mod::before{display:none}
+  /* morning: one moment at a time; the clock rolls, the text flips like a slot reel */
+  .layer__body.has-slot .tl{display:none}
+  .tlx-wrap{position:relative;height:calc(var(--tlx-h,320px) + 170vh);margin-bottom:28px}
+  .tlx{position:sticky;top:max(calc(var(--hd-h,64px) + 28px),calc(50svh - var(--tlx-h,320px) / 2));display:grid;gap:16px;padding:26px 0 8px}
+  .tlx__clock{font-family:var(--font-display);font-weight:200;font-size:clamp(3.6rem,18vw,5rem);line-height:1;color:var(--gold-deep);font-variant-numeric:tabular-nums;perspective:600px}
+  .tlx__time{display:inline-block;transform-origin:50% 50%}
+  .tlx__time.is-flip{animation:tlxFlip .7s cubic-bezier(.34,1.4,.64,1)}
+  @keyframes tlxFlip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg);opacity:.2}55%{transform:rotateX(-90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+  .tlx__reel{position:relative;overflow:hidden;height:var(--reel-h,150px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+  .tlx__track{transition:transform .8s cubic-bezier(.34,1.45,.64,1),filter .8s}
+  .tlx__track.is-spin{filter:blur(1.5px)}
+  .tlx__it{height:var(--reel-h,150px);display:flex;flex-direction:column;justify-content:center}
+  .tlx__it b{display:block;font-size:var(--fs-lead);font-weight:700;margin-bottom:6px}
+  .tlx__it p{margin:0;color:var(--ink-dim)}
+  .tlx__dots{display:flex;gap:8px}
+  .tlx__dots i{width:28px;height:3px;border-radius:3px;background:rgba(176,141,87,.25);transition:background .4s}
+  .tlx__dots i.is-on{background:var(--gold-deep)}
+  /* "ומה אם...": words rise in one by one */
+  .turn--wide{opacity:1!important;filter:none!important;transform:none!important}
+  .turn--wide .tw{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);filter:blur(6px);transition:opacity .7s var(--ease-out),transform .9s cubic-bezier(.22,1,.36,1),filter .7s var(--ease-out);transition-delay:calc(var(--i) * 70ms)}
+  .turn--wide.is-in .tw{opacity:1;transform:none;filter:none}
+  .turn--wide em .tw{background:linear-gradient(90deg,var(--gold-deep),var(--gold-deep)) no-repeat 100% 100%/0 2px;transition-property:opacity,transform,filter,background-size}
+  .turn--wide.is-in em .tw{background-size:100% 2px}
+}
+@media (max-width:600px){.calc .num{flex-direction:column;align-items:flex-start;gap:8px}.calc .num__c{max-width:none}}
