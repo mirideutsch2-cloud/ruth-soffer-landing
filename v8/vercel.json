@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/:path*", "destination": "https://ruth-soffer.pages.dev/:path*", "permanent": true }
+  ]
+}

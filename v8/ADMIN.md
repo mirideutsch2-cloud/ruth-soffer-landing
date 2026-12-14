@@ -1,6 +1,6 @@
-# פאנל הניהול של רות (Decap CMS על Vercel)
+# פאנל הניהול של רות (Decap CMS על Cloudflare Pages)
 
-הפאנל נמצא בכתובת `/admin`. כל שמירה בו נכנסת כ־commit למאגר בגיטהאב, ו־Vercel מעלה את האתר מחדש תוך כדקה.
+הפאנל נמצא בכתובת `/admin`. כל שמירה בו נכנסת כ־commit למאגר בגיטהאב, ו־Cloudflare מעלה את האתר מחדש תוך כדקה.
 
 ## מה אפשר לערוך
 - **תמונות לפני / אחרי**: הגלריה של גבות ושל שפתיים (`content/works.json`). התמונות שמעלים נשמרות ב־`assets/uploads`.
@@ -13,18 +13,22 @@
 
 ## הגדרה חד־פעמית (בערך 10 דקות)
 1. שימו לב: המאגר ציבורי, ולכן גם קבצי הפונטים (ברישיון) גלויים בו.
-2. המאגר הוא `mirideutsch2-cloud/ruth-soffer-landing` והאתר יושב בתיקייה `v8`. ב־Vercel: Project ← Settings ← General ← Root Directory = `v8`.
+2. המאגר הוא `mirideutsch2-cloud/ruth-soffer-landing` והאתר יושב בתיקייה `v8`. ב־Cloudflare: Workers & Pages ← ruth-soffer ← Settings ← Build ← Root directory = `v8`.
 3. בגיטהאב: Settings ← Developer settings ← OAuth Apps ← New OAuth App
-   - Homepage URL: הכתובת של האתר ב־Vercel, למשל `https://ruth-soffer.vercel.app`
-   - Authorization callback URL: אותה כתובת עם `/api/callback`, למשל `https://ruth-soffer.vercel.app/api/callback`
+   - Homepage URL: `https://ruth-soffer.pages.dev`
+   - Authorization callback URL: `https://ruth-soffer.pages.dev/api/callback`
    - אחרי השמירה העתיקו את ה־Client ID, וצרו Client secret.
-4. ב־Vercel: Project ← Settings ← Environment Variables. הוסיפו:
+4. ב־Cloudflare: Workers & Pages ← ruth-soffer ← Settings ← Variables and Secrets. הוסיפו (את הסוד כ־Secret):
    - `GITHUB_CLIENT_ID`
    - `GITHUB_CLIENT_SECRET`
 
-   אחר כך עשו Redeploy.
+   אחר כך: Deployments ← Retry deployment.
 5. רות צריכה חשבון גיטהאב עם הרשאת כתיבה למאגר: Settings ← Collaborators ← Add people.
 6. נכנסים ל־`https://<האתר>/admin` ← Login with GitHub.
 
 ## אם עוברים לדומיין משלכם
 מעדכנים את שתי הכתובות ב־OAuth App של גיטהאב לדומיין החדש.
+
+
+## Vercel
+הכתובת הישנה `ruth-soffer-landing-v8.vercel.app` מפנה עכשיו לכל עמוד המקביל ב־Cloudflare (`vercel.json`).
