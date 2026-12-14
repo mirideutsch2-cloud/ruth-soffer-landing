@@ -126,3 +126,9 @@ a[data-testid="site"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 [class*="-SidebarNavLink"]{display:flex!important;align-items:center;gap:12px;margin:0!important;padding:12px 14px!important;border:0!important;border-radius:14px!important;font-size:1rem!important;font-weight:500!important;color:var(--r-dim)!important;transition:background .2s,color .2s}
 [class*="-SidebarNavLink"]:hover{background:rgba(46,33,26,.04)!important;color:var(--r-ink)!important}
 .sidebar-active,.sidebar-active:hover{background:var(--r-gold-wash)!important;color:var(--r-gold-deep)!important;font-weight:600!important}
+[class*="-LoginButton-"]{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;min-width:240px;height:48px;padding:0 28px!important;font-size:1rem!important}
+[class*="-LoginButtonIcon"]{position:static!important;width:20px!important;height:20px!important;margin:0!important;color:#fff!important}
+[class*="-LoginButtonIcon"] svg{width:20px!important;height:20px!important}
+[class*="-LoginButtonIcon"] svg path{fill:#fff!important}
+[class*="-GoBackButtonStyle"]{color:var(--r-faint)!important;font-size:.95rem!important}
+[class*="-GoBackButtonStyle"]:hover{color:var(--r-gold-deep)!important}
