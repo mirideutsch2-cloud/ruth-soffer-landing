@@ -1119,3 +1119,5 @@ html:not(.js) .ft__browwrap{--rv:130}
   .gal__count b{color:var(--gold-deep)}
 }
 @media (prefers-reduced-motion:reduce){.gal__nav{animation:none!important}}
+/* mobile: hero colour runs straight into the strip; smaller headline + lead (2026-12-14) */
+@media (max-width:820px){.hero{padding-bottom:0}.hero .hero__card{border-end-start-radius:0;border-end-end-radius:0}.hero:has(.hero__obj--ruth)+.layer{padding-top:0}.hero .hero__title{font-size:clamp(2.7rem,13.4vw,5.6rem)}.hero .hero__lead{font-size:1.125rem}}
