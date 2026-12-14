@@ -1016,3 +1016,45 @@ html:not(.js) .ft__browwrap{--rv:130}
 @media (max-width:820px){.heal__copy>.heal__win{order:3;margin-top:32px}.heal__pin .heal__win .ticks{margin-top:0}}
 @media (max-width:820px){.heal .ticks li{min-height:30vh}}
 .heal__pin.is-pinned .heal__obj{width:min(100%,calc(100vh - 210px));justify-self:center}
+
+/* מי אני: story + three animated credential cards (2026-12-14) */
+.mag__story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);align-items:start;max-width:1120px;margin-inline:auto;padding-top:clamp(32px,3.4vw,48px);border-top:1px solid rgba(176,141,87,.35)}
+.mag__hello{font-family:var(--font-display);font-weight:300;font-size:clamp(1.6rem,1rem + 1.6vw,2.4rem);line-height:1.2;color:var(--ink);margin:0;max-width:22ch}
+.mag__paras{display:grid;gap:14px}
+.mag__paras p{color:var(--ink-dim);max-width:46ch;margin:0}
+.creds{list-style:none;margin:clamp(40px,4.6vw,72px) auto 0;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.cred{position:relative;display:grid;align-content:start;gap:4px;padding:clamp(20px,2vw,28px);border-radius:var(--r-lg);background:#fff;border:1px solid rgba(176,141,87,.22);box-shadow:0 18px 36px rgba(46,33,26,.06);transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out)}
+.cred:hover{transform:translateY(-6px);box-shadow:0 26px 48px rgba(46,33,26,.1)}
+.cred__vis{position:relative;height:clamp(120px,11vw,150px);margin-bottom:clamp(12px,1.4vw,18px);display:grid;place-items:center}
+.cred__t{font-size:var(--fs-h3);font-family:var(--font-display);font-weight:400;line-height:1.1}
+.cred__s{font-size:var(--fs-micro);color:var(--ink-dim)}
+.cred__ring{position:absolute;height:100%;width:auto;aspect-ratio:1;transform:rotate(-90deg);overflow:visible}
+.cred__ring circle{fill:none}
+.cred__ring-bg{stroke:rgba(176,141,87,.18);stroke-width:2}
+.cred__ring-fg{stroke:var(--gold-deep);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1) .15s}
+.cred.is-in .cred__ring-fg{stroke-dashoffset:0}
+.cred__num{position:relative;font-family:var(--font-display);font-weight:200;font-size:clamp(3.4rem,2rem + 3.4vw,5.6rem);line-height:1;color:var(--gold-deep)}
+.cred__names{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px}
+.cred__names span{padding:8px 16px;border-radius:var(--r-pill);border:1px solid rgba(176,141,87,.45);font-weight:600;font-size:var(--fs-micro);color:var(--ink);background:#fff;opacity:0;transform:translateY(14px) scale(.92);transition:opacity .5s var(--ease-out),transform .7s cubic-bezier(.34,1.56,.64,1)}
+.cred__names span:first-child{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff}
+.cred__names span:last-child{border-style:dashed;color:var(--ink-dim)}
+.cred.is-in .cred__names span{opacity:1;transform:none}
+.cred.is-in .cred__names span:nth-child(2){transition-delay:.15s}
+.cred.is-in .cred__names span:nth-child(3){transition-delay:.3s}
+.cred.is-in .cred__names span:nth-child(4){transition-delay:.45s}
+.cred__route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cred__route path{fill:none;stroke-linecap:round}
+.cred__path-bg{stroke:rgba(176,141,87,.3);stroke-width:2;stroke-dasharray:2 6}
+.cred__path{stroke:var(--gold-deep);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) .2s}
+.cred.is-in .cred__path{stroke-dashoffset:0}
+.cred__pin{fill:#fff;stroke:var(--gold-deep);stroke-width:2.5}
+.cred__car{fill:var(--gold-deep)}
+.cred__place{position:absolute;font-size:var(--fs-micro);font-weight:600;color:var(--ink)}
+.cred__place--a{right:2%;bottom:4%}
+.cred__place--b{left:4%;top:0}
+@media (max-width:820px){
+  .mag__story{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .creds{grid-template-columns:minmax(0,1fr)}
+  .cred__vis{height:120px}
+}
+@media (prefers-reduced-motion:reduce){.cred__ring-fg,.cred__path,.cred__names span{transition:none}}

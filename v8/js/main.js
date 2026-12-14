@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   }));
 
   /* ---------- motion (seasoning only) ---------- */
-  if (!hasGsap || reduced) { $$(".swipe,.ft__browwrap").forEach(s => s.style.setProperty("--rv", 130)); $$(".depth--v2").forEach(s => s.classList.add("is-in")); $$(".cs__line li").forEach(li => li.classList.add("is-lit")); return; }
+  if (!hasGsap || reduced) { $$(".swipe,.ft__browwrap").forEach(s => s.style.setProperty("--rv", 130)); $$(".depth--v2").forEach(s => s.classList.add("is-in")); $$(".cs__line li").forEach(li => li.classList.add("is-lit")); $$(".cred").forEach(c => c.classList.add("is-in")); return; }
 
   document.fonts.ready.then(() => {
     const st = { p: 0 }, fig = $$(".hero__obj").find(f => f.offsetParent) || $(".hero__obj");
@@ -278,7 +278,8 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     /* small labels, columns, lists and images arrive softly */
     ScrollTrigger.batch(".mod", { start: "top 92%", once: true,
       onEnter: els => gsap.from(els, { opacity: 0, y: 14, duration: .8, ease: "power3.out", stagger: .08 }) });
-    ScrollTrigger.batch(".mag__col,.facts li,.qa__i,.sens,.price>div,.ft__acts,.ft__grid>*", { start: "top 90%", once: true,
+    const faqPin = matchMedia("(min-width: 821px) and (min-height: 600px)").matches && $("#faq");
+    ScrollTrigger.batch(".mag__col,.facts li," + (faqPin ? ".hurt .qa__i," : ".qa__i,") + ".sens,.price>div,.ft__acts,.ft__grid>*", { start: "top 90%", once: true,
       onEnter: els => gsap.from(els, { opacity: 0, y: 28, duration: .9, ease: "expo.out", stagger: .07 }) });
     ScrollTrigger.batch(".spec--small,.path__film .spec", { start: "top 88%", once: true,
       onEnter: els => gsap.from(els, { opacity: 0, scale: .82, rotate: -4, duration: 1.2, ease: "expo.out", stagger: .1 }) });
@@ -291,6 +292,37 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       gsap.to(o, { v: n, duration: 1.6, ease: "power3.out", onUpdate: () => (b.textContent = "₪" + Math.round(o.v).toLocaleString("en-US")),
         scrollTrigger: { trigger: b, start: "top 88%", once: true } });
     });
+
+    /* FAQ (desktop): the section holds still while it reveals, then lets the page move on */
+    if (faqPin) {
+      const fq = $("#faq"), img = $(".spec--small", fq), items = $$(".qa__i", fq);
+      const ftl = gsap.timeline({ defaults: { ease: "none" },
+        scrollTrigger: { trigger: fq, start: "top top", end: "+=110%", pin: true, scrub: .8, anticipatePin: 1 } });
+      if (img) ftl.fromTo(img, { clipPath: "circle(0% at 50% 50%)", scale: 1.25 }, { clipPath: "circle(50% at 50% 50%)", scale: 1, duration: .35 }, 0);
+      ftl.fromTo($(".faq__more", fq), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .2, stagger: .2 }, .05)
+         .fromTo(items, { opacity: 0, y: 46, x: -30 }, { opacity: 1, y: 0, x: 0, duration: .3, stagger: .07 }, .15)
+         .to({}, { duration: .1 });
+    }
+
+    /* מי אני: credential cards rise in turn, then each plays its own moment */
+    if ($(".creds")) {
+      gsap.from(".cred", { opacity: 0, y: 48, rotate: i => [-2, 0, 2][i] || 0, duration: 1.1, ease: "expo.out", stagger: .14,
+        scrollTrigger: { trigger: ".creds", start: "top 82%", once: true } });
+      ScrollTrigger.create({ trigger: ".creds", start: "top 72%", once: true, onEnter: () => {
+        $$(".cred").forEach((c, i) => setTimeout(() => c.classList.add("is-in"), 250 + i * 220));
+        const num = $(".cred__num");
+        if (num) {
+          const o = { v: 0 };
+          gsap.to(o, { v: +num.dataset.to, duration: 1.4, delay: .3, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(o.v)) });
+          gsap.fromTo(num, { scale: .6 }, { scale: 1, duration: 1.4, delay: .3, ease: "elastic.out(1,.55)" });
+        }
+        const path = $(".cred__path"), car = $(".cred__car");
+        if (path && car) {
+          const L = path.getTotalLength(), o = { t: 0 };
+          gsap.to(o, { t: 1, duration: 1.8, delay: .9, ease: "power2.inOut", onUpdate: () => { const pt = path.getPointAtLength(o.t * L); car.setAttribute("cx", pt.x); car.setAttribute("cy", pt.y); } });
+        }
+      } });
+    }
 
     /* מי אני: the name opens out from behind the portrait */
     if ($(".mag__mast")) {
