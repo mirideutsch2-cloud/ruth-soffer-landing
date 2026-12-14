@@ -1178,3 +1178,49 @@ html:not(.js) .ft__browwrap{--rv:130}
   .voices .mod::before,#voices .mod::before,.hurt .mod::before{display:none}
 }
 .cred__cup .cred__num{font-size:34px}
+
+/* mobile: PMU vs tattoo — solid pink, no white waves; the section ends on the lips line art and is cut along it (2026-12-14) */
+@media (max-width:820px){
+  .depth.depth--v2{background:#F4E1D7;padding-bottom:0;
+    -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--lip-h) + 2px) no-repeat,url(../assets/img/lips-edge.png) center bottom/var(--lip-w) var(--lip-h) no-repeat;
+            mask:linear-gradient(#000,#000) top/100% calc(100% - var(--lip-h) + 2px) no-repeat,url(../assets/img/lips-edge.png) center bottom/var(--lip-w) var(--lip-h) no-repeat;
+    --lip-w:170vw;--lip-h:calc(170vw * 310 / 1672)}
+  .depth--v2 .depth__lips{display:block;height:var(--lip-h);margin-top:clamp(40px,10vw,64px);margin-inline:calc(50% - 85vw);width:var(--lip-w);
+    background:var(--gold-deep);-webkit-mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat;mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat}
+  .depth .mod::before,.faq .mod::before{display:none}
+}
+.depth__lips{display:none}
+
+/* mobile: the invitation headline gets its own screen (2026-12-14) */
+@media (max-width:820px){
+  .consult--v2 .cs__head{min-height:calc(100svh - var(--hd-h,64px));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin-bottom:0}
+  .consult--v2 .consult__lead{margin-inline:auto}
+  .consult--v2 .cs__h{opacity:1!important;filter:none!important;transform:none!important}
+  .cs__ln{display:block;overflow:hidden;padding-bottom:.08em}
+  .consult--v2 .cs__h:has(.cs__ln){background:none;color:inherit}
+  .cs__ln>span{display:block;background:linear-gradient(170deg,#C7A56E 0%,#A9844E 50%,#80603A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+/* mobile: 45 sits between the text and its note; the 4 steps become a vertical line that fills on scroll (2026-12-14) */
+@media (max-width:820px){
+  .consult--v2 .now.now--v2{display:flex;flex-direction:column}
+  .consult--v2 .now--v2>div{display:contents}
+  .consult--v2 .now--v2 h3{order:1}
+  .consult--v2 .now--v2>div>p:not(.now__note){order:2}
+  .consult--v2 .now--v2 .now__n{order:3;margin:18px 0 6px}
+  .consult--v2 .now--v2 .now__note{order:4}
+  .consult--v2 .cs__line{order:5;display:block;margin-top:32px}
+  .consult--v2 .cs__line::before,.consult--v2 .cs__line::after{display:block;top:8px;bottom:14px;height:auto;width:1px;inset-inline-start:6px}
+  .consult--v2 .cs__line::after{width:2px;inset-inline-start:5.5px;transform:scaleY(var(--cs));transform-origin:top;background:linear-gradient(to bottom,#D9BC86,#A9844E)}
+  .consult--v2 .cs__line li{padding:0 0 26px;padding-inline-start:30px;font-size:1.0625rem}
+  .consult--v2 .cs__line li:last-child{padding-bottom:0}
+  .consult--v2 .cs__line li::before{top:4px}
+}
+/* mobile: the form floats — a slow bob with a breathing shadow (2026-12-14) */
+@media (max-width:820px){
+  .consult--v2 .form{animation:formFloat 6s ease-in-out infinite}
+}
+@keyframes formFloat{
+  0%,100%{translate:0 0;rotate:0deg;box-shadow:0 50px 100px -50px rgba(70,40,16,.4),0 0 0 1px rgba(176,141,87,.22)}
+  50%{translate:0 -14px;rotate:-.6deg;box-shadow:0 70px 110px -48px rgba(70,40,16,.32),0 0 0 1px rgba(176,141,87,.22)}
+}
+@media (prefers-reduced-motion:reduce){.consult--v2 .form{animation:none}}

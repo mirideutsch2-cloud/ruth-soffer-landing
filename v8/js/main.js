@@ -399,6 +399,23 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     /* PMU vs tattoo: the needle drops in */
     if (dp) ScrollTrigger.create({ trigger: ".skin", start: "top 75%", once: true, onEnter: () => dp.classList.add("is-in") });
 
+    /* mobile: "הגיע הזמן להתחדש" is its own screen and rises softly; then the "event soon" card follows */
+    const csHead = $(".consult--v2 .cs__head");
+    if (csHead && matchMedia("(max-width: 820px)").matches) {
+      const h = $(".cs__h", csHead);
+      h.removeAttribute("data-reveal");
+      h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map(t => `<span class="cs__ln"><span>${t}</span></span>`).join("");
+      const parts = [$(".mod", csHead), ...$$(".cs__ln > span", csHead), $(".consult__lead", csHead), $(".consult__area", csHead)].filter(Boolean);
+      gsap.set(parts, { opacity: 0 });
+      const htl = gsap.timeline({ paused: true })
+        .fromTo(parts[0], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, ease: "power2.out" }, 0)
+        .fromTo($$(".cs__ln > span", csHead), { opacity: 0, yPercent: 110, filter: "blur(8px)" }, { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 1.4, ease: "expo.out", stagger: .22 }, .2)
+        .fromTo([$(".consult__lead", csHead), $(".consult__area", csHead)], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: .15 }, .9);
+      ScrollTrigger.create({ trigger: csHead, start: "top 65%", once: true, onEnter: () => htl.play() });
+      gsap.from(".consult--v2 .now", { y: 70, opacity: 0, duration: 1.3, ease: "expo.out",
+        scrollTrigger: { trigger: ".consult--v2 .now", start: "top 82%", once: true } });
+    }
+
     /* the invitation: the form card rises, 45 counts up, the line runs to "the event" */
     gsap.from(".consult--v2 .form", { y: 80, opacity: 0, rotateX: 8, transformPerspective: 1200, transformOrigin: "50% 100%", duration: 1.3, ease: "expo.out",
       scrollTrigger: { trigger: ".cs__grid", start: "top 80%", once: true } });
