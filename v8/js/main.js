@@ -72,6 +72,25 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     else { before.removeAttribute("src"); before.hidden = true; empty.hidden = false; }
     const cap = $(`[data-cap-out=${box.dataset.cmp}]`); if (cap) cap.textContent = item.cap;
   };
+  const galIdx = {};
+  const galCount = () => { const c = $(".gal__count"), k = ($(".pick input:checked") || {}).value || "brows", l = W[k] || []; if (c) c.innerHTML = '<bdi dir="ltr"><b>' + ((galIdx[k] || 0) + 1) + "</b> / " + l.length + "</bdi>"; };
+  const galGo = (kind, i, dir) => {
+    const list = W[kind], box = $(`[data-cmp=${kind}]`); if (!list || !list.length || !box) return;
+    i = (i + list.length) % list.length; galIdx[kind] = i;
+    const p = $(`.ans__p[data-a=${kind}]`); if (p) $$(".th", p).forEach((x, k) => x.classList.toggle("is-on", k === i));
+    const item = list[i];
+    if (hasGsap && !reduced) gsap.to(box, { opacity: .2, x: dir ? dir * 24 : 0, duration: .2, onComplete: () => { showPair(box, item); gsap.fromTo(box, { x: dir ? -dir * 24 : 0 }, { opacity: 1, x: 0, duration: .5, ease: "power2.out", clearProps: "opacity,transform" }); } });
+    else showPair(box, item);
+    galCount();
+  };
+  const galFig = $("#works .diag__obj");
+  if (galFig) {
+    const arrow = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const mk = (cls, label, d, step) => { const b = document.createElement("button"); b.type = "button"; b.className = "gal__nav " + cls; b.setAttribute("aria-label", label); b.innerHTML = arrow(d); b.addEventListener("click", () => { const k = ($(".pick input:checked") || {}).value || "brows"; galGo(k, (galIdx[k] || 0) + step, step); }); return b; };
+    galFig.append(mk("gal__nav--prev", "התמונה הקודמת", "M9 6l6 6-6 6", -1), mk("gal__nav--next", "התמונה הבאה", "M15 6l-6 6 6 6", 1));
+    const cnt = document.createElement("p"); cnt.className = "gal__count"; cnt.setAttribute("aria-live", "polite"); galFig.append(cnt);
+    $$(".pick input").forEach(r => r.addEventListener("change", galCount));
+  }
   $$(".ans__p").forEach(p => {
     const kind = p.dataset.a, box = $(`[data-cmp=${kind}]`), list = W[kind], wrap = $(".thumbs", p);
     if (!box) return;
@@ -81,16 +100,13 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
         const b = document.createElement("button");
         b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap);
         const im = document.createElement("img"); im.src = item.after; im.alt = ""; im.loading = "lazy"; b.append(im);
-        b.addEventListener("click", () => {
-          $$(".th", wrap).forEach(x => x.classList.toggle("is-on", x === b));
-          if (hasGsap && !reduced) gsap.to(box, { opacity: .2, duration: .2, onComplete: () => { showPair(box, item); gsap.to(box, { opacity: 1, duration: .5, ease: "power2.out", clearProps: "opacity" }); } });
-          else showPair(box, item);
-        });
+        b.addEventListener("click", () => galGo(kind, i));
         wrap.append(b);
       });
       showPair(box, list[0]);
     }
   });
+  galCount();
   $$(".cmp").forEach(box => {
     const r = $(".cmp__range", box);
     const set = v => box.style.setProperty("--p", v + "%");
@@ -321,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
         scrollTrigger: { trigger: ba, start: "top 85%", end: "center 45%", scrub: 1 } });
     }
     gsap.to(".swipe", { "--rv": 130, duration: 3.2, ease: "sine.inOut",
-      scrollTrigger: { trigger: ".swipe", start: "top 85%", once: true } });
+      scrollTrigger: { trigger: ".swipe", start: matchMedia("(max-width: 820px)").matches ? "top 62%" : "top 85%", once: true } });
     /* small labels, columns, lists and images arrive softly */
     ScrollTrigger.batch(".mod", { start: "top 92%", once: true,
       onEnter: els => gsap.from(els, { opacity: 0, y: 14, duration: .8, ease: "power3.out", stagger: .08 }) });
