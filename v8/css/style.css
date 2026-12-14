@@ -1242,3 +1242,11 @@ html:not(.js) .ft__browwrap{--rv:130}
 @media (max-width:820px){.ft--v2 .ft__nav{width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:0 18px}}
 .cred__cup .cred__num{font-size:38px;transform-box:fill-box;transform-origin:center}
 @media (max-width:820px){.path .mod::before{display:none}}
+
+/* mobile: the pink ends on the TOP of the upper lip; the full line art sits over the cut (2026-12-14) */
+@media (max-width:820px){
+  :root{--lip-w:170vw;--lip-h:calc(170vw * 310 / 1672)}
+  .depth.depth--v2{padding-bottom:calc(clamp(40px,10vw,64px) + var(--lip-h))}
+  .depth__lips{display:block;position:relative;z-index:2;height:var(--lip-h);width:var(--lip-w);margin:calc(-1 * var(--lip-h)) 0 0;margin-inline:-35vw;
+    background:var(--gold-deep);-webkit-mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat;mask:url(../assets/img/lips-line.png) center/100% 100% no-repeat;pointer-events:none}
+}
