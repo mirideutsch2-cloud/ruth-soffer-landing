@@ -1,0 +1,323 @@
+/* רות סופר — landing v8 (on the "עור" clinic structure). Runs after gsap-boot.js.
+   Progressive: the page is complete without it (CSS :has drives the works chooser). */
+const RUTH_WA = "";   // e.g. "9725XXXXXXXX" — until Ruth confirms, WhatsApp links scroll to the form
+/* waits for the admin-panel content (js/cms.js) to be applied, then runs */
+document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise.resolve()).then(() => {
+  const root = document.documentElement;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (!hasGsap) root.classList.remove("js");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---------- WhatsApp ---------- */
+  const WA = window.RUTH_WA_CMS || RUTH_WA;
+  if (WA) $$("[data-wa]").forEach(a => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("היי רות, אשמח לשמוע פרטים על איפור קבוע"); a.rel = "noopener"; a.target = "_blank"; });
+
+  /* ---------- smooth anchors ---------- */
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href"); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return;
+    e.preventDefault(); closeSheet();
+    if (window.__lenis) window.__lenis.scrollTo(t, { offset: id === "#main" ? 0 : -24, duration: 1.2 });
+    else t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    if (id === "#lead" || id === "#consult") setTimeout(() => $("#f-name")?.focus({ preventScroll: true }), reduced ? 0 : 1300);
+  }));
+
+  /* ---------- header: hide on scroll down, scrollspy, mobile sheet ---------- */
+  const hd = $(".hd"), menuBtn = $(".hd__menu"), sheet = $("#hd-sheet");
+  function closeSheet() { if (!sheet.hidden) { sheet.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } }
+  menuBtn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    hd.classList.toggle("is-hidden", y > 240 && y > lastY + 4 && sheet.hidden);
+    if (y < lastY - 4 || y < 240) hd.classList.remove("is-hidden");
+    lastY = y;
+  }, { passive: true });
+  const links = $$(".hd__links a");
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(l => l.classList.toggle("is-on", l.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["works", "healing", "ruth", "path", "faq"].forEach(id => { const s = document.getElementById(id); s && spy.observe(s); });
+
+  /* ---------- mobile dock steps aside at the form ---------- */
+  const dock = $(".dock"), form = $("#lead");
+  new IntersectionObserver(([en]) => dock.classList.toggle("is-away", en.isIntersecting), { threshold: 0.15 }).observe(form);
+
+  /* ---------- morning calculator ---------- */
+  const mins = $("[data-mins]");
+  const paintMins = () => {
+    const m = +mins.value, h = Math.round(m * 365 / 60);
+    $("[data-hours]").textContent = h;
+    $("[data-days]").textContent = (h / 24).toFixed(1).replace(/\.0$/, "");
+    $("[data-mins-out]").textContent = m;
+    mins.setAttribute("aria-valuetext", m + " דקות");
+    mins.style.setProperty("--fill", ((m - mins.min) / (mins.max - mins.min) * 100) + "%");
+  };
+  mins.addEventListener("input", paintMins); paintMins();
+
+  /* ---------- works chooser: kind → form preselect; thumbnails → big specimen ---------- */
+  const kindFor = v => $(`#lead input[name=kind][value=${v}]`);
+  $$(".pick input").forEach(r => r.addEventListener("change", () => { const t = kindFor(r.value); if (t) t.checked = true; }));
+  $$("[data-pick]").forEach(a => a.addEventListener("click", () => { const t = kindFor(a.dataset.pick); if (t) t.checked = true; }));
+  /* works: thumbnails → a before/after pair in the big circle; drag to compare.
+     Data lives in js/works-data.js (window.RUTH_WORKS). */
+  const W = window.RUTH_WORKS || {};
+  const showPair = (box, item) => {
+    const after = $("[data-after]", box), before = $("[data-before]", box), empty = $("[data-before-empty]", box);
+    after.src = item.after; after.alt = "אחרי: " + item.cap;
+    if (item.before) { before.src = item.before; before.alt = "לפני: " + item.cap; before.hidden = false; empty.hidden = true; }
+    else { before.removeAttribute("src"); before.hidden = true; empty.hidden = false; }
+    const cap = $(`[data-cap-out=${box.dataset.cmp}]`); if (cap) cap.textContent = item.cap;
+  };
+  $$(".ans__p").forEach(p => {
+    const kind = p.dataset.a, box = $(`[data-cmp=${kind}]`), list = W[kind], wrap = $(".thumbs", p);
+    if (!box) return;
+    if (list && list.length && wrap) {
+      wrap.innerHTML = "";
+      list.forEach((item, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap);
+        const im = document.createElement("img"); im.src = item.after; im.alt = ""; im.loading = "lazy"; b.append(im);
+        b.addEventListener("click", () => {
+          $$(".th", wrap).forEach(x => x.classList.toggle("is-on", x === b));
+          if (hasGsap && !reduced) gsap.to(box, { opacity: .2, duration: .2, onComplete: () => { showPair(box, item); gsap.to(box, { opacity: 1, duration: .5, ease: "power2.out", clearProps: "opacity" }); } });
+          else showPair(box, item);
+        });
+        wrap.append(b);
+      });
+      showPair(box, list[0]);
+    }
+  });
+  $$(".cmp").forEach(box => {
+    const r = $(".cmp__range", box);
+    const set = v => box.style.setProperty("--p", v + "%");
+    r.addEventListener("input", () => { set(r.value); box.classList.add("is-used"); }); set(r.value);
+  });
+
+  /* ---------- healing: drag the days ---------- */
+  const ticks = $$("[data-heal] li"), hs = $("[data-heal-spec]");
+  let healCur = -1;
+  const paintHeal = i => {
+    if (i === healCur) return;
+    const li = ticks[i], prev = healCur; healCur = i;
+    ticks.forEach((x, k) => x.classList.toggle("is-on", k === i));
+    $$(".heal__ph", hs).forEach((x, k) => { x.classList.toggle("is-prev", k === prev); x.classList.toggle("is-on", k === i); });
+    const ring = $(".heal__ring-fg"); if (ring) ring.style.strokeDashoffset = 100 - (i / (ticks.length - 1)) * 100;
+    const day = $(".heal__day"); if (day && prev > -1) { day.classList.remove("is-pop"); void day.offsetWidth; day.classList.add("is-pop"); }
+    hs.style.setProperty("--o", li.dataset.o); hs.style.setProperty("--c", li.dataset.c); hs.style.setProperty("--b", li.dataset.b + "px");
+    const d = li.querySelector(".ticks__d").textContent.trim(), h = li.querySelector("h3").textContent;
+    $("[data-heal-num]").textContent = d;
+    $("[data-heal-unit]").textContent = d === "0" ? "יום הטיפול" : (d === "1" ? "יום אחרי · " : "ימים אחרי · ") + h;
+  };
+  ticks.forEach((li, i) => li.addEventListener("click", () => paintHeal(i)));
+  if (window.ScrollTrigger) ticks.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom 62%", onToggle: s => s.isActive && paintHeal(i) }));
+  paintHeal(0);
+
+  /* ---------- FAQ: gold accordion, one open at a time ---------- */
+  const faq = $("#faq");
+  if (faq) {
+    const qs = $$(".qa__i", faq);
+    const setQ = (it, on) => { it.classList.toggle("is-open", on); $("button", it).setAttribute("aria-expanded", String(on)); };
+    qs.forEach(it => $("button", it).addEventListener("click", () => {
+      const on = !it.classList.contains("is-open");
+      qs.forEach(x => setQ(x, false)); setQ(it, on);
+    }));
+  }
+
+  /* ---------- does it hurt ---------- */
+  const SENS = {
+    low: "יש לקוחות שמרגישות נינוחות מאוד ואפילו נרדמות במהלך הטיפול.",
+    mid: "התחושה משתנה מאישה לאישה. חשוב לי שתרגישי בנוח ושתדעי מה קורה בכל שלב.",
+    high: "במהלך הטיפול ניתן להיעזר בחומרי אלחוש מתאימים, בהתאם לצורך ולהנחיות הבטיחות. נתקדם בקצב שמתאים לך."
+  };
+  const sensOut = $("[data-sens-out]");
+  $$("[data-sens-v]").forEach(b => b.addEventListener("click", () => {
+    $$("[data-sens-v]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    sensOut.textContent = SENS[b.dataset.sensV];
+    if (hasGsap && !reduced) gsap.fromTo(sensOut, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "expo.out" });
+  }));
+
+  /* ---------- hero seal: text set on a circle, read right-to-left (counter-clockwise) ---------- */
+  $$("[data-seal]").forEach(ring => {
+    const chars = [...ring.dataset.seal], step = 360 / chars.length;
+    chars.forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch; s.style.setProperty("--a", (-i * step) + "deg"); ring.append(s); });
+  });
+
+  /* ---------- lazy film ---------- */
+  $$("[data-lazy-video]").forEach(v => new IntersectionObserver(([en], o) => {
+    if (!en.isIntersecting) return; o.disconnect();
+    v.src = v.dataset.src; if (!reduced) v.play().catch(() => {});
+  }, { rootMargin: "200px" }).observe(v));
+
+  /* ---------- form (draft: no backend) → thank-you page ---------- */
+  const err = (id, on) => { $("#" + id).hidden = !on; };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#f-name"), phone = $("#f-phone"), ok = $("#f-ok");
+    const digits = phone.value.replace(/\D/g, "");
+    const vName = name.value.trim().length > 1, vPhone = /^0\d{8,9}$/.test(digits) || /^972\d{8,9}$/.test(digits), vOk = ok.checked;
+    name.setAttribute("aria-invalid", String(!vName)); err("e-name", !vName);
+    phone.setAttribute("aria-invalid", String(!vPhone)); err("e-phone", !vPhone);
+    err("e-ok", !vOk);
+    if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vOk) return ok.focus();
+    /* draft: no backend yet. Keep the first name and the treatment for the thank-you page (this tab only, never in the URL) */
+    try {
+      sessionStorage.setItem("ruthLeadName", name.value.trim().split(/\s+/)[0]);
+      sessionStorage.setItem("ruthLeadKind", ($("input[name=kind]:checked", form) || {}).value || "");
+    } catch (_) {}
+    const go = $(".form__go", form); go.disabled = true; go.textContent = "שולחת…";
+    setTimeout(() => (location.href = "thanks.html"), reduced ? 0 : 450);
+  });
+
+  /* ---------- the process: one continuous path 1→2→3, turning down and back 4→5→6.
+     The gold line runs along it and each stop lights up when the line arrives. ---------- */
+  const stepsEl = $(".steps");
+  if (stepsEl) {
+    const lis = $$(".steps__i", stepsEl), animate = hasGsap && !reduced;
+    stepsEl.insertAdjacentHTML("afterbegin", '<svg class="steps__path" aria-hidden="true"><path class="steps__bg"/><path class="steps__fg"/></svg>');
+    const bgP = $(".steps__bg", stepsEl), fgP = $(".steps__fg", stepsEl);
+    let stops = [], total = 0, reached = animate ? -1 : lis.length - 1;
+    const build = () => {
+      const box = stepsEl.getBoundingClientRect(), wide = matchMedia("(min-width: 821px)").matches;
+      const pts = lis.map(li => { const r = $(".steps__n", li).getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
+      const segs = [`M${pts[0][0]} ${pts[0][1]}`];
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        if (wide && Math.abs(x1 - x0) < 4 && y1 > y0 + 4) {
+          const xl = Math.min(x0, 0) - Math.min(56, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--margin")) * .45 || 40);
+          const r = Math.min(48, (y1 - y0) / 2);
+          segs.push(`L${xl + r} ${y0} Q${xl} ${y0} ${xl} ${y0 + r} L${xl} ${y1 - r} Q${xl} ${y1} ${xl + r} ${y1} L${x1} ${y1}`);
+        } else segs.push(`L${x1} ${y1}`);
+      }
+      stops = segs.map((_, i) => { fgP.setAttribute("d", segs.slice(0, i + 1).join(" ")); return i ? fgP.getTotalLength() : 0; });
+      const d = segs.join(" ");
+      fgP.setAttribute("d", d); bgP.setAttribute("d", d);
+      total = fgP.getTotalLength();
+      fgP.style.strokeDasharray = total;
+      fgP.style.strokeDashoffset = reached < 0 ? total : total - stops[reached];
+    };
+    const light = k => { lis[k].classList.add("is-on", "is-hit"); };
+    if (!animate) lis.forEach((li, k) => light(k));
+    build();
+    document.fonts.ready.then(build);
+    addEventListener("resize", () => requestAnimationFrame(build));
+    if (animate) {
+      ScrollTrigger.addEventListener("refresh", build);
+      const reach = i => {
+        if (i <= reached) return;
+        const from = reached, a = from < 0 ? 0 : stops[from], span = Math.max(1, stops[i] - a), dur = Math.min(1.6, .55 + span / 900);
+        reached = i;
+        gsap.to(fgP, { strokeDashoffset: total - stops[i], duration: dur, ease: "power1.inOut", overwrite: true });
+        for (let k = from + 1; k <= i; k++) gsap.delayedCall(dur * (stops[k] - a) / span, () => light(k));
+      };
+      lis.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: "top 82%", once: true, onEnter: () => reach(i) }));
+    }
+  }
+
+  /* ---------- PMU vs tattoo: switch the comparison and the needle depth ---------- */
+  const dp = $(".depth--v2");
+  if (dp) $$(".dp__b", dp).forEach(b => b.addEventListener("click", () => {
+    dp.dataset.mode = b.dataset.mode;
+    $$(".dp__b", dp).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+
+  /* ---------- motion (seasoning only) ---------- */
+  if (!hasGsap || reduced) { $$(".swipe,.ft__browwrap").forEach(s => s.style.setProperty("--rv", 130)); $$(".depth--v2").forEach(s => s.classList.add("is-in")); $$(".cs__line li").forEach(li => li.classList.add("is-lit")); return; }
+
+  document.fonts.ready.then(() => {
+    const st = { p: 0 }, fig = $$(".hero__obj").find(f => f.offsetParent) || $(".hero__obj");
+    const split = !!$(".spec--split", fig);
+    const setP = () => fig.style.setProperty("--p", st.p.toFixed(4));
+    const tl = gsap.timeline({ delay: .25 })
+      .from($(".spec", fig), { scale: .94, opacity: 0, duration: 1.2, ease: "expo.out" });
+    if (split) tl.fromTo(st, { p: 0 }, { p: .55, duration: 1.6, ease: "expo.out", onUpdate: setP }, "<.2");
+    tl.from($(".hero__proof", fig), { opacity: 0, y: 12, duration: .6, ease: "power3.out" }, "<.6");
+    if (split) tl.add(() => {
+        gsap.to(st, { p: 1, ease: "none", onUpdate: setP,
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom 30%", scrub: 1 } });
+      });
+    if (matchMedia("(min-width: 821px)").matches) gsap.to(fig, { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
+
+    /* morning: the beam crosses the illustration while the story turns */
+    const ba = $(".ba");
+    if (ba) {
+      const o = { p: 0 }, setBa = () => ba.style.setProperty("--p", o.p.toFixed(4)); setBa();
+      gsap.to(o, { p: 1, ease: "none", onUpdate: setBa,
+        scrollTrigger: { trigger: ba, start: "top 85%", end: "center 45%", scrub: 1 } });
+    }
+    gsap.to(".swipe", { "--rv": 130, duration: 3.2, ease: "sine.inOut",
+      scrollTrigger: { trigger: ".swipe", start: "top 85%", once: true } });
+    /* small labels, columns, lists and images arrive softly */
+    ScrollTrigger.batch(".mod", { start: "top 92%", once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, y: 14, duration: .8, ease: "power3.out", stagger: .08 }) });
+    ScrollTrigger.batch(".mag__col,.facts li,.qa__i,.sens,.price>div,.ft__acts,.ft__grid>*", { start: "top 90%", once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, y: 28, duration: .9, ease: "expo.out", stagger: .07 }) });
+    ScrollTrigger.batch(".spec--small,.path__film .spec", { start: "top 88%", once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, scale: .82, rotate: -4, duration: 1.2, ease: "expo.out", stagger: .1 }) });
+
+    /* price: the number counts up */
+    $$(".price dt bdi").forEach(b => {
+      const txt = b.textContent, n = parseFloat(txt.replace(/[^\d.]/g, ""));
+      if (!/^₪[\d,]+$/.test(txt)) return;
+      const o = { v: 0 };
+      gsap.to(o, { v: n, duration: 1.6, ease: "power3.out", onUpdate: () => (b.textContent = "₪" + Math.round(o.v).toLocaleString("en-US")),
+        scrollTrigger: { trigger: b, start: "top 88%", once: true } });
+    });
+
+    /* מי אני: the name opens out from behind the portrait */
+    if ($(".mag__mast")) {
+      const mtl = gsap.timeline({ scrollTrigger: { trigger: ".mag__mast", start: "top 85%", end: "center 45%", scrub: 1 } });
+      mtl.fromTo(".mag__w--a", { x: -140, opacity: .15 }, { x: 0, opacity: 1, ease: "none" }, 0)
+         .fromTo(".mag__w--b", { x: 140, opacity: .15 }, { x: 0, opacity: 1, ease: "none" }, 0)
+         .fromTo(".mag__plate", { scale: .9 }, { scale: 1, ease: "none" }, 0);
+    }
+
+    /* PMU vs tattoo: the needle drops in */
+    if (dp) ScrollTrigger.create({ trigger: ".skin", start: "top 75%", once: true, onEnter: () => dp.classList.add("is-in") });
+
+    /* the invitation: the form card rises, 45 counts up, the line runs to "the event" */
+    gsap.from(".consult--v2 .form", { y: 80, opacity: 0, rotateX: 8, transformPerspective: 1200, transformOrigin: "50% 100%", duration: 1.3, ease: "expo.out",
+      scrollTrigger: { trigger: ".cs__grid", start: "top 80%", once: true } });
+    const c45 = $("[data-count]");
+    if (c45) { const o = { v: 0 }, to = +c45.dataset.count;
+      gsap.to(o, { v: to, duration: 1.8, ease: "power2.out", onUpdate: () => (c45.textContent = Math.round(o.v)), scrollTrigger: { trigger: c45, start: "top 85%", once: true } }); }
+    const csl = $(".cs__line");
+    if (csl) {
+      const lis = $$("li", csl), ctl = gsap.timeline({ paused: true });
+      ctl.fromTo(csl, { "--cs": 0 }, { "--cs": 1, duration: 2.2, ease: "power1.inOut" }, 0);
+      lis.forEach((li, i) => ctl.call(() => li.classList.add("is-lit"), null, i * (2.2 / (lis.length - 1))));
+      ScrollTrigger.create({ trigger: csl, start: "top 85%", once: true, onEnter: () => ctl.play() });
+    }
+    gsap.from(".ft__big", { y: 50, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".ft--v2", start: "top 80%", once: true } });
+
+    gsap.to(".ft__browwrap", { "--rv": 130, duration: 2.6, ease: "sine.inOut", scrollTrigger: { trigger: ".ft--v2", start: "top 85%", once: true } });
+    gsap.from(".diag__obj .spec", { scale: .9, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".diag", start: "top 60%", once: true } });
+    /* voices: each screenshot arrives like a new message: typing dots, then the message pops in */
+    const wall = $(".voices__wall");
+    if (wall) {
+      const figs = $$("figure", wall), tl = gsap.timeline({ paused: true });
+      figs.forEach((f, i) => {
+        f.classList.add("is-wait");
+        f.insertAdjacentHTML("beforeend", '<span class="v-typing" aria-hidden="true"><i></i><i></i><i></i></span>');
+        const t = i * .55, dots = $(".v-typing", f), img = $("img", f);
+        tl.fromTo(dots, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.2)" }, t)
+          .to(dots, { opacity: 0, scale: .5, duration: .2, ease: "power2.in" }, t + .7)
+          .call(() => f.classList.remove("is-wait"), null, t + .78)
+          .fromTo(img, { opacity: 0, y: 22, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .75, ease: "back.out(1.5)", transformOrigin: "100% 100%" }, t + .78);
+      });
+      ScrollTrigger.create({ trigger: wall, start: "top 78%", once: true, onEnter: () => tl.play() });
+    }
+
+    ScrollTrigger.refresh();
+    /* the page height changes after load (late images, video): measure the triggers again whenever it does */
+    let lastH = document.body.scrollHeight, rto;
+    new ResizeObserver(() => {
+      const hh = document.body.scrollHeight;
+      if (Math.abs(hh - lastH) < 3) return;
+      lastH = hh; clearTimeout(rto); rto = setTimeout(() => ScrollTrigger.refresh(), 200);
+    }).observe(document.body);
+  });
+}));

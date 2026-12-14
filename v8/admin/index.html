@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול תוכן · רות סופר</title>
+</head>
+<body>
+<!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Vercel redeploys the site.
+     Set REPO below to the GitHub repository ("owner/name"). Sign-in goes through /api/auth and /api/callback (see ADMIN.md). -->
+<script>window.CMS_MANUAL_INIT = true;</script>
+<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
+const BRANCH = "main";
+const DIR = "v8/";   // the site lives in this folder of the repo (Vercel Root Directory = v8)
+
+const pair = [
+  { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
+  { name: "before", label: "תמונה לפני", widget: "image", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה" },
+  { name: "after", label: "תמונה אחרי", widget: "image" }
+];
+
+CMS.init({
+  config: {
+    load_config_file: false,
+    locale: "he",
+    backend: { name: "github", repo: REPO, branch: BRANCH, base_url: location.origin, auth_endpoint: "api/auth",
+      commit_messages: { update: "עדכון {{collection}}: {{slug}}", uploadMedia: "העלאת תמונה: {{path}}", deleteMedia: "מחיקת תמונה: {{path}}" } },
+    site_url: location.origin,
+    display_url: location.origin,
+    media_folder: DIR + "assets/uploads",
+    public_folder: "assets/uploads",
+    collections: [
+      {
+        name: "works", label: "תמונות לפני / אחרי",
+        files: [{
+          name: "works", label: "גלריית העבודות", file: DIR + "content/works.json",
+          fields: [
+            { name: "brows", label: "גבות", label_singular: "זוג תמונות", widget: "list", summary: "{{fields.cap}}", fields: pair },
+            { name: "lips", label: "שפתיים", label_singular: "זוג תמונות", widget: "list", summary: "{{fields.cap}}", fields: pair }
+          ]
+        }]
+      },
+      {
+        name: "site", label: "תוכן האתר",
+        files: [{
+          name: "site", label: "טקסטים ופרטים", file: DIR + "content/site.json",
+          fields: [
+            { name: "settings", label: "פרטים כלליים", widget: "object", fields: [
+              { name: "whatsapp", label: "מספר וואטסאפ", widget: "string", required: false, hint: "למשל 050-1234567. כל כפתורי הוואטסאפ באתר יפתחו שיחה למספר הזה" },
+              { name: "price", label: "מחיר לטיפול (בלי ₪)", widget: "string", hint: "למשל 1,800. מתעדכן בכל המקומות באתר" }
+            ]},
+            { name: "hero", label: "פתיחת הדף", widget: "object", fields: [
+              { name: "lead", label: "משפט הפתיחה", widget: "text" },
+              { name: "lead_strong", label: "הסיום המודגש", widget: "string" }
+            ]},
+            { name: "faq", label: "שאלות נפוצות", label_singular: "שאלה", widget: "list", summary: "{{fields.q}}", fields: [
+              { name: "q", label: "שאלה", widget: "string" },
+              { name: "a", label: "תשובה", widget: "text" }
+            ]},
+            { name: "voices", label: "צילומי מסך מוואטסאפ", label_singular: "צילום מסך", widget: "list", summary: "{{fields.alt}}", fields: [
+              { name: "image", label: "צילום מסך", widget: "image" },
+              { name: "alt", label: "תיאור קצר (לנגישות)", widget: "string", required: false }
+            ]}
+          ]
+        }]
+      }
+    ]
+  }
+});
+</script>
+</body>
+</html>

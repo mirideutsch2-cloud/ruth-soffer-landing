@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>רות סופר · איפור קבוע לגבות ולשפתיים · ירושלים ומעלות</title>
+<meta name="description" content="איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא, אצל רות סופר. ירושלים (קריית משה) ומעלות. 2 מפגשים כלולים במחיר.">
+<meta name="robots" content="noindex"><!-- טיוטה: להסיר לפני עלייה לאוויר -->
+<meta name="theme-color" content="#F6F2EC">
+<link rel="preload" href="fonts/nostela/Nostela-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sprinter/Sprinter-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script defer src="js/gsap-boot.js"></script>
+<script defer src="js/works-data.js"></script>
+<script defer src="js/cms.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+  <radialGradient id="g-skin" cx="68%" cy="30%" r="85%">
+    <stop offset="0" stop-color="#FCEEE4"/><stop offset=".45" stop-color="#F3D8C6"/><stop offset=".85" stop-color="#E4BCA2"/><stop offset="1" stop-color="#D6A88C"/>
+  </radialGradient>
+  <radialGradient id="g-glow" cx="70%" cy="26%" r="60%">
+    <stop offset="0" stop-color="#FFF6EE" stop-opacity=".75"/><stop offset=".35" stop-color="#FFE7D6" stop-opacity=".28"/><stop offset="1" stop-color="#FFE7D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="g-vign" cx="50%" cy="50%" r="50%">
+    <stop offset=".62" stop-color="#3A1E12" stop-opacity="0"/><stop offset="1" stop-color="#5A3624" stop-opacity=".16"/>
+  </radialGradient>
+  <filter id="f-pores" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/>
+    <feDiffuseLighting in="n" surfaceScale="2.6" diffuseConstant="1.12" lighting-color="#FFFFFF" result="d"><feDistantLight azimuth="232" elevation="52"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+    <feComposite in="m" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="f-relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="n"/>
+    <feDiffuseLighting in="n" surfaceScale="2.2" diffuseConstant="1.05" lighting-color="#FFFFFF" result="d"><feDistantLight azimuth="232" elevation="62"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+    <feComposite in="m" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="f-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5.5"/></filter>
+  <filter id="f-crease" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  
+
+  <symbol id="sk-base" viewBox="0 0 600 600">
+    <rect width="600" height="600" fill="url(#g-skin)" filter="url(#f-relief)"/>
+    <rect width="600" height="600" fill="url(#g-skin)" filter="url(#f-pores)" opacity=".8" style="mix-blend-mode:multiply"/>
+    <g fill="none" stroke="#7A4632" stroke-opacity=".1" stroke-width="2" filter="url(#f-crease)"><path d="M58 86C178 61 398 112 518 87"/>
+<path d="M47 139C167 112 381 167 501 137"/>
+<path d="M51 185C171 205 371 166 491 175"/>
+<path d="M115 240C235 245 434 236 554 238"/>
+<path d="M46 308C166 295 423 320 543 298"/>
+<path d="M77 342C197 323 418 362 538 345"/>
+<path d="M85 405C205 379 386 431 506 392"/>
+<path d="M122 448C242 437 371 459 491 451"/>
+<path d="M76 505C196 517 415 493 535 498"/></g>
+  </symbol>
+  
+  
+  
+  <symbol id="sk-glow" viewBox="0 0 600 600"><rect width="600" height="600" fill="url(#g-glow)"/></symbol>
+  <symbol id="sk-vign" viewBox="0 0 600 600"><rect width="600" height="600" fill="url(#g-vign)"/></symbol>
+</defs>
+</svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+  <linearGradient id="g-lip" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9A6B55"/><stop offset=".5" stop-color="#7E5443"/><stop offset="1" stop-color="#633F32"/>
+  </linearGradient>
+  <filter id="f-lip" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".0035 .06" numOctaves="3" seed="5" result="streak"/>
+    <feDisplacementMap in="SourceGraphic" in2="streak" scale="26" xChannelSelector="R" yChannelSelector="G" result="ragged"/>
+    <feDiffuseLighting in="streak" surfaceScale="1.3" diffuseConstant="1.08" lighting-color="#FFFFFF" result="ridges"><feDistantLight azimuth="250" elevation="60"/></feDiffuseLighting>
+    <feComposite in="ridges" in2="ragged" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/>
+    <feComposite in="lit" in2="ragged" operator="in"/>
+  </filter>
+  <linearGradient id="g-goldline" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#B48C4A" stop-opacity="0"/><stop offset=".12" stop-color="#C69E5A"/><stop offset=".45" stop-color="#EBD192"/><stop offset=".7" stop-color="#C69E5A"/><stop offset="1" stop-color="#9C7A47"/>
+  </linearGradient>
+  <symbol id="sw-stroke" viewBox="0 0 1600 420" preserveAspectRatio="none">
+    <path d="M1580 196 C1320 160 1020 150 730 176 C490 198 290 232 70 270 C58 273 58 279 74 278 C300 254 500 228 736 206 C1010 182 1300 188 1580 212 Z" fill="url(#g-goldline)"/>
+  </symbol>
+  <path id="browPath" d="M 2764.6 156.8 C 2759.7 161.9 2753.1 164.2 2743.9 164.2 C 2730.6 164.2 2710.5 159.3 2678.9 148.2 C 2657.0 140.0 2639.9 135.9 2626.7 135.9 C 2617.0 135.9 2607.9 137.5 2600.7 141.2 C 2589.9 146.7 2581.8 153.4 2576.8 158.5 C 2579.5 153.2 2584.6 140.5 2606.5 129.5 C 2615.9 124.9 2627.1 121.9 2640.5 121.9 C 2653.6 121.9 2668.8 124.4 2685.5 129.1 L 2685.6 129.2 C 2692.6 131.5 2699.4 133.9 2705.9 136.1 C 2728.5 144.0 2748.1 150.8 2756.8 150.8 C 2759.2 150.8 2759.8 150.2 2759.8 150.2 C 2760.3 149.7 2760.5 149.1 2760.8 148.3 C 2761.1 147.5 2761.5 146.5 2762.3 145.7 C 2762.6 145.4 2763.4 144.5 2764.8 144.5 C 2765.5 144.5 2766.4 144.7 2767.3 145.6 C 2770.9 149.0 2766.1 155.3 2764.6 156.8"/>
+  <linearGradient id="powder" gradientUnits="userSpaceOnUse" x1="2577" y1="0" x2="2766" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset=".38" stop-color="currentColor" stop-opacity=".78"/><stop offset="1" stop-color="currentColor" stop-opacity="1"/></linearGradient>
+  <filter id="powderGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<!-- ============ HEADER: split floating pills (wordmark · links + CTA) ============ -->
+<header class="hd" id="top">
+  <a class="hd__mark" href="#main" aria-label="רות סופר, איפור קבוע, לראש הדף">
+    <img class="hd__logo" src="assets/logo/name-gold-deep.svg" alt="" width="150" height="28">
+  </a>
+  <nav class="hd__cap" aria-label="ניווט ראשי">
+    <ul class="hd__links" id="hd-links">
+      <li><a href="#works">עבודות</a></li>
+      <li><a href="#healing">ההחלמה</a></li>
+      <li><a href="#ruth">מי אני</a></li>
+      <li><a href="#path">התהליך</a></li>
+      <li><a href="#faq">שאלות</a></li>
+    </ul>
+    <a class="hd__wa" href="#consult" data-wa aria-label="וואטסאפ לרות" title="וואטסאפ לרות"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <a class="pill pill--solid hd__cta" href="#consult" data-cta>אני רוצה פרטים</a>
+    <button class="hd__menu" type="button" aria-expanded="false" aria-controls="hd-sheet"><span class="sr">תפריט</span><i aria-hidden="true"></i></button>
+  </nav>
+  <div class="hd__sheet" id="hd-sheet" hidden>
+    <a href="#works">עבודות</a><a href="#healing">ההחלמה</a><a href="#ruth">מי אני</a><a href="#path">התהליך</a><a href="#faq">שאלות</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 01 · HERO — desire ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero__card">
+    <div class="hero__copy">
+      <h1 id="h1" class="hero__title">
+        <span class="ln">להתעורר</span>
+        <span class="ln ln--2"><span class="ln__t">יפה.</span><span class="hero__lips" aria-hidden="true"></span></span>
+      </h1>
+      <div class="hero__leadrow">
+        <p class="hero__lead">בלי להתאפר כל בוקר מחדש. איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא, שמחזיר לך <b>את החופש להרגיש מטופחת בכל רגע ביום.</b></p>
+      </div>
+      <div class="hero__act">
+        <a class="pill pill--solid" href="#consult" data-magnet>אני רוצה פרטים</a>
+        <a class="pill pill--ghost hero__wa" href="#consult" data-wa><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ לרות</a>
+      </div>
+    </div>
+
+    <!-- HERO · Ruth herself.
+         VIDEO slot: when Ruth sends the clip, replace the <img> below with
+         <video class="spec__l" src="assets/video/ruth.mp4" poster="assets/v7/ruth-portrait.webp" muted loop playsinline autoplay preload="metadata" aria-label="רות סופר בקליניקה"></video> -->
+    <figure class="hero__obj hero__obj--ruth">
+      <div class="spec spec--ruth" data-video-slot><img class="spec__l" src="assets/v7/ruth-portrait.webp" alt="רות סופר, מאפרת קבועה" width="820" height="970" fetchpriority="high"></div>
+      <figcaption class="hero__proof seal">
+        <span class="sr">רות סופר, מקום 6 בתחרות ארצית לאיפור קבוע</span>
+        <span class="seal__ring" aria-hidden="true" data-seal="רות סופר · מקום שישי בתחרות ארצית לאיפור קבוע · "></span>
+        <span class="seal__n" aria-hidden="true">6</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 02 · THE MORNING — obstacle ============ -->
+<section class="layer" id="morning" aria-labelledby="h-layer">
+  <div class="strip">
+    <div class="strip__move">
+      <ul class="strip__set" aria-label="בקצרה"><li>איפור קבוע שמדגיש את היופי הטבעי שלך</li><li>בלי מראה מצויר, כבד או מלאכותי</li><li>2 מפגשים כלולים במחיר</li></ul>
+      <ul class="strip__set" aria-hidden="true"><li>איפור קבוע שמדגיש את היופי הטבעי שלך</li><li>בלי מראה מצויר, כבד או מלאכותי</li><li>2 מפגשים כלולים במחיר</li></ul>
+      <ul class="strip__set" aria-hidden="true"><li>איפור קבוע שמדגיש את היופי הטבעי שלך</li><li>בלי מראה מצויר, כבד או מלאכותי</li><li>2 מפגשים כלולים במחיר</li></ul>
+      <ul class="strip__set" aria-hidden="true"><li>איפור קבוע שמדגיש את היופי הטבעי שלך</li><li>בלי מראה מצויר, כבד או מלאכותי</li><li>2 מפגשים כלולים במחיר</li></ul>
+    </div>
+  </div>
+  <div class="layer__grid">
+  <div class="layer__head">
+    <p class="mod">הבוקר שלך היום</p>
+    <h2 id="h-layer" class="h2 layer__title" data-reveal>כמה התעסקות בשביל להרגיש מטופחת?</h2>
+  </div>
+  <div class="layer__body">
+    <ol class="layer__list tl">
+      <li><span class="tl__t"><bdi dir="ltr">07:10</bdi></span><div class="tl__x"><b>כל בוקר</b><p>שוב למלא את הגבות, לנסות להגיע לצורה אחידה, למרוח אודם ולבדוק שהוא לא נמרח.</p></div></li>
+      <li><span class="tl__t"><bdi dir="ltr">09:40</bdi></span><div class="tl__x"><b>אחרי הקפה</b><p>לקנות עוד אודם שמבטיח עמידות, אבל יורד אחרי הקפה הראשון, או משאיר את השפתיים יבשות.</p></div></li>
+      <li><span class="tl__t">שבת</span><div class="tl__x"><b>ובשבת?</b><p>דווקא כשאת רוצה להרגיש יפה ומטופחת, את מוצאת את עצמך בלי הצבע שאת רגילה אליו.</p></div></li>
+    </ol>
+
+    <div class="calc" data-calc>
+      <label for="mins">כמה דקות לוקח לך להתאפר בבוקר?</label>
+      <input class="range" id="mins" type="range" min="3" max="45" step="1" value="10" data-mins aria-valuetext="10 דקות">
+      <p class="num"><bdi dir="ltr" class="num__n" data-hours>61</bdi><span class="num__c"><b>שעות בשנה מול המראה.</b> כמו <b data-days>2.5</b> ימים שלמים. <small>(<span data-mins-out>10</span> דקות כל בוקר, 365 בקרים בשנה)</small></span></p>
+    </div>
+
+  </div>
+  </div>
+  <p class="turn turn--wide" data-reveal>ומה אם היית יכולה <em>פשוט לקום בבוקר</em> ולהרגיש מסודרת, בלי כל ההתעסקות הזאת?</p>
+  <div class="swipe" aria-hidden="true">
+    <span class="swipe__brow"></span>
+  </div>
+</section>
+
+<!-- ============ 03 · WORKS — the visitor chooses, the specimen changes ============ -->
+<section class="diag" id="works" aria-labelledby="h-diag">
+  <div class="wrap diag__grid">
+    <div class="diag__copy">
+      <p class="mod">עבודות אמיתיות</p>
+      <h2 id="h-diag" class="h2 h2--lines" data-reveal><span>תמונות</span><span>אמיתיות</span><span>מהקליניקה</span></h2>
+      <p class="diag__intro">המטרה שלי היא לא ליצור לכולן את אותן הגבות או את אותו גוון שפתיים, אלא להתאים לכל אחת את המראה שמתאים למבנה הפנים, לגוון העור ולמראה שאת אוהבת.</p>
+      <fieldset class="pick">
+        <legend class="pick__lg">מה מעניין אותך?</legend>
+        <label class="pick__o"><input type="radio" name="kindpick" value="brows" id="o-brows" checked>
+          <span class="pick__chip" aria-hidden="true"><img src="assets/real/b2.jpg" alt="" width="1400" height="1119"></span>
+          <span class="pick__t">גבות</span></label>
+        <label class="pick__o"><input type="radio" name="kindpick" value="lips" id="o-lips">
+          <span class="pick__chip" aria-hidden="true"><img src="assets/real/l1.jpg" alt="" width="1400" height="1108"></span>
+          <span class="pick__t">שפתיים</span></label>
+      </fieldset>
+
+      <div class="ans">
+        <article class="ans__p" data-a="brows">
+          <div class="thumbs" role="group" aria-label="עבודות גבות">
+            <button type="button" class="th is-on" data-src="assets/real/b2.jpg" data-cap="גבות פודרה, תקריב"><img src="assets/real/b2.jpg" alt="גבות בשיטת פודרה, תקריב" width="1400" height="1119" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/b5.jpg" data-cap="גבות פודרה, מבט מלמעלה"><img src="assets/real/b5.jpg" alt="גבות פודרה, מבט מלמעלה" width="1400" height="1191" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/b3.jpg" data-cap="גבה מהצד"><img src="assets/real/b3.jpg" alt="גבה מהצד" width="1118" height="1400" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/b4.jpg" data-cap="גבות בגימור עדין"><img src="assets/real/b4.jpg" alt="גבות בגימור עדין" width="1175" height="1400" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/b1.jpg" data-cap="גבות מיד אחרי הטיפול"><img src="assets/real/b1.jpg" alt="גבות מיד אחרי הטיפול" width="1500" height="1199" loading="lazy"></button>
+          </div>
+          <p class="num"><bdi dir="ltr" class="num__n">₪1,800</bdi><span class="num__c">לטיפול בגבות. 2 מפגשים כלולים במחיר.</span></p>
+          <a class="pill pill--solid" href="#consult" data-pick="brows">אני רוצה פרטים על גבות</a>
+        </article>
+        <article class="ans__p" data-a="lips">
+          <div class="thumbs" role="group" aria-label="עבודות שפתיים">
+            <button type="button" class="th is-on" data-src="assets/real/l1.jpg" data-cap="שפתיים בגוון אדום"><img src="assets/real/l1.jpg" alt="שפתיים בגוון אדום" width="1400" height="1108" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/l3.jpg" data-cap="שפתיים בגוון אלמוג"><img src="assets/real/l3.jpg" alt="שפתיים בגוון אלמוג" width="1400" height="1051" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/l2.jpg" data-cap="שפתיים מהצד"><img src="assets/real/l2.jpg" alt="שפתיים מהצד" width="1120" height="1400" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/l4.jpg" data-cap="שפתיים בגוון ורוד עתיק"><img src="assets/real/l4.jpg" alt="שפתיים בגוון ורוד עתיק" width="1400" height="1361" loading="lazy"></button>
+            <button type="button" class="th" data-src="assets/real/l5.jpg" data-cap="שפתיים בשני גוונים, לפני ואחרי"><img src="assets/real/l5.jpg" alt="שפתיים בשני גוונים, לפני ואחרי" width="1400" height="1051" loading="lazy"></button>
+          </div>
+          <p class="num"><bdi dir="ltr" class="num__n">₪1,800</bdi><span class="num__c">לטיפול בשפתיים. 2 מפגשים כלולים במחיר.</span></p>
+          <a class="pill pill--solid" href="#consult" data-pick="lips">אני רוצה פרטים על שפתיים</a>
+        </article>
+      </div>
+    </div>
+
+    <figure class="diag__obj">
+      <div class="spec spec--state">
+        <div class="cmp lay lay--brows" data-cmp="brows" style="--p:50%">
+          <img class="cmp__img cmp__after" data-after src="assets/real/b2.jpg" alt="אחרי: גבות בשיטת פודרה, תקריב" width="1400" height="1119">
+          <div class="cmp__before" data-before-wrap><img class="cmp__img" data-before alt="" hidden><span class="cmp__empty" data-before-empty>מקום לתמונת לפני</span></div>
+          <i class="cmp__line" aria-hidden="true"><b></b></i>
+          <span class="cmp__hint" aria-hidden="true"><i>‹</i>גררי לפני ואחרי<i>›</i></span>
+          <input class="cmp__range" type="range" dir="ltr" min="0" max="100" value="50" aria-label="גררי כדי להשוות בין לפני לאחרי">
+        </div>
+        <div class="cmp lay lay--lips" data-cmp="lips" style="--p:50%">
+          <img class="cmp__img cmp__after" data-after src="assets/real/l1.jpg" alt="אחרי: שפתיים בגוון אדום" width="1400" height="1119" loading="lazy">
+          <div class="cmp__before" data-before-wrap><img class="cmp__img" data-before alt="" hidden><span class="cmp__empty" data-before-empty>מקום לתמונת לפני</span></div>
+          <i class="cmp__line" aria-hidden="true"><b></b></i>
+          <span class="cmp__hint" aria-hidden="true"><i>‹</i>גררי לפני ואחרי<i>›</i></span>
+          <input class="cmp__range" type="range" dir="ltr" min="0" max="100" value="50" aria-label="גררי כדי להשוות בין לפני לאחרי">
+        </div>
+      </div>
+      <svg class="cmp__arc" viewBox="0 0 100 100" aria-hidden="true">
+        <path id="cmpArc" d="M -4.5 50 A 54.5 54.5 0 0 1 104.5 50" fill="none"/>
+        <text><textPath href="#cmpArc" startOffset="27%" text-anchor="middle">אחרי</textPath></text>
+        <text><textPath href="#cmpArc" startOffset="73%" text-anchor="middle">לפני</textPath></text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 04 · HEALING — drag the days ============ -->
+<section class="heal" id="healing" aria-labelledby="h-heal">
+  <div class="wrap heal__grid">
+    <div class="heal__copy">
+      <p class="mod">אחרי הטיפול</p>
+      <h2 id="h-heal" class="h2" data-split>היופי האמיתי מתגלה אחרי ההחלמה</h2>
+      <p class="lead">מה שרואים מיד בסיום הטיפול אינו בהכרח התוצאה הסופית. לכן חשוב לי שתראי גם איך הפיגמנט נראה לאחר שהעור מחלים.</p>
+      <ol class="ticks" data-heal>
+        <li class="is-on" data-o="1" data-c="#3B3226" data-b="0"><span class="ticks__d"><bdi dir="ltr">0</bdi></span><div><h3>יום הטיפול</h3><p>הגוון מודגש ונראה כהה יותר מהתוצאה הסופית. זה צפוי.</p></div></li>
+        <li data-o=".95" data-c="#3F3528" data-b="0"><span class="ticks__d"><bdi dir="ltr">1</bdi></span><div><h3>הימים הראשונים</h3><p>בימים הראשונים הגוון עשוי להיראות מודגש יותר. מקפידים על הנחיות ההחלמה שתקבלי.</p></div></li>
+        <li data-o=".7" data-c="#5A4C3A" data-b=".4"><span class="ticks__d"><bdi dir="ltr">7</bdi></span><div><h3>שבוע עד שבועיים</h3><p>העור מחלים. אין לגרד, לשפשף או לקלף גלדים, גם כשמתחשק.</p></div></li>
+        <li data-o=".5" data-c="#7A6C55" data-b=".6"><span class="ticks__d"><bdi dir="ltr">14</bdi></span><div><h3>הגוון מתרכך</h3><p>הגוון משתנה ומתרכך במהלך השבועות הבאים, עד להתייצבות התוצאה.</p></div></li>
+        <li data-o=".82" data-c="#5F5242" data-b=".2"><span class="ticks__d"><bdi dir="ltr">30</bdi></span><div><h3>המפגש השני</h3><p>כחודש עד חודש וחצי אחרי: נבחן איך הפיגמנט נקלט, נחזק אזורים שזקוקים לכך ונדייק.</p></div></li>
+        <li data-o=".86" data-c="#5C4F40" data-b=".3"><span class="ticks__d"><bdi dir="ltr">46</bdi></span><div><h3>התוצאה</h3><p>מראה טבעי ומחמיא שמשתלב בתווי הפנים, בלי להתאפר כל בוקר מחדש.</p></div></li>
+      </ol>
+    </div>
+    <figure class="heal__obj" role="img" aria-label="המחשה: גבה בשיטת הפודרה, כפי שהיא נראית ביום שנבחר.">
+      <div class="spec" style="--o:1;--c:#3B3226;--b:0px" data-heal-spec>
+        <svg class="spec__l" viewBox="0 0 600 600" aria-hidden="true"><use href="#sk-base"/><use href="#sk-glow"/><use href="#sk-vign"/></svg>
+        <img class="heal__ph is-on" src="assets/heal/d0.jpg" alt="" width="900" height="900">
+        <img class="heal__ph" src="assets/heal/d1.jpg" alt="" width="900" height="900" loading="lazy">
+        <img class="heal__ph" src="assets/heal/d7.jpg" alt="" width="900" height="900" loading="lazy">
+        <img class="heal__ph" src="assets/heal/d14.jpg" alt="" width="900" height="900" loading="lazy">
+        <img class="heal__ph" src="assets/heal/d30.jpg" alt="" width="900" height="900" loading="lazy">
+        <img class="heal__ph" src="assets/heal/d46.jpg" alt="" width="900" height="900" loading="lazy">
+      </div>
+      <svg class="heal__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="heal__ring-bg" cx="50" cy="50" r="49" pathLength="100"/><circle class="heal__ring-fg" cx="50" cy="50" r="49" pathLength="100"/></svg>
+      <span class="heal__day" aria-hidden="true"><b data-heal-num>0</b><span data-heal-unit>יום הטיפול</span></span>
+    </figure>
+  </div>
+  <p class="wrap heal__foot">* המחשה של גבות בשיטת הפודרה. תהליך ההחלמה וקליטת הפיגמנט משתנים בין אישה לאישה.</p>
+</section>
+
+<!-- ============ 05 · RUTH — the guide (empathy + authority) ============ -->
+<section class="dana dana--mag" id="ruth" aria-labelledby="h-ruth">
+  <div class="wrap">
+    <p class="mod mag__mod">מי אני?</p>
+    <div class="mag__mast">
+      <span class="mag__w mag__w--a" aria-hidden="true">רות</span>
+      <figure class="dana__plate mag__plate">
+      <img class="dana__img" src="assets/v7/ruth-portrait.webp" alt="רות סופר, מאפרת קבועה" width="820" height="970" loading="lazy">
+      <img class="mag__logo" src="assets/logo/name-gold-deep.svg" alt="Ruth Soffer" width="2869" height="540" loading="lazy">
+    </figure>
+      <span class="mag__w mag__w--b" aria-hidden="true">סופר</span>
+    </div>
+    <h2 id="h-ruth" class="h2 dana__q mag__q" data-split>״אני מאמינה שאיפור קבוע יפה הוא כזה שלא משתלט על הפנים, אלא מדגיש את מה שכבר יפה בהן.״</h2>
+    <div class="mag__cols">
+      <div class="mag__col">
+        <p class="lead">נעים להכיר, אני רות סופר. עוסקת בתחום היופי ומתמחה באיפור קבוע לגבות ולשפתיים.</p>
+        <p>לאורך הדרך המשכתי ללמוד, להתמקצע ולהעמיק את הידע המקצועי שלי בלימודים ובהשתלמויות מתקדמות אצל צופיה, מריקה, ג׳ני ומדריכות נוספות, ורכשתי ידע בטכניקות מתקדמות.</p>
+      </div>
+      <div class="mag__col">
+        <p>השתתפתי גם בתחרות ארצית לאיפור קבוע, שבה הגעתי למקום השישי.</p>
+        <ul class="facts">
+        <li><span class="facts__w">מקום <bdi dir="ltr">6</bdi></span><span>בתחרות ארצית לאיפור קבוע</span></li>
+        <li><span class="facts__w">למדתי והשתלמתי</span><span>אצל צופיה, מריקה, ג׳ני ומדריכות נוספות</span></li>
+        <li><span class="facts__w">ירושלים · מעלות</span><span>קריית משה ומעלות</span></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · THE PATH — 6 steps, then the price as the giant word ============ -->
+<section class="path" id="path" aria-labelledby="h-path">
+  <div class="wrap">
+    <div class="path__head">
+      <div>
+        <p class="mod">התהליך, שלב אחר שלב</p>
+        <h2 id="h-path" class="h2" data-split>הדרך שלך לתוצאה</h2>
+      </div>
+      <figure class="path__film">
+        <div class="spec"><video class="spec__l" data-lazy-video data-src="assets/video/brush-b.mp4" muted loop playsinline preload="none" aria-label="רות מסרקת גבה אחרי טיפול"></video></div>
+        <figcaption>מהקליניקה, אחרי טיפול</figcaption>
+      </figure>
+    </div>
+    <dl class="price">
+      <div><dt><bdi dir="ltr">₪1,800</bdi></dt><dd>לטיפול בגבות או בשפתיים</dd></div>
+      <div><dt><bdi dir="ltr">2</bdi></dt><dd>מפגשים כלולים במחיר, במרווח של חודש עד חודש וחצי</dd></div>
+      <div><dt><bdi dir="ltr">2.5–3</bdi></dt><dd>שעות לכל מפגש, כשעתיים וחצי עד שלוש</dd></div>
+    </dl>
+    <ol class="steps">
+      <li class="steps__i is-first"><span class="steps__n"><bdi dir="ltr">1</bdi></span><h3 class="h3">היכרות והתאמה</h3><p>נבין מה מפריע לך היום, מה התוצאה שאת רוצה להשיג ואיזה מראה יתאים לך.</p></li>
+      <li class="steps__i"><span class="steps__n"><bdi dir="ltr">2</bdi></span><h3 class="h3">הצהרת בריאות ובדיקת התאמה</h3><p>הבטיחות שלך קודמת לכל. לפני שנתחיל, נמלא הצהרת בריאות ונבדוק שאין מצבים רפואיים, תרופות או טיפולים שעלולים למנוע את ביצוע האיפור הקבוע או לחייב אישור רפואי.</p></li>
+      <li class="steps__i"><span class="steps__n"><bdi dir="ltr">3</bdi></span><h3 class="h3">תכנון ועיצוב</h3><p>אבצע שרטוט מדויק של הגבות או השפתיים, נתאים יחד את הצורה והגוון ונגיע להסכמה על התוצאה לפני תחילת הטיפול.</p></li>
+      <li class="steps__i"><span class="steps__n"><bdi dir="ltr">4</bdi></span><h3 class="h3">הטיפול הראשון</h3><p>נבצע את החדרת הפיגמנט בטכניקה המתאימה, תוך הקפדה על דיוק, היגיינה ונוחות.</p></li>
+      <li class="steps__i"><span class="steps__n"><bdi dir="ltr">5</bdi></span><h3 class="h3">החלמה והתייצבות</h3><p>תקבלי הנחיות מסודרות להחלמה. הגוון עשוי להשתנות ולהתרכך במהלך השבועות הבאים, עד להתייצבות התוצאה.</p></li>
+      <li class="steps__i"><span class="steps__n"><bdi dir="ltr">6</bdi></span><h3 class="h3">המפגש השני</h3><p>כחודש עד חודש וחצי לאחר מכן ניפגש שוב. נבחן כיצד הפיגמנט נקלט לאחר ההחלמה, נחזק אזורים שזקוקים לכך ונדייק את התוצאה כדי להגיע למראה הרצוי.</p></li>
+    </ol>
+  </div>
+  <p class="giant__cap">2 מפגשים כלולים במחיר · <bdi dir="ltr">₪1,800</bdi></p>
+</section>
+
+<!-- ============ 07 · VOICES — real WhatsApp messages ============ -->
+<section class="voices" aria-labelledby="h-voices">
+  <div class="wrap">
+    <p class="mod">הודעות אמיתיות מוואטסאפ</p>
+    <div class="voices__head">
+      <h2 id="h-voices" class="h2" data-split>מה נשים כותבות לי אחרי טיפול</h2>
+      <p class="lead">צילומי מסך של הודעות שקיבלתי, כמו שהן.</p>
+    </div>
+    <div class="voices__wall">
+      <figure><img src="assets/wa/w1.jpg" alt="הודעת וואטסאפ מלקוחה" width="1017" height="701" loading="lazy"></figure>
+      <figure><img src="assets/wa/w2.jpg" alt="הודעת וואטסאפ מלקוחה" width="984" height="567" loading="lazy"></figure>
+      <figure><img src="assets/wa/w4.jpg" alt="הודעת וואטסאפ מלקוחה" width="1024" height="801" loading="lazy"></figure>
+      <figure><img src="assets/wa/w3.jpg" alt="הודעת וואטסאפ מלקוחה" width="965" height="478" loading="lazy"></figure>
+      <figure><img src="assets/wa/w7.jpg" alt="הודעת וואטסאפ מלקוחה" width="1002" height="404" loading="lazy"></figure>
+      <figure><img src="assets/wa/w5.jpg" alt="הודעת וואטסאפ מלקוחה" width="912" height="362" loading="lazy"></figure>
+      <figure><img src="assets/wa/w6.jpg" alt="הודעת וואטסאפ מלקוחה" width="1018" height="302" loading="lazy"></figure>
+      <figure><img src="assets/wa/w8.jpg" alt="הודעת וואטסאפ מלקוחה" width="756" height="198" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · DOES IT HURT — editorial two-column ============ -->
+<section class="faq hurt" aria-labelledby="h-hurt">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="mod">השאלה שאני שומעת הכי הרבה</p>
+      <h2 id="h-hurt" class="h2" data-split>האם הטיפול כואב?</h2>
+      <div class="spec spec--small" aria-hidden="true"><img class="spec__l" src="assets/real/l3.jpg" alt="" width="1400" height="1051" loading="lazy"></div>
+    </div>
+    <div class="hurt__main">
+      <p class="lead">ומה אם אני רגישה לכאב?</p>
+      <p>זאת אחת השאלות שאני שומעת הרבה. התחושה משתנה מאישה לאישה. יש לקוחות שמרגישות נינוחות מאוד ואפילו נרדמות במהלך הטיפול, ויש כאלה שמרגישות יותר אי נוחות.</p>
+      <p>במהלך הטיפול ניתן להיעזר בחומרי אלחוש מתאימים, בהתאם לצורך ולהנחיות הבטיחות. חשוב לי שתרגישי בנוח, שתדעי מה קורה בכל שלב ושנוכל להתקדם בקצב שמתאים לך.</p>
+      <fieldset class="sens">
+        <legend>ואת? כמה את רגישה לכאב?</legend>
+        <div class="sens__opts">
+          <button type="button" class="chipb" data-sens-v="low" aria-pressed="false">בכלל לא</button>
+          <button type="button" class="chipb" data-sens-v="mid" aria-pressed="false">קצת</button>
+          <button type="button" class="chipb" data-sens-v="high" aria-pressed="false">מאוד</button>
+        </div>
+        <p class="sens__out" data-sens-out aria-live="polite">בחרי, ואספר לך מה מחכה לך.</p>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · PMU vs TATTOO + halacha (night) ============ -->
+<section class="depth depth--v2" id="depth" aria-labelledby="h-depth" data-mode="pmu">
+  <div class="wrap">
+    <div class="dp__head">
+      <p class="mod">איפור קבוע וקעקוע</p>
+      <h2 id="h-depth" class="h2 depth__h" data-split>מה ההבדל בין איפור קבוע לקעקוע, והאם זה מותר?</h2>
+      <p class="depth__intro">יש שלושה הבדלים מרכזיים בין איפור קבוע לקעקוע:</p>
+    </div>
+    <div class="dp__stage">
+      <div class="dp__side">
+        <div class="dp__sw" role="group" aria-label="להשוות בין איפור קבוע לקעקוע">
+          <button type="button" class="dp__b" data-mode="pmu" aria-pressed="true">איפור קבוע</button>
+          <button type="button" class="dp__b" data-mode="tattoo" aria-pressed="false">קעקוע</button>
+          <span class="dp__thumb" aria-hidden="true"></span>
+        </div>
+        <div class="diff">
+          <div class="diff__row" data-reveal>
+            <h3><span><bdi dir="ltr">01</bdi></span>הרכב הפיגמנטים</h3>
+            <p data-k="pmu"><b class="m">איפור קבוע</b>הרכב הפיגמנטים עדין יותר, והצבע דוהה בהדרגה עם הזמן.</p>
+            <p data-k="tattoo"><b class="m">קעקוע</b>משתמשים בפיגמנטים בעלי הרכב מרוכז וכבד יותר, שנשארים בעור לאורך שנים רבות.</p>
+          </div>
+          <div class="diff__row" data-reveal>
+            <h3><span><bdi dir="ltr">02</bdi></span>עומק החדרת הפיגמנט</h3>
+            <p data-k="pmu"><b class="m">איפור קבוע</b>אנחנו עובדים בתנועת ריחוף עדינה על השכבה העליונה של העור, במטרה ליצור תוצאה טבעית ועדינה.</p>
+            <p data-k="tattoo"><b class="m">קעקוע</b>הפיגמנט מוחדר לשכבה עמוקה יותר של העור.</p>
+          </div>
+          <div class="diff__row" data-reveal>
+            <h3><span><bdi dir="ltr">03</bdi></span>מטרת הטיפול</h3>
+            <p data-k="pmu"><b class="m">איפור קבוע</b>המטרה של איפור קבוע היא אסתטית: להדגיש, לתקן ולייפות את תווי הפנים.</p>
+            <p data-k="tattoo"><b class="m">קעקוע</b>לעומת זאת, המטרה היא יצירת ציור או כתובת על הגוף, דבר שאליו מתייחס האיסור בתורה.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="skin" aria-hidden="true">
+        <img class="skin__ph skin__ph--pmu" src="assets/depth/pmu.jpg" alt="" width="896" height="1120" loading="lazy">
+        <img class="skin__ph skin__ph--tattoo" src="assets/depth/tattoo.jpg" alt="" width="896" height="1120" loading="lazy">
+        <span class="skin__l skin__l--1">השכבה העליונה של העור</span>
+        <span class="skin__l skin__l--2">שכבה עמוקה יותר</span>
+      </figure>
+    </div>
+    <div class="halacha">
+      <blockquote><p data-split>וכתובת קעקע לא תתנו בכם</p><footer>ויקרא י״ט, כ״ח</footer></blockquote>
+      <div>
+        <h3 class="h3">לגבי ההיבט ההלכתי</h3>
+        <p>יש רבנים המתירים איפור קבוע, ועם זאת חשוב שכל אחת תברר את הנושא עם הרב שלה ותנהג לפי הוראתו.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · FAQ — editorial two-column, no accordion ============ -->
+<section class="faq faq--acc" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <p class="mod">שאלות נפוצות</p>
+      <h2 id="h-faq" class="h2" data-split>כל מה ששאלת את עצמך</h2>
+      <div class="spec spec--small" aria-hidden="true"><img class="spec__l" src="assets/real/b5.jpg" alt="" width="1400" height="1191" loading="lazy"></div>
+      <p class="faq__more">לא מצאת תשובה? <a href="#consult" data-wa>כתבי לרות בוואטסאפ</a></p>
+    </div>
+    <div class="qa">
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-1" id="qq-1"><span class="qa__t">כמה זמן האיפור הקבוע מחזיק?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-1" role="region" aria-labelledby="qq-1"><div class="qa__in"><p>העמידות משתנה לפי סוג העור, הטכניקה, החשיפה לשמש וגורמים נוספים. הגוון דוהה בהדרגה לאורך שנה עד מספר שנים, וייתכן שיהיה צורך ברענון בהמשך.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-2" id="qq-2"><span class="qa__t">האם המפגש השני כלול במחיר?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-2" role="region" aria-labelledby="qq-2"><div class="qa__in"><p>כן. המחיר של <bdi dir="ltr">₪1,800</bdi> כולל שני מפגשים, בהפרש של כחודש עד חודש וחצי.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-3" id="qq-3"><span class="qa__t">האם אפשר לבצע טיפול בהריון או בהנקה?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-3" role="region" aria-labelledby="qq-3"><div class="qa__in"><p>אני לא מבצעת טיפולי איפור קבוע במהלך ההריון. בהנקה, מדיניות הקליניקה היא להמתין לפחות שלושה חודשים לאחר הלידה, כשההנקה מבוססת, ולבדוק התאמה אישית בהתאם לצורך הרפואי.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-4" id="qq-4"><span class="qa__t">מה אסור לעשות בזמן ההחלמה?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-4" role="region" aria-labelledby="qq-4"><div class="qa__in"><p>אין לגרד, לשפשף או לקלף גלדים. יש להימנע מהשריה ומחשיפה מיותרת למים, ולפעול לפי הוראות הניקוי שתקבלי. ההחלמה דורשת שמירה על היגיינה וזהירות באזור המטופל.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-5" id="qq-5"><span class="qa__t">אני בהירה מאוד וכמעט אין לי גבות. זה מתאים לי?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-5" role="region" aria-labelledby="qq-5"><div class="qa__in"><p>בהחלט ייתכן. יש לי מגוון פיגמנטים המאפשרים התאמה לצבע השיער, לגוון העור ולמראה עדין ובהיר. ההתאמה הסופית נקבעת בייעוץ.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-6" id="qq-6"><span class="qa__t">האם התוצאה נראית טבעית?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-6" role="region" aria-labelledby="qq-6"><div class="qa__in"><p>זאת בדיוק המטרה. אני מתאימה את הצורה, עוצמת ההצללה והגוון למבנה הפנים ולהעדפות שלך, כדי ליצור מראה מחמיא שמשתלב בתווי הפנים.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-7" id="qq-7"><span class="qa__t">מה אם אני רגישה להרפס בשפתיים?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-7" role="region" aria-labelledby="qq-7"><div class="qa__in"><p>חשוב לעדכן אותי מראש על רגישות להרפס. לנשים עם היסטוריה של הרפס בשפתיים מומלץ להתייעץ עם רופא לגבי טיפול מניעתי בזובירקס. בהתאם להנחיית הרופא, הטיפול עשוי להתחיל שלושה ימים לפני טיפול האיפור הקבוע ולהימשך שלושה ימים לאחריו. טיפול מניעתי מפחית משמעותית את הסיכון להתפרצות, אך אינו מונע אותה באופן מוחלט. במקרה של התפרצות פעילה נדחה את הטיפול עד להחלמה.</p></div></div>
+      </div>
+      <div class="qa__i">
+        <h3 class="qa__q"><button type="button" aria-expanded="false" aria-controls="qa-8" id="qq-8"><span class="qa__t">האם אפשר לבחור את הגוון?</span><i class="qa__x" aria-hidden="true"></i></button></h3>
+        <div class="qa__a" id="qa-8" role="region" aria-labelledby="qq-8"><div class="qa__in"><p>יש אפשרות לבחור מתוך גוונים מתאימים, אך הגוון נבחר בהתאמה לשיער ולעור. בגבות נבחר גוון שמותאם לך, ובשפתיים כהות או בעלות פיגמנטציה משמעותית נדרשת התאמה מיוחדת, ולא תמיד כל גוון אפשרי.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · INVITATION — why now + form, footer = closing scene ============ -->
+<section class="consult consult--v2" id="consult" aria-labelledby="h-consult">
+  <div class="cs__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="cs__head">
+      <p class="mod">השארת פרטים</p>
+      <h2 id="h-consult" class="h2 cs__h" data-reveal>הגיע הזמן<br>להתחדש.</h2>
+      <p class="lead consult__lead">רוצה לדעת איזה טיפול מתאים לך? השאירי פרטים ואחזור אלייך לשיחה אישית.</p>
+      <p class="consult__area">ירושלים, קריית משה | מעלות</p>
+    </header>
+    <div class="cs__grid">
+      <div class="now now--v2">
+        <p class="now__n" aria-hidden="true"><bdi dir="ltr" data-count="45">45</bdi></p>
+        <div>
+          <h3 class="h3">יש לך אירוע חשוב בקרוב?</h3>
+          <p>תוצאה של איפור קבוע לא מתקבלת ביום אחד. יש טיפול ראשון, תקופת החלמה ומפגש נוסף לאחר כחודש עד חודש וחצי. אם את רוצה להגיע לאירוע עם גבות או שפתיים שכבר עברו החלמה והתייצבות, כדאי לתכנן מראש ולהשאיר מספיק זמן.</p>
+          <p class="now__note">עד 45 יום בין הטיפול הראשון למפגש השני. ואחריו עוד החלמה.</p>
+        </div>
+        <ol class="cs__line" aria-hidden="true"><li>טיפול ראשון</li><li>החלמה</li><li>מפגש שני</li><li>האירוע שלך</li></ol>
+      </div>
+
+    <!-- FORM: no backend in this draft — JS shows the confirmation. Connect to CRM / email before launch. -->
+    <form class="form" id="lead" novalidate>
+      <h3 class="h3 form__t">אני רוצה פרטים</h3>
+      <div class="f">
+        <label for="f-name">שם מלא</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required dir="auto">
+        <span class="f__err" id="e-name" hidden>נא למלא שם, כדי שאוכל לחזור אלייך.</span>
+      </div>
+      <div class="f">
+        <label for="f-phone">טלפון</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="050-0000000">
+        <span class="f__err" id="e-phone" hidden>נא למלא טלפון, כדי שאוכל לחזור אלייך.</span>
+      </div>
+      <fieldset class="f f--chips">
+        <legend>איזה טיפול מעניין אותך?</legend>
+        <label class="chipr"><input type="radio" name="kind" value="brows"><span>איפור קבוע לגבות</span></label>
+        <label class="chipr"><input type="radio" name="kind" value="lips"><span>איפור קבוע לשפתיים</span></label>
+        <label class="chipr"><input type="radio" name="kind" value="both" checked><span>שניהם</span></label>
+      </fieldset>
+      <label class="consent"><input type="checkbox" name="ok" required id="f-ok"><span>מאשרת שרות תחזור אליי. <a href="privacy.html">מדיניות פרטיות</a></span></label>
+      <span class="f__err" id="e-ok" hidden>צריך לאשר כדי שאוכל לחזור אלייך.</span>
+      <button class="pill pill--solid form__go" type="submit">אני רוצה פרטים</button>
+      <p class="form__fine">אחרי השליחה אחזור אלייך לשיחה אישית. בלי התחייבות.</p>
+      <div class="form__done" id="done" role="status" aria-live="polite" hidden></div>
+    </form>
+    </div>
+  </div>
+
+  <footer class="ft ft--v2">
+    <div class="wrap ft__scene">
+      <span class="ft__browwrap" aria-hidden="true"><span class="ft__brow"></span></span>
+      <p class="ft__big" aria-hidden="true">להתעורר יפה.</p>
+      <div class="ft__acts">
+        <a class="pill pill--solid" href="#lead">אני רוצה פרטים</a>
+        <a class="pill pill--ghost" href="#consult" data-wa><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ לרות</a>
+      </div>
+    </div>
+    <div class="wrap ft__grid">
+      <div class="ft__id">
+        <img class="ft__logo" src="assets/logo/name-gold-deep.svg" alt="רות סופר" width="2869" height="540" loading="lazy">
+        <span>איפור קבוע לגבות ולשפתיים</span>
+        <span>אזורי שירות: ירושלים, קריית משה · מעלות</span>
+      </div>
+      <nav class="ft__nav" aria-label="ניווט תחתון"><a href="#works">עבודות</a><a href="#healing">ההחלמה</a><a href="#ruth">מי אני</a><a href="#path">התהליך</a><a href="#faq">שאלות</a></nav>
+      <div class="ft__legal"><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></div>
+    </div>
+    <div class="wrap ft__base"><span>© 2026 רות סופר</span><span class="ft__credit">עיצוב ובנייה: מירי דייטש</span></div>
+  </footer>
+</section>
+</main>
+
+<a class="wa" href="#consult" data-wa aria-label="שליחת הודעה לרות בוואטסאפ" title="וואטסאפ לרות"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="dock" aria-label="פעולה מהירה">
+  <a class="pill pill--solid dock__cta" href="#consult" data-cta>אני רוצה פרטים</a>
+  <a class="dock__wa" href="#consult" data-wa aria-label="וואטסאפ לרות"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+</body>
+</html>

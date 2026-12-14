@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רות סופר · 3 כיווני הירו</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#F2F1EE;--ink:#1C1A17;--dim:#5A554E;--line:#D9D6D0;--acc:#C8231A}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+  header{padding:20px 24px;border-bottom:1px solid var(--line)} h1{font-size:20px;margin:0 0 4px} header p{margin:0;color:var(--dim);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 24px}
+  .col h2{font-size:16px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+  .col h2 a{color:var(--acc);font-weight:400;font-size:14px;white-space:nowrap}
+  .col p{margin:0 0 10px;color:var(--dim);font-size:14px;min-height:3em}
+  .frame{width:100%;aspect-ratio:1280/800;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;position:relative}
+  .frame iframe{width:1280px;height:800px;border:0;transform-origin:top right;position:absolute;top:0;right:0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>3 כיווני הירו לרות</h1><p>אותה כותרת ואותו טקסט, משתנה רק האובייקט בעיגול. "פתיחה מלאה" פותח את כל הדף עם הכיוון הזה.</p></header>
+<div class="grid">
+  <div class="col"><h2>A · גבה | שפתיים <a href="index.html?hero=a" target="_blank">פתיחה מלאה ↗</a></h2><p>שתי עבודות אמיתיות בעיגול אחד, וקו האור עובר ביניהן. בגלילה השפתיים מתפשטות על כל העיגול.</p><div class="frame"><iframe src="index.html?hero=a" loading="lazy" title="הירו A"></iframe></div></div>
+  <div class="col"><h2>B · לפני | אחרי <a href="index.html?hero=b" target="_blank">פתיחה מלאה ↗</a></h2><p>הכי קרוב לקליניקה: עור חשוף, וקו האור "מצייר" גבת פודרה. מסומן כהמחשה. בגלילה הגבה מושלמת.</p><div class="frame"><iframe src="index.html?hero=b" loading="lazy" title="הירו B"></iframe></div></div>
+  <div class="col"><h2>C · רות עצמה <a href="index.html?hero=c" target="_blank">פתיחה מלאה ↗</a></h2><p>הדיוקן של רות בעיגול, עם "מקום 6 בתחרות ארצית". מותג אישי: הלקוחה רואה מי תטפל בה.</p><div class="frame"><iframe src="index.html?hero=c" loading="lazy" title="הירו C"></iframe></div></div>
+</div>
+<script>
+  const fit=()=>document.querySelectorAll('.frame').forEach(f=>f.querySelector('iframe').style.transform=`scale(${f.clientWidth/1280})`);
+  addEventListener('resize',fit); fit();
+</script>
+</body>
+</html>
