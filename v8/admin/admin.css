@@ -75,3 +75,8 @@ input[class*="css-"],textarea[class*="css-"],[class*="-TextControl"],[class*="-C
 [class*="-CustomLogoIcon"] img,[class*="-CustomIconWrapper"] img{width:min(340px,70vw)!important;height:auto!important}
 [class*="-LoginButton"]{background:var(--r-ink)!important;color:#fff!important;border-radius:999px!important;padding:12px 28px!important;font-weight:600!important;box-shadow:none!important}
 [class*="-NetlifyCreditIcon"],[class*="-DecapLogoIcon"]{display:none!important}
+
+/* ---------- RTL ---------- */
+body{direction:rtl}
+[class*="-BackArrow"]{transform:scaleX(-1);display:inline-block}
+[class*="-ControlHint"],[class*="-FieldLabel"]{text-align:right}
