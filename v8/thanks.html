@@ -6,6 +6,10 @@
 <title>הפרטים התקבלו · רות סופר</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FBF6F1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/nostela/Nostela-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sprinter/Sprinter-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
@@ -121,6 +125,14 @@ body{background:radial-gradient(80% 60% at 50% 0%,#FFFFFF 0%,#FBF6F1 55%,#F3E8DE
 </div>
 
 <script>
+/* WhatsApp: the number from the admin panel (content/site.json), else Ruth's default */
+(function () {
+  var set = function (n) { n = String(n || "").replace(/\D/g, ""); if (n.charAt(0) === "0") n = "972" + n.slice(1); if (n.length < 11) return;
+    document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent("היי רות, אשמח לשמוע פרטים על איפור קבוע"); a.rel = "noopener"; a.target = "_blank"; }); };
+  set("972526358724");
+  fetch("content/site.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.settings) set(j.settings.whatsapp); }).catch(function () {});
+})();
+
 /* the form keeps the first name and the chosen treatment in this tab only (sessionStorage, never in the URL) */
 (function () {
   try {

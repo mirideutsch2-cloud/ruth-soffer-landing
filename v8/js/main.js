@@ -1,6 +1,6 @@
 /* רות סופר — landing v8 (on the "עור" clinic structure). Runs after gsap-boot.js.
    Progressive: the page is complete without it (CSS :has drives the works chooser). */
-const RUTH_WA = "";   // e.g. "9725XXXXXXXX" — until Ruth confirms, WhatsApp links scroll to the form
+const RUTH_WA = "972526358724";   // Ruth's WhatsApp (the admin panel value in content/site.json wins)
 /* waits for the admin-panel content (js/cms.js) to be applied, then runs */
 document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise.resolve()).then(() => {
   const root = document.documentElement;
@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     document.documentElement.classList.add("has-fsheet");
     fDlg.showModal();
     fDlg.querySelector(".fsheet__in").scrollTop = 0;
+    $("#f-name", fDlg)?.focus({ preventScroll: true });
   }
 
   /* ---------- smooth anchors ---------- */
@@ -229,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     healRing(p);
     paintHeal(Math.round(f));
   };
+  ticks.forEach(li => { li.tabIndex = 0; li.setAttribute("role", "button"); li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); } }); });
   ticks.forEach((li, i) => li.addEventListener("click", () => {
     if (!healPinned()) return paintHeal(i);
     const dist = pin.offsetHeight - innerHeight + 96, y = scrollY + pin.getBoundingClientRect().top + dist * i / (ticks.length - 1);
@@ -290,8 +292,13 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       sessionStorage.setItem("ruthLeadName", name.value.trim().split(/\s+/)[0]);
       sessionStorage.setItem("ruthLeadKind", ($("input[name=kind]:checked", form) || {}).value || "");
     } catch (_) {}
-    const go = $(".form__go", form); go.disabled = true; go.textContent = "שולחת…";
+    const go = $(".form__go", form); go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = "שולחת…";
     setTimeout(() => (location.href = "thanks.html"), reduced ? 0 : 450);
+  });
+  addEventListener("pageshow", e => {
+    if (!e.persisted) return;
+    const go = $(".form__go"); if (go && go.dataset.label) { go.disabled = false; go.textContent = go.dataset.label; }
+    if (fDlg && fDlg.open) fDlg.close();
   });
 
   /* ---------- the process: one continuous path 1→2→3, turning down and back 4→5→6.

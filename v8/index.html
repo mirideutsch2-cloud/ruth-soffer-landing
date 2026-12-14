@@ -7,6 +7,21 @@
 <meta name="description" content="איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא, אצל רות סופר. ירושלים (קריית משה) ומעלות. 2 מפגשים כלולים במחיר.">
 <meta name="robots" content="noindex"><!-- טיוטה: להסיר לפני עלייה לאוויר -->
 <meta name="theme-color" content="#F6F2EC">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="רות סופר">
+<meta property="og:title" content="רות סופר · איפור קבוע לגבות ולשפתיים">
+<meta property="og:description" content="איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא. ירושלים (קריית משה) ומעלות.">
+<meta property="og:url" content="https://ruth-soffer-landing-v8.vercel.app/">
+<meta property="og:image" content="https://ruth-soffer-landing-v8.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="רות סופר, איפור קבוע לגבות ולשפתיים">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/nostela/Nostela-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sprinter/Sprinter-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
@@ -195,10 +210,10 @@
       <fieldset class="pick">
         <legend class="pick__lg">מה מעניין אותך?</legend>
         <label class="pick__o"><input type="radio" name="kindpick" value="brows" id="o-brows" checked>
-          <span class="pick__chip" aria-hidden="true"><img src="assets/real/b2.jpg" alt="" width="1400" height="1119"></span>
+          <span class="pick__chip" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/real/b2.jpg" alt="" width="1400" height="1119"></span>
           <span class="pick__t">גבות</span></label>
         <label class="pick__o"><input type="radio" name="kindpick" value="lips" id="o-lips">
-          <span class="pick__chip" aria-hidden="true"><img src="assets/real/l1.jpg" alt="" width="1400" height="1108"></span>
+          <span class="pick__chip" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/real/l1.jpg" alt="" width="1400" height="1108"></span>
           <span class="pick__t">שפתיים</span></label>
       </fieldset>
 
@@ -231,7 +246,7 @@
     <figure class="diag__obj">
       <div class="spec spec--state">
         <div class="cmp lay lay--brows" data-cmp="brows" style="--p:50%">
-          <img class="cmp__img cmp__after" data-after src="assets/real/b2.jpg" alt="אחרי: גבות בשיטת פודרה, תקריב" width="1400" height="1119">
+          <img loading="lazy" decoding="async" class="cmp__img cmp__after" data-after src="assets/real/b2.jpg" alt="אחרי: גבות בשיטת פודרה, תקריב" width="1400" height="1119">
           <div class="cmp__before" data-before-wrap><img class="cmp__img" data-before alt="" hidden><span class="cmp__empty" data-before-empty>מקום לתמונת לפני</span></div>
           <i class="cmp__line" aria-hidden="true"><b></b></i>
           <span class="cmp__hint" aria-hidden="true"><i>‹</i>גררי לפני ואחרי<i>›</i></span>
@@ -273,7 +288,7 @@
     <figure class="heal__obj" role="img" aria-label="המחשה: גבה בשיטת הפודרה, כפי שהיא נראית ביום שנבחר.">
       <div class="spec" style="--o:1;--c:#3B3226;--b:0px" data-heal-spec>
         <svg class="spec__l" viewBox="0 0 600 600" aria-hidden="true"><use href="#sk-base"/><use href="#sk-glow"/><use href="#sk-vign"/></svg>
-        <img class="heal__ph is-on" src="assets/heal/d0.jpg" alt="" width="900" height="900">
+        <img loading="lazy" decoding="async" class="heal__ph is-on" src="assets/heal/d0.jpg" alt="" width="900" height="900">
         <img class="heal__ph" src="assets/heal/d1.jpg" alt="" width="900" height="900" loading="lazy">
         <img class="heal__ph" src="assets/heal/d7.jpg" alt="" width="900" height="900" loading="lazy">
         <img class="heal__ph" src="assets/heal/d14.jpg" alt="" width="900" height="900" loading="lazy">
@@ -534,13 +549,13 @@
       <h3 class="h3 form__t">אני רוצה פרטים</h3>
       <div class="f">
         <label for="f-name">שם מלא</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required dir="auto">
-        <span class="f__err" id="e-name" hidden>נא למלא שם, כדי שאוכל לחזור אלייך.</span>
+        <input id="f-name" name="name" type="text" autocomplete="name" required dir="auto" aria-describedby="e-name">
+        <span class="f__err" id="e-name" role="alert" hidden>נא למלא שם, כדי שאוכל לחזור אלייך.</span>
       </div>
       <div class="f">
         <label for="f-phone">טלפון</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="050-0000000">
-        <span class="f__err" id="e-phone" hidden>נא למלא טלפון, כדי שאוכל לחזור אלייך.</span>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="050-0000000" aria-describedby="e-phone">
+        <span class="f__err" id="e-phone" role="alert" hidden>נא למלא טלפון, כדי שאוכל לחזור אלייך.</span>
       </div>
       <fieldset class="f f--chips">
         <legend>איזה טיפול מעניין אותך?</legend>
@@ -548,8 +563,8 @@
         <label class="chipr"><input type="radio" name="kind" value="lips"><span>איפור קבוע לשפתיים</span></label>
         <label class="chipr"><input type="radio" name="kind" value="both" checked><span>שניהם</span></label>
       </fieldset>
-      <label class="consent"><input type="checkbox" name="ok" required id="f-ok"><span>מאשרת שרות תחזור אליי. <a href="privacy.html">מדיניות פרטיות</a></span></label>
-      <span class="f__err" id="e-ok" hidden>צריך לאשר כדי שאוכל לחזור אלייך.</span>
+      <label class="consent"><input type="checkbox" name="ok" required id="f-ok" aria-describedby="e-ok"><span>מאשרת שרות תחזור אליי. <a href="privacy.html">מדיניות פרטיות</a></span></label>
+      <span class="f__err" id="e-ok" role="alert" hidden>צריך לאשר כדי שאוכל לחזור אלייך.</span>
       <button class="pill pill--solid form__go" type="submit">אני רוצה פרטים</button>
       <p class="form__fine">אחרי השליחה אחזור אלייך לשיחה אישית. בלי התחייבות.</p>
       <div class="form__done" id="done" role="status" aria-live="polite" hidden></div>

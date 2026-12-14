@@ -18,8 +18,8 @@ const DIR = "v8/";   // the site lives in this folder of the repo (Vercel Root D
 
 const pair = [
   { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
-  { name: "before", label: "תמונה לפני", widget: "image", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה" },
-  { name: "after", label: "תמונה אחרי", widget: "image" }
+  { name: "before", label: "תמונה לפני", widget: "image", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה. כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." },
+  { name: "after", label: "תמונה אחרי", widget: "image", hint: "כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." }
 ];
 
 CMS.init({
@@ -61,7 +61,7 @@ CMS.init({
               { name: "a", label: "תשובה", widget: "text" }
             ]},
             { name: "voices", label: "צילומי מסך מוואטסאפ", label_singular: "צילום מסך", widget: "list", summary: "{{fields.alt}}", fields: [
-              { name: "image", label: "צילום מסך", widget: "image" },
+              { name: "image", label: "צילום מסך", widget: "image", hint: "כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." },
               { name: "alt", label: "תיאור קצר (לנגישות)", widget: "string", required: false }
             ]}
           ]
