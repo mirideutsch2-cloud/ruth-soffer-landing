@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       } else if (c.nodeType === 1) walk(c);
     });
     walk(turn); turn.removeAttribute("data-reveal"); turn.style.opacity = 1;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { turn.classList.add("is-in"); io.disconnect(); } }), { threshold: .35 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { turn.classList.add("is-in"); io.disconnect(); } }), { threshold: .6 });
     io.observe(turn);
   }
 
