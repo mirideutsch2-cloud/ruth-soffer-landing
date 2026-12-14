@@ -132,3 +132,4 @@ a[data-testid="site"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 [class*="-LoginButtonIcon"] svg path{fill:#fff!important}
 [class*="-GoBackButtonStyle"]{color:var(--r-faint)!important;font-size:.95rem!important}
 [class*="-GoBackButtonStyle"]:hover{color:var(--r-gold-deep)!important}
+[class*="-LoginButtonIcon"]{display:inline-flex!important;align-items:center;justify-content:center;top:auto!important;transform:none!important;line-height:0}[class*="-LoginButtonIcon"] svg{display:block!important}
