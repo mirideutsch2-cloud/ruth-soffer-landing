@@ -1224,3 +1224,19 @@ html:not(.js) .ft__browwrap{--rv:130}
   50%{translate:0 -14px;rotate:-.6deg;box-shadow:0 70px 110px -48px rgba(70,40,16,.32),0 0 0 1px rgba(176,141,87,.22)}
 }
 @media (prefers-reduced-motion:reduce){.consult--v2 .form{animation:none}}
+/* mobile: footer — everything centred, the logo very large (2026-12-14) */
+@media (max-width:820px){
+  .ft--v2 .ft__grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+  .ft--v2 .ft__id{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+  .ft--v2 .ft__logo{width:100%;max-width:none;height:auto;margin-bottom:14px}
+  .ft--v2 .ft__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;padding-top:26px;border-top:1px solid rgba(176,141,87,.3);width:100%}
+  .ft--v2 .ft__legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:var(--fs-micro)}
+  .ft--v2 .ft__base{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:var(--fs-micro)}
+}
+@media (max-width:820px){
+  .ft--v2 .ft__logo{width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px)}
+  .ft--v2 .ft__nav{gap:0 16px}
+  .ft--v2 .ft__legal{gap:0 20px;margin-top:-14px}
+}
+@media (max-width:820px){.ft--v2 .ft__nav{gap:0 14px}.ft--v2 .ft__nav a{font-size:1rem;padding-inline:0}}
+@media (max-width:820px){.ft--v2 .ft__nav{width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px);gap:0 18px}}
