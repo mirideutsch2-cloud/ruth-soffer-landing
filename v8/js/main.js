@@ -295,13 +295,15 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     phone.setAttribute("aria-invalid", String(!vPhone)); err("e-phone", !vPhone);
     err("e-ok", !vOk);
     if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vOk) return ok.focus();
-    /* draft: no backend yet. Keep the first name and the treatment for the thank-you page (this tab only, never in the URL) */
-    try {
-      sessionStorage.setItem("ruthLeadName", name.value.trim().split(/\s+/)[0]);
-      sessionStorage.setItem("ruthLeadKind", ($("input[name=kind]:checked", form) || {}).value || "");
-    } catch (_) {}
-    const go = $(".form__go", form); go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = "שולחת…";
-    setTimeout(() => (location.href = "thanks.html"), reduced ? 0 : 450);
+    /* no backend: the details go to Ruth as a ready WhatsApp message that the visitor sends herself */
+    const kinds = { brows: "איפור קבוע לגבות", lips: "איפור קבוע לשפתיים", both: "איפור קבוע לגבות ולשפתיים" };
+    const kind = ($("input[name=kind]:checked", form) || {}).value || "both";
+    const msg = `היי רות, אני ${name.value.trim()}. אשמח לשמוע פרטים על ${kinds[kind] || kinds.both}. הטלפון שלי: ${phone.value.trim()}`;
+    const url = "https://wa.me/" + (window.RUTH_WA_CMS || RUTH_WA) + "?text=" + encodeURIComponent(msg);
+    const done = $("#done", form);
+    if (done) { done.textContent = "נפתחה שיחת וואטסאפ עם הפרטים שלך. נשאר רק ללחוץ שליחה."; done.hidden = false; }
+    const w = window.open(url, "_blank");   /* "noopener" would make open() return null, so cut the link by hand */
+    if (w) w.opener = null; else location.href = url;
   });
   addEventListener("pageshow", e => {
     if (!e.persisted) return;
