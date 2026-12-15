@@ -12,7 +12,7 @@
 <!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Cloudflare Pages redeploys the site.
      Set REPO below to the GitHub repository ("owner/name"). Sign-in goes through /api/auth and /api/callback (see ADMIN.md). -->
 <script>window.CMS_MANUAL_INIT = true;</script>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script><!-- pinned: the theme in admin.css relies on this version's class names -->
 <script>
 const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
 const BRANCH = "main";
@@ -35,7 +35,7 @@ CMS.init({
     site_url: location.origin,
     display_url: location.origin,
     media_folder: DIR + "assets/uploads",
-    public_folder: "assets/uploads",
+    public_folder: "/assets/uploads",
     collections: [
       {
         name: "works", label: "תמונות לפני / אחרי",

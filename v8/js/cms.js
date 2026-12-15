@@ -14,6 +14,7 @@ window.__ruthCms = (function () {
     return n;
   }
   function str(v) { return typeof v === "string" ? v.trim() : ""; }
+  function path(v) { return str(v).replace(/^\/+/, ""); }   /* the admin saves "/assets/…"; the page uses "assets/…" */
 
   function apply(site, works) {
     const S = site.settings || {};
@@ -57,12 +58,12 @@ window.__ruthCms = (function () {
     const wall = document.querySelector(".voices__wall"), shots = (site.voices || []).filter(x => str(x.image));
     if (wall && shots.length) {
       wall.textContent = "";
-      shots.forEach(x => wall.append(el("figure", {}, [el("img", { src: str(x.image), alt: str(x.alt) || "הודעת וואטסאפ מלקוחה", loading: "lazy" })])));
+      shots.forEach(x => wall.append(el("figure", {}, [el("img", { src: path(x.image), alt: str(x.alt) || "הודעת וואטסאפ מלקוחה", loading: "lazy" })])));
     }
 
     /* before / after pairs for the works gallery (read by main.js) */
     if (works && (works.brows || works.lips)) {
-      const clean = list => (list || []).filter(x => str(x.after)).map(x => ({ cap: str(x.cap), before: str(x.before), after: str(x.after) }));
+      const clean = list => (list || []).filter(x => str(x.after)).map(x => ({ cap: str(x.cap), before: path(x.before), after: path(x.after) }));
       const W = { brows: clean(works.brows), lips: clean(works.lips) };
       if (W.brows.length || W.lips.length) window.RUTH_WORKS = Object.assign({}, window.RUTH_WORKS, W.brows.length ? { brows: W.brows } : {}, W.lips.length ? { lips: W.lips } : {});
     }

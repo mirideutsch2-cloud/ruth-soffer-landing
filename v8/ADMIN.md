@@ -31,4 +31,4 @@
 
 
 ## Vercel
-הכתובת הישנה `ruth-soffer-landing-v8.vercel.app` מפנה עכשיו לכל עמוד המקביל ב־Cloudflare (`vercel.json`).
+הכתובת הישנה `ruth-soffer-landing-v8.vercel.app` מפנה עכשיו כל כתובת, כולל דף הבית ו־/admin, לעמוד המקביל ב־Cloudflare (`vercel.json`).

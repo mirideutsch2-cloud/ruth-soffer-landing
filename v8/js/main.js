@@ -52,6 +52,9 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const t = document.querySelector(id); if (!t) return;
     e.preventDefault(); closeSheet();
     if (id === "#lead" || id === "#consult") { openForm(); return; }
+    const st = id === "#faq" && window.__faqST;   /* pinned FAQ: land where it is fully revealed */
+    if (st && window.__lenis) { window.__lenis.scrollTo(st.end, { duration: 1.2 }); return; }
+    if (st) { scrollTo({ top: st.end, behavior: reduced ? "auto" : "smooth" }); return; }
     if (window.__lenis) window.__lenis.scrollTo(t, { offset: id === "#main" ? 0 : -24, duration: 1.2 });
     else t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     if (id === "#lead" || id === "#consult") setTimeout(() => $("#f-name")?.focus({ preventScroll: true }), reduced ? 0 : 1300);
@@ -134,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       list.forEach((item, i) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap);
-        const im = document.createElement("img"); im.src = item.after; im.alt = ""; im.loading = "lazy"; b.append(im);
+        const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = item.after; b.append(im);
         b.addEventListener("click", () => galGo(kind, i));
         wrap.append(b);
       });
@@ -278,6 +281,11 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
 
   /* ---------- form (draft: no backend) → thank-you page ---------- */
   const err = (id, on) => { $("#" + id).hidden = !on; };
+  /* a fixed field drops its error right away */
+  [["f-name", "e-name"], ["f-phone", "e-phone"], ["f-ok", "e-ok"]].forEach(([f, e]) => {
+    const n = $("#" + f); if (!n) return;
+    n.addEventListener(n.type === "checkbox" ? "change" : "input", () => { if (n.getAttribute("aria-invalid") === "true" || !$("#" + e).hidden) { n.removeAttribute("aria-invalid"); err(e, false); } });
+  });
   form.addEventListener("submit", e => {
     e.preventDefault();
     const name = $("#f-name"), phone = $("#f-phone"), ok = $("#f-ok");
@@ -406,6 +414,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       ftl.fromTo($(".faq__more", fq), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .2, stagger: .2 }, .05)
          .fromTo(items, { opacity: 0, y: 46, x: -30 }, { opacity: 1, y: 0, x: 0, duration: .3, stagger: .07 }, .15)
          .to({}, { duration: .1 });
+      window.__faqST = ftl.scrollTrigger;
     }
 
     /* מי אני: credential cards rise in turn, then each plays its own moment */
