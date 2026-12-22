@@ -1296,3 +1296,8 @@ html.has-fsheet .dock,html.has-fsheet .wa{opacity:0;pointer-events:none}
 /* form on the light card / sheet: readable underline (3:1) and placeholder (4.5:1) */
 .fsheet .f input[type=text],.fsheet .f input[type=tel]{border-bottom-color:rgba(46,33,26,.55)}
 .consult--v2 .f input::placeholder,.fsheet .f input::placeholder{color:var(--ink-faint);opacity:1}
+
+/* works: a pair without a 'before' photo shows the 'after' photo whole (design check, 2026-12-22) */
+.cmp.is-solo .cmp__before,.cmp.is-solo .cmp__line,.cmp.is-solo .cmp__hint,.cmp.is-solo .cmp__range,figure.is-solo .gal__hint,figure.is-solo .cmp__arc{display:none}
+/* 821-1100px: the links are hidden, so the menu button shows (design check, 2026-12-22) */
+@media (max-width:1100px){.hd__menu{display:grid}}

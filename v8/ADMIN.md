@@ -31,4 +31,4 @@
 
 
 ## Vercel
-הכתובת הישנה `ruth-soffer-landing-v8.vercel.app` מפנה עכשיו כל כתובת, כולל דף הבית ו־/admin, לעמוד המקביל ב־Cloudflare (`vercel.json`).
+הכתובת `ruth-soffer-landing-v8.vercel.app` מגישה עותק מלא של האתר (מאותו ריפו, מתעדכן בכל דחיפה). הכתובת הראשית היא Cloudflare: ה-canonical מצביע עליה, ו־/admin ב-Vercel מפנה לפאנל ב-Cloudflare, כי הכניסה עם GitHub עובדת רק שם.

@@ -107,6 +107,9 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     after.src = item.after; after.alt = "אחרי: " + item.cap;
     if (item.before) { before.src = item.before; before.alt = "לפני: " + item.cap; before.hidden = false; empty.hidden = true; }
     else { before.removeAttribute("src"); before.hidden = true; empty.hidden = false; }
+    /* no 'before' photo yet: show the 'after' photo whole, without the slider or an empty slot */
+    box.classList.toggle("is-solo", !item.before);
+    const fig = box.closest("figure"); if (fig) fig.classList.toggle("is-solo", !item.before);
     const cap = $(`[data-cap-out=${box.dataset.cmp}]`); if (cap) cap.textContent = item.cap;
   };
   const galIdx = {};
