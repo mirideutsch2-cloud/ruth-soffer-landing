@@ -72,7 +72,7 @@ mark.tbc{background:none;color:var(--accent);font-size:var(--fs-micro);font-weig
 
 /* ---------- 01 hero ---------- */
 .hero{padding:var(--inset)}
-.hero__card{position:relative;min-height:max(640px,calc(100svh - 2 * var(--inset)));border-radius:var(--r-lg);background:radial-gradient(110% 90% at 18% 8%,#F8F4EE 0%,var(--studio) 55%,var(--studio-2) 100%);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:calc(var(--hd-h) + 56px) calc(var(--margin) - var(--inset)) clamp(40px,5vw,72px)}
+.hero__card{position:relative;min-height:max(520px,calc(100svh - 2 * var(--inset)));border-radius:var(--r-lg);background:radial-gradient(110% 90% at 18% 8%,#F8F4EE 0%,var(--studio) 55%,var(--studio-2) 100%);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:calc(var(--hd-h) + 56px) calc(var(--margin) - var(--inset)) clamp(40px,5vw,72px)}
 .hero__copy{grid-column:1 / span 7;align-self:end;position:relative;z-index:2}
 .hero__title{font-family:var(--font-display);font-weight:200;font-size:var(--fs-h1);line-height:.92;margin:18px 0 clamp(22px,2.4vw,34px);text-wrap:nowrap}
 .hero__title .ln{display:block}
@@ -1301,3 +1301,26 @@ html.has-fsheet .dock,html.has-fsheet .wa{opacity:0;pointer-events:none}
 .cmp.is-solo .cmp__before,.cmp.is-solo .cmp__line,.cmp.is-solo .cmp__hint,.cmp.is-solo .cmp__range,figure.is-solo .gal__hint,figure.is-solo .cmp__arc{display:none}
 /* 821-1100px: the links are hidden, so the menu button shows (design check, 2026-12-22) */
 @media (max-width:1100px){.hd__menu{display:grid}}
+/* strip: ink text and brows on the metallic gold, contrast 5-10:1 (2026-12-22, her choice) */
+.strip{color:var(--ink)}
+.strip__set li{color:var(--ink);text-shadow:none}
+.strip__set li::after{background:var(--ink);filter:none}
+/* tablet portrait: the portrait circle also follows the screen height, so the hero fits one screen (2026-12-22) */
+@media (min-width:600px) and (max-width:820px){.hero__obj--ruth{width:min(86%,calc(100svh - 500px))}}
+/* process: the price line closes the section, with the main CTA under it (2026-12-22, her choice) */
+.path .giant__cap.path__close{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:clamp(40px,4vw,64px) var(--margin) var(--section)}
+.path__close p{margin:0;font-size:var(--fs-lead);font-weight:500;color:var(--ink)}
+.path__close .pill{font-size:var(--fs-body)}
+/* call button in the mobile header, next to WhatsApp (2026-12-22, her choice) */
+.hd__tel{display:none!important}
+@media (max-width:820px){.hd__tel{display:grid!important}}
+/* service area right under the hero buttons (2026-12-22, her choice) */
+.hero__area{margin:14px 0 0;font-size:var(--fs-micro);font-weight:600;color:var(--ink-dim)}
+/* hover from Ruth's world: a thin gold line, a gold edge. Desktop only, no glow (design check, 2026-12-22) */
+@media (hover:hover) and (pointer:fine){
+  .hd__links a{background-image:linear-gradient(#B08D57,#B08D57);background-repeat:no-repeat;background-size:0 1px;background-position:50% calc(100% - 9px);transition:background-color .3s var(--ease-out),background-size .45s var(--ease-out)}
+  .hd__links a:hover:not(.is-on){background-color:transparent;background-image:linear-gradient(#B08D57,#B08D57);background-repeat:no-repeat;background-position:50% calc(100% - 9px);background-size:calc(100% - 28px) 1px}
+  .chipb:not([aria-pressed=true]):hover,.chipr:hover input:not(:checked)+span{border-color:#B08D57;color:var(--gold-deep);background:rgba(176,141,87,.08)}
+  .heal .ticks li:not(.is-on):hover{opacity:.55}
+  .heal .ticks li:not(.is-on):hover .ticks__d{color:#B08D57}
+}
