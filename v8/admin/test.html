@@ -21,7 +21,7 @@ const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare ro
 const PUBLIC = "התמונה תהיה גלויה באתר לכולם. לחתוך שמות ומספרי טלפון לפני העלאה.";
 const pair = [
   { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
-  { name: "before", label: "לפני", widget: "ruthimage", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה. " + PUBLIC },
+  { name: "before", label: "לפני", widget: "ruthimage", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה" },
   { name: "after", label: "אחרי", widget: "ruthimage", hint: PUBLIC }
 ];
 
@@ -71,7 +71,7 @@ const RuthImagePreview = createClass({
 CMS.registerWidget("ruthimage", RuthImageControl, RuthImagePreview);
 
 CMS.registerPreviewStyle("preview.css");
-Promise.all(["works","site"].map(n=>fetch("../content/"+n+".json").then(r=>r.text()))).then(([w,st])=>{window.repoFiles={v8:{content:{"works.json":{content:w,path:"v8/content/works.json"},"site.json":{content:st,path:"v8/content/site.json"}}}};
+Promise.all(["works","site"].map(n=>fetch("../content/"+n+".json").then(r=>r.text()))).then(([w,st])=>Promise.all(["b1","b2","b3","b4","b5","l1","l2","l3","l4","l5","w1","w2","w3","w4","w5","w6","w7","w8"].map(n=>fetch("../assets/uploads/"+n+".jpg").then(r=>r.blob()).then(b=>[n+".jpg",{path:"v8/assets/uploads/"+n+".jpg",fileObj:new File([b],n+".jpg"),toString(){return URL.createObjectURL(b)}}]))).then(m=>[w,st,m])).then(([w,st,m])=>{const up={};m.forEach(([k,v])=>up[k]={content:v,path:v.path});window.repoFiles={v8:{content:{"works.json":{content:w,path:"v8/content/works.json"},"site.json":{content:st,path:"v8/content/site.json"}},assets:{uploads:up}}};
 CMS.init({
   config: {
     load_config_file: false,
