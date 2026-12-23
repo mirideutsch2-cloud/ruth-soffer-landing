@@ -165,7 +165,7 @@ div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-C
 [class*="-CardImage"]{object-fit:cover!important;height:100%!important}
 /* the gallery grid is virtualised and positions tiles from the left; in RTL that cut the last column and added a sideways scrollbar */
 [class*="-CardGridContainer"]{direction:ltr}
-[class*="-CardGridContainer"] div{overflow-x:hidden!important}
+[class*="-CardGridContainer"] [style*="will-change"]{overflow-x:hidden!important}
 [class*="-CardGridContainer"] [class*="-Card-"],[class*="-CardGridContainer"] [class$="-Card"]{direction:rtl}
 [class*="-CardGridContainer"] [class*="-Card-"]:focus,[class*="-CardGridContainer"] [class$="-Card"]:focus{box-shadow:0 0 0 4px var(--r-gold)!important;border-color:var(--r-gold)!important}
 [class*="-InsertButton"]{background:var(--r-ink)!important;color:#fff!important;border-radius:999px!important}
