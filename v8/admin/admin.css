@@ -134,3 +134,32 @@ a[data-testid="site"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 [class*="-GoBackButtonStyle"]:hover{color:var(--r-gold-deep)!important}
 [class*="-LoginButtonIcon"]{display:inline-flex!important;align-items:center;justify-content:center;top:auto!important;transform:none!important;line-height:0}[class*="-LoginButtonIcon"] svg{display:block!important}
 [class*="-LoginButtonIcon"],[class*="-LoginButtonIcon"] svg{flex:none!important;min-width:20px!important;max-width:none!important}
+
+/* ---------- simple photo field (widget "ruthimage", 2026-12-23) ----------
+   One big photo + one clear button. No file names, no paths. */
+.ruth-img{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--r-paper);border:1px solid var(--r-line);border-radius:0 16px 16px 16px}
+.ruth-img__pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--r-studio);cursor:pointer}
+.ruth-img__empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border:1.5px dashed rgba(46,33,26,.25);border-radius:12px;background:var(--r-bg);color:var(--r-faint);font-size:1rem;cursor:pointer}
+.ruth-img__empty:hover{border-color:var(--r-gold);color:var(--r-gold-deep)}
+.ruth-img__acts{display:flex;flex-wrap:wrap;gap:8px}
+.ruth-img__btn,.ruth-img__rm{min-height:44px;padding:0 22px;border-radius:999px;font-size:1rem;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.ruth-img__btn{border:0;background:var(--r-ink);color:#fff}
+.ruth-img__btn:hover{background:var(--r-gold-deep)}
+.ruth-img__rm{border:1px solid var(--r-line);background:transparent;color:#9B3B2A}
+.ruth-img__rm:hover{background:rgba(155,59,42,.08)}
+.ruth-img button:focus-visible,.ruth-img__pic:focus-visible{outline:2px solid var(--r-gold);outline-offset:3px}
+
+/* ---------- before / after pair card: before on the right, after on the left, caption under them ---------- */
+div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img) > [class*="-ControlContainer"]:first-child{grid-column:1/-1;order:3}
+div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img) > [class*="-ControlContainer"]{margin-top:16px}
+@media (max-width:640px){
+  div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img){grid-template-columns:1fr}
+}
+
+/* ---------- media gallery: big photo tiles, file names hidden ---------- */
+[class*="-CardGridContainer"]{gap:16px!important}
+[class*="-Card-"],[class$="-Card"]{border-radius:16px!important;overflow:hidden}
+[class*="-CardText"],[class*="-CardFileName"],[class*="-DraftText"]{display:none!important}
+[class*="-CardImageWrapper"]{height:100%!important}
+[class*="-CardImage"]{object-fit:cover!important;height:100%!important}
