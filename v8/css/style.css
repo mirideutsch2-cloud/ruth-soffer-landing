@@ -1324,3 +1324,9 @@ html.has-fsheet .dock,html.has-fsheet .wa{opacity:0;pointer-events:none}
   .heal .ticks li:not(.is-on):hover{opacity:.55}
   .heal .ticks li:not(.is-on):hover .ticks__d{color:#B08D57}
 }
+
+/* hero title wakes up: each line comes into focus once, on load (blur to sharp, the same family as [data-reveal]; 2026-12-23) */
+@keyframes heroWake{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+.js .hero__title>.ln:first-child{animation:heroWake 1.3s cubic-bezier(.22,1,.36,1) .15s both}
+.js .hero__title .ln__t{animation:heroWake 1.3s cubic-bezier(.22,1,.36,1) .4s both}
+@media (prefers-reduced-motion:reduce){.js .hero__title>.ln:first-child,.js .hero__title .ln__t{animation:none}}
