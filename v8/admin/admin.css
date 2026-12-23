@@ -138,8 +138,8 @@ a[data-testid="site"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 /* ---------- simple photo field (widget "ruthimage", 2026-12-23) ----------
    One big photo + one clear button. No file names, no paths. */
 .ruth-img{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--r-paper);border:1px solid var(--r-line);border-radius:0 16px 16px 16px}
-.ruth-img__pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--r-studio);cursor:pointer}
-.ruth-img__empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border:1.5px dashed rgba(46,33,26,.25);border-radius:12px;background:var(--r-bg);color:var(--r-faint);font-size:1rem;cursor:pointer}
+.ruth-img__pic{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--r-studio);cursor:pointer}
+.ruth-img__empty{display:grid;place-items:center;width:100%;aspect-ratio:1/1;border:1.5px dashed rgba(46,33,26,.25);border-radius:12px;background:var(--r-bg);color:var(--r-faint);font-size:1rem;cursor:pointer}
 .ruth-img__empty:hover{border-color:var(--r-gold);color:var(--r-gold-deep)}
 .ruth-img__acts{display:flex;flex-wrap:wrap;gap:8px}
 .ruth-img__btn,.ruth-img__rm{min-height:44px;padding:0 22px;border-radius:999px;font-size:1rem;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
@@ -163,3 +163,9 @@ div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-C
 [class*="-CardText"],[class*="-CardFileName"],[class*="-DraftText"]{display:none!important}
 [class*="-CardImageWrapper"]{height:100%!important}
 [class*="-CardImage"]{object-fit:cover!important;height:100%!important}
+/* the gallery grid is virtualised and positions tiles from the left; in RTL that cut the last column and added a sideways scrollbar */
+[class*="-CardGridContainer"]{direction:ltr;overflow-x:hidden!important}
+[class*="-CardGridContainer"] [class*="-Card-"],[class*="-CardGridContainer"] [class$="-Card"]{direction:rtl}
+[class*="-CardGridContainer"] [class*="-Card-"]:focus,[class*="-CardGridContainer"] [class$="-Card"]:focus{box-shadow:0 0 0 4px var(--r-gold)!important;border-color:var(--r-gold)!important}
+[class*="-InsertButton"]{background:var(--r-ink)!important;color:#fff!important;border-radius:999px!important}
+[class*="-InsertButton"]:disabled{background:var(--r-studio)!important;color:var(--r-faint)!important}
