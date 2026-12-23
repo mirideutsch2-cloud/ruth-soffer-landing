@@ -18,11 +18,57 @@ const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
 const BRANCH = "main";
 const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
 
+const PUBLIC = "התמונה תהיה גלויה באתר לכולם. לחתוך שמות ומספרי טלפון לפני העלאה.";
 const pair = [
   { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
-  { name: "before", label: "תמונה לפני", widget: "image", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה. כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." },
-  { name: "after", label: "תמונה אחרי", widget: "image", hint: "כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." }
+  { name: "before", label: "לפני", widget: "ruthimage", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה" },
+  { name: "after", label: "אחרי", widget: "ruthimage", hint: PUBLIC }
 ];
+
+/* One friendly image field for Ruth: a big photo, one clear button that opens the gallery (pick a photo or upload a new one),
+   no file names. Saves the same value as Decap's image widget ("/assets/uploads/x.jpg"), so the site reads it unchanged.
+   Media plumbing follows Decap's own file widget (controlID + mediaPaths). */
+const RuthImageControl = createClass({
+  getInitialState() { return { cid: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "ri-" + Date.now() + Math.random() }; },
+  shouldComponentUpdate(next) {
+    if (next.value !== this.props.value || next.getAsset !== this.props.getAsset) return true;
+    const mp = next.mediaPaths && next.mediaPaths.get(this.state.cid);
+    return !!(mp && mp !== next.value);
+  },
+  componentDidUpdate() {
+    const { mediaPaths, value, onRemoveInsertedMedia, onChange } = this.props;
+    const mp = mediaPaths && mediaPaths.get(this.state.cid);
+    if (mp && mp !== value) onChange(mp);
+    else if (mp && mp === value && onRemoveInsertedMedia) onRemoveInsertedMedia(this.state.cid);
+  },
+  componentWillUnmount() { if (this.props.onRemoveMediaControl) this.props.onRemoveMediaControl(this.state.cid); },
+  open(e) {
+    e.preventDefault();
+    const { field, onOpenMediaLibrary, value } = this.props;
+    onOpenMediaLibrary({ controlID: this.state.cid, forImage: true, privateUpload: false, value: value || "", allowMultiple: false, field });
+  },
+  clear(e) {
+    e.preventDefault();
+    if (this.props.onClearMediaControl) this.props.onClearMediaControl(this.state.cid);
+    this.props.onChange("");
+  },
+  render() {
+    const { value, field, getAsset, forID } = this.props;
+    let src = "";
+    if (value) { try { src = String(getAsset(value, field) || value); } catch (err) { src = value; } }
+    const optional = field.get("required") === false;
+    return h("div", { className: "ruth-img", id: forID },
+      src ? h("img", { className: "ruth-img__pic", src, alt: "", onClick: this.open })
+          : h("button", { type: "button", className: "ruth-img__empty", onClick: this.open }, "עוד אין כאן תמונה"),
+      h("div", { className: "ruth-img__acts" },
+        h("button", { type: "button", className: "ruth-img__btn", onClick: this.open }, value ? "להחליף תמונה" : "להוסיף תמונה"),
+        optional && value ? h("button", { type: "button", className: "ruth-img__rm", onClick: this.clear }, "להסיר") : null));
+  }
+});
+const RuthImagePreview = createClass({
+  render() { const { value, getAsset, field } = this.props; return value ? h("img", { src: String(getAsset(value, field) || value), alt: "" }) : null; }
+});
+CMS.registerWidget("ruthimage", RuthImageControl, RuthImagePreview);
 
 CMS.registerPreviewStyle("preview.css");
 CMS.init({
@@ -42,8 +88,8 @@ CMS.init({
         files: [{
           name: "works", label: "גלריית העבודות", file: DIR + "content/works.json",
           fields: [
-            { name: "brows", label: "גבות", label_singular: "זוג תמונות", widget: "list", summary: "{{fields.cap}}", fields: pair },
-            { name: "lips", label: "שפתיים", label_singular: "זוג תמונות", widget: "list", summary: "{{fields.cap}}", fields: pair }
+            { name: "brows", label: "גבות", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair },
+            { name: "lips", label: "שפתיים", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair }
           ]
         }]
       },
@@ -65,7 +111,7 @@ CMS.init({
               { name: "a", label: "תשובה", widget: "text" }
             ]},
             { name: "voices", label: "צילומי מסך מוואטסאפ", label_singular: "צילום מסך", widget: "list", summary: "{{fields.alt}}", fields: [
-              { name: "image", label: "צילום מסך", widget: "image", hint: "כל תמונה שעולה כאן ציבורית לתמיד, גם אם מוחקים אותה אחר כך. לחתוך שם ומספר טלפון לפני העלאה." },
+              { name: "image", label: "צילום מסך", widget: "ruthimage", hint: PUBLIC },
               { name: "alt", label: "תיאור קצר (לנגישות)", widget: "string", required: false }
             ]}
           ]
