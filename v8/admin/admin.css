@@ -173,4 +173,6 @@ div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-C
 /* phones: Decap's editor is fixed at 800px wide, so on a phone it ran off the screen. Let it fit the screen. */
 @media (max-width:800px){
   [class*="-EditorContainer"],[class*="-ToolbarContainer"]{min-width:0!important}
+  [class*="-ToolbarSectionMeta"],[class*="-BackCollection"]{display:none!important}
+  [class*="-ToolbarSectionBackLink"]{padding-inline:12px!important}
 }
