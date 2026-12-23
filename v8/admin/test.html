@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>תצוגת בדיקה · פאנל רות</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Cloudflare Pages redeploys the site.
+     Set REPO below to the GitHub repository ("owner/name"). Sign-in goes through /api/auth and /api/callback (see ADMIN.md). -->
+<script>window.CMS_MANUAL_INIT = true;</script>
+<script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script><!-- pinned: the theme in admin.css relies on this version's class names -->
+<script>
+const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
+const BRANCH = "main";
+const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
+
+const PUBLIC = "התמונה תהיה גלויה באתר לכולם. לחתוך שמות ומספרי טלפון לפני העלאה.";
+const pair = [
+  { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
+  { name: "before", label: "לפני", widget: "ruthimage", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה. " + PUBLIC },
+  { name: "after", label: "אחרי", widget: "ruthimage", hint: PUBLIC }
+];
+
+/* One friendly image field for Ruth: a big photo, one clear button that opens the gallery (pick a photo or upload a new one),
+   no file names. Saves the same value as Decap's image widget ("/assets/uploads/x.jpg"), so the site reads it unchanged.
+   Media plumbing follows Decap's own file widget (controlID + mediaPaths). */
+const RuthImageControl = createClass({
+  getInitialState() { return { cid: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "ri-" + Date.now() + Math.random() }; },
+  shouldComponentUpdate(next) {
+    if (next.value !== this.props.value || next.getAsset !== this.props.getAsset) return true;
+    const mp = next.mediaPaths && next.mediaPaths.get(this.state.cid);
+    return !!(mp && mp !== next.value);
+  },
+  componentDidUpdate() {
+    const { mediaPaths, value, onRemoveInsertedMedia, onChange } = this.props;
+    const mp = mediaPaths && mediaPaths.get(this.state.cid);
+    if (mp && mp !== value) onChange(mp);
+    else if (mp && mp === value && onRemoveInsertedMedia) onRemoveInsertedMedia(this.state.cid);
+  },
+  componentWillUnmount() { if (this.props.onRemoveMediaControl) this.props.onRemoveMediaControl(this.state.cid); },
+  open(e) {
+    e.preventDefault();
+    const { field, onOpenMediaLibrary, value } = this.props;
+    onOpenMediaLibrary({ controlID: this.state.cid, forImage: true, privateUpload: false, value: value || "", allowMultiple: false, field });
+  },
+  clear(e) {
+    e.preventDefault();
+    if (this.props.onClearMediaControl) this.props.onClearMediaControl(this.state.cid);
+    this.props.onChange("");
+  },
+  render() {
+    const { value, field, getAsset, forID } = this.props;
+    let src = "";
+    if (value) { try { src = String(getAsset(value, field) || value); } catch (err) { src = value; } }
+    const optional = field.get("required") === false;
+    return h("div", { className: "ruth-img", id: forID },
+      src ? h("img", { className: "ruth-img__pic", src, alt: "", onClick: this.open })
+          : h("button", { type: "button", className: "ruth-img__empty", onClick: this.open }, "עוד אין כאן תמונה"),
+      h("div", { className: "ruth-img__acts" },
+        h("button", { type: "button", className: "ruth-img__btn", onClick: this.open }, value ? "להחליף תמונה" : "להוסיף תמונה"),
+        optional && value ? h("button", { type: "button", className: "ruth-img__rm", onClick: this.clear }, "להסיר") : null));
+  }
+});
+const RuthImagePreview = createClass({
+  render() { const { value, getAsset, field } = this.props; return value ? h("img", { src: String(getAsset(value, field) || value), alt: "" }) : null; }
+});
+CMS.registerWidget("ruthimage", RuthImageControl, RuthImagePreview);
+
+CMS.registerPreviewStyle("preview.css");
+Promise.all(["works","site"].map(n=>fetch("../content/"+n+".json").then(r=>r.text()))).then(([w,st])=>{window.repoFiles={v8:{content:{"works.json":{content:w,path:"v8/content/works.json"},"site.json":{content:st,path:"v8/content/site.json"}}}};
+CMS.init({
+  config: {
+    load_config_file: false,
+    logo_url: location.origin + "/assets/logo/name-gold-deep.svg",
+    locale: "he",
+    backend: { name: "test-repo", _real: "github", repo: REPO, branch: BRANCH, base_url: location.origin, auth_endpoint: "api/auth",
+      commit_messages: { update: "עדכון {{collection}}: {{slug}}", uploadMedia: "העלאת תמונה: {{path}}", deleteMedia: "מחיקת תמונה: {{path}}" } },
+    site_url: location.origin,
+    display_url: location.origin,
+    media_folder: DIR + "assets/uploads",
+    public_folder: "/assets/uploads",
+    collections: [
+      {
+        name: "works", label: "תמונות לפני / אחרי",
+        files: [{
+          name: "works", label: "גלריית העבודות", file: DIR + "content/works.json",
+          fields: [
+            { name: "brows", label: "גבות", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair },
+            { name: "lips", label: "שפתיים", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair }
+          ]
+        }]
+      },
+      {
+        name: "site", label: "תוכן האתר",
+        files: [{
+          name: "site", label: "טקסטים ופרטים", file: DIR + "content/site.json",
+          fields: [
+            { name: "settings", label: "פרטים כלליים", widget: "object", fields: [
+              { name: "whatsapp", label: "מספר וואטסאפ", widget: "string", required: false, hint: "למשל 050-1234567. כל כפתורי הוואטסאפ באתר יפתחו שיחה למספר הזה" },
+              { name: "price", label: "מחיר לטיפול (בלי ₪)", widget: "string", hint: "למשל 1,800. מתעדכן בכל המקומות באתר" }
+            ]},
+            { name: "hero", label: "פתיחת הדף", widget: "object", fields: [
+              { name: "lead", label: "משפט הפתיחה", widget: "text" },
+              { name: "lead_strong", label: "הסיום המודגש", widget: "string" }
+            ]},
+            { name: "faq", label: "שאלות נפוצות", label_singular: "שאלה", widget: "list", summary: "{{fields.q}}", fields: [
+              { name: "q", label: "שאלה", widget: "string" },
+              { name: "a", label: "תשובה", widget: "text" }
+            ]},
+            { name: "voices", label: "צילומי מסך מוואטסאפ", label_singular: "צילום מסך", widget: "list", summary: "{{fields.alt}}", fields: [
+              { name: "image", label: "צילום מסך", widget: "ruthimage", hint: PUBLIC },
+              { name: "alt", label: "תיאור קצר (לנגישות)", widget: "string", required: false }
+            ]}
+          ]
+        }]
+      }
+    ]
+  }
+});});
+</script>
+</body>
+</html>
