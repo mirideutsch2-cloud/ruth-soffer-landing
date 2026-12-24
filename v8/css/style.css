@@ -1343,7 +1343,7 @@ html.js .qa__i.is-open .qa__a{visibility:visible;transition:grid-template-rows .
 .diag:has(#o-brows:checked) .lay--brows,.diag:has(#o-lips:checked) .lay--lips{visibility:visible;transition:opacity .7s var(--ease-out),visibility 0s}
 @media (prefers-reduced-motion:reduce){.dock,.dock.is-away,html.js .qa__a,html.js .qa__i.is-open .qa__a,.lay.cmp{transition:none}}
 /* keyboard focus: a deeper gold that shows on light areas, and the handle of the before/after circle */
-:focus-visible:not(input,[tabindex="-1"]),.pick__o:has(input:focus-visible),.chipr input:focus-visible+span{outline-color:var(--gold-deep)}
+:focus-visible:not(input,[tabindex="-1"]),.qa__q button:focus-visible,.pick__o:has(input:focus-visible),.chipr input:focus-visible+span{outline-color:var(--gold-deep)}
 [tabindex="-1"]:focus{outline:none}
 .cmp__range:focus-visible{opacity:0;outline:none}
 .cmp:has(.cmp__range:focus-visible) .cmp__line b{outline:3px solid var(--ink);outline-offset:2px}
