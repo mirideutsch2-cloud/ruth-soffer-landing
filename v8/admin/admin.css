@@ -55,8 +55,8 @@ body{color:var(--r-ink)!important;-webkit-font-smoothing:antialiased}
 [class*="-ControlPaneContainer"],[class*="-PreviewPaneContainer"]{background:var(--r-bg)!important}
 [class*="-FieldLabel"]{background:var(--r-studio)!important;color:var(--r-dim)!important;border:0!important;border-radius:10px 10px 0 0!important;font-weight:600!important;font-size:.875rem!important;letter-spacing:0!important;text-transform:none!important}
 [class*="-ControlContainer"]:focus-within [class*="-FieldLabel"]{background:var(--r-gold)!important;color:#fff!important}
-input[class*="css-"],textarea[class*="css-"],[class*="-TextControl"],[class*="-ControlContainer"] input,[class*="-ControlContainer"] textarea{background:var(--r-paper)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:0 12px 12px 12px!important;font-size:1rem!important;line-height:1.6!important}
-[class*="-ControlContainer"] input:focus,[class*="-ControlContainer"] textarea:focus{border-color:var(--r-gold)!important;outline:none;box-shadow:0 0 0 3px var(--r-gold-wash)!important}
+input[class*="css-"],textarea[class*="css-"],[class*="-TextControl"]{background:var(--r-paper)!important;color:var(--r-ink)!important;border:1px solid var(--r-line)!important;border-radius:0 12px 12px 12px!important;font-size:1rem!important;line-height:1.6!important}
+input[class*="css-"]:focus,textarea[class*="css-"]:focus{border-color:var(--r-gold)!important;outline:none;box-shadow:0 0 0 3px var(--r-gold-wash)!important}
 [class*="-ControlHint"]{color:var(--r-faint)!important;font-size:.875rem!important}
 [class*="-TopBarContainer"],[class*="-TopBar-"],[class*="-NestedObjectLabel"],[class*="StyledListItemTopBar"]{background:var(--r-studio)!important;color:var(--r-dim)!important;border-radius:10px!important}
 [class*="-ListItem"]{border-radius:12px!important}
@@ -108,7 +108,7 @@ a[data-testid="works"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A/
 a[data-testid="site"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203.5h8l4%204v13H6z%22/%3E%3Cpath%20d%3D%22M14%203.5v4h4%22/%3E%3Cpath%20d%3D%22M9%2012h6M9%2015.5h6%22/%3E%3C/svg%3E")}
 a[data-testid="customers"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%223.5%22/%3E%3Cpath%20d%3D%22M5%2020c.6-4%203.4-6%207-6s6.4%202%207%206%22/%3E%3C/svg%3E")}
 [class*="-AppHeaderNavList"] li:first-child{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%224%22/%3E%3Cpath%20d%3D%22M8%209h8M8%2012.5h8M8%2016h5%22/%3E%3C/svg%3E")}
-[class*="-AppHeaderNavList"] li:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%223.5%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%221.7%22/%3E%3Cpath%20d%3D%22M21%2016l-4.5-4.5L8%2019.5%22/%3E%3C/svg%3E")}
+[class*="-AppHeaderNavList"] li:last-child{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%223.5%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%221.7%22/%3E%3Cpath%20d%3D%22M21%2016l-4.5-4.5L8%2019.5%22/%3E%3C/svg%3E")}
 [class*="-SearchContainer"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2211%22%20r%3D%226.5%22/%3E%3Cpath%20d%3D%22M20%2020l-4.2-4.2%22/%3E%3C/svg%3E")}
 
 /* header links: icon + word with air between them */
@@ -135,28 +135,6 @@ a[data-testid="customers"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http
 [class*="-GoBackButtonStyle"]:hover{color:var(--r-gold-deep)!important}
 [class*="-LoginButtonIcon"]{display:inline-flex!important;align-items:center;justify-content:center;top:auto!important;transform:none!important;line-height:0}[class*="-LoginButtonIcon"] svg{display:block!important}
 [class*="-LoginButtonIcon"],[class*="-LoginButtonIcon"] svg{flex:none!important;min-width:20px!important;max-width:none!important}
-
-/* ---------- simple photo field (widget "ruthimage", 2026-12-23) ----------
-   One big photo + one clear button. No file names, no paths. */
-.ruth-img{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--r-paper);border:1px solid var(--r-line);border-radius:0 16px 16px 16px}
-.ruth-img__pic{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--r-studio);cursor:pointer}
-.ruth-img__empty{display:grid;place-items:center;width:100%;aspect-ratio:1/1;border:1.5px dashed rgba(46,33,26,.25);border-radius:12px;background:var(--r-bg);color:var(--r-faint);font-size:1rem;cursor:pointer}
-.ruth-img__empty:hover{border-color:var(--r-gold);color:var(--r-gold-deep)}
-.ruth-img__acts{display:flex;flex-wrap:wrap;gap:8px}
-.ruth-img__btn,.ruth-img__rm{min-height:44px;padding:0 22px;border-radius:999px;font-size:1rem;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
-.ruth-img__btn{border:0;background:var(--r-ink);color:#fff}
-.ruth-img__btn:hover{background:var(--r-gold-deep)}
-.ruth-img__rm{border:1px solid var(--r-line);background:transparent;color:#9B3B2A}
-.ruth-img__rm:hover{background:rgba(155,59,42,.08)}
-.ruth-img button:focus-visible,.ruth-img__pic:focus-visible{outline:2px solid var(--r-gold);outline-offset:3px}
-
-/* ---------- before / after pair card: before on the right, after on the left, caption under them ---------- */
-div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
-div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img) > [class*="-ControlContainer"]:first-child{grid-column:1/-1;order:3}
-div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img) > [class*="-ControlContainer"]{margin-top:16px}
-@media (max-width:640px){
-  div:has(> [class*="-ControlContainer"]:nth-child(2) .ruth-img):has(> [class*="-ControlContainer"]:nth-child(3) .ruth-img){grid-template-columns:1fr}
-}
 
 /* ---------- media gallery: big photo tiles, file names hidden ---------- */
 [class*="-CardGridContainer"]{gap:16px!important}

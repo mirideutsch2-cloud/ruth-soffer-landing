@@ -7,6 +7,7 @@
 <title>ניהול תוכן · רות סופר</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="panel.css">
 </head>
 <body>
 <!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Cloudflare Pages redeploys the site.
@@ -17,58 +18,6 @@
 const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
 const BRANCH = "main";
 const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
-
-const PUBLIC = "התמונה תהיה גלויה באתר לכולם. לחתוך שמות ומספרי טלפון לפני העלאה.";
-const pair = [
-  { name: "cap", label: "כיתוב קצר", widget: "string", hint: "למשל: גבות פודרה, תקריב" },
-  { name: "before", label: "לפני", widget: "ruthimage", required: false, hint: "אפשר להשאיר ריק עד שיש תמונה" },
-  { name: "after", label: "אחרי", widget: "ruthimage", hint: PUBLIC }
-];
-
-/* One friendly image field for Ruth: a big photo, one clear button that opens the gallery (pick a photo or upload a new one),
-   no file names. Saves the same value as Decap's image widget ("/assets/uploads/x.jpg"), so the site reads it unchanged.
-   Media plumbing follows Decap's own file widget (controlID + mediaPaths). */
-const RuthImageControl = createClass({
-  getInitialState() { return { cid: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "ri-" + Date.now() + Math.random() }; },
-  shouldComponentUpdate(next) {
-    if (next.value !== this.props.value || next.getAsset !== this.props.getAsset) return true;
-    const mp = next.mediaPaths && next.mediaPaths.get(this.state.cid);
-    return !!(mp && mp !== next.value);
-  },
-  componentDidUpdate() {
-    const { mediaPaths, value, onRemoveInsertedMedia, onChange } = this.props;
-    const mp = mediaPaths && mediaPaths.get(this.state.cid);
-    if (mp && mp !== value) onChange(mp);
-    else if (mp && mp === value && onRemoveInsertedMedia) onRemoveInsertedMedia(this.state.cid);
-  },
-  componentWillUnmount() { if (this.props.onRemoveMediaControl) this.props.onRemoveMediaControl(this.state.cid); },
-  open(e) {
-    e.preventDefault();
-    const { field, onOpenMediaLibrary, value } = this.props;
-    onOpenMediaLibrary({ controlID: this.state.cid, forImage: true, privateUpload: false, value: value || "", allowMultiple: false, field });
-  },
-  clear(e) {
-    e.preventDefault();
-    if (this.props.onClearMediaControl) this.props.onClearMediaControl(this.state.cid);
-    this.props.onChange("");
-  },
-  render() {
-    const { value, field, getAsset, forID } = this.props;
-    let src = "";
-    if (value) { try { src = String(getAsset(value, field) || value); } catch (err) { src = value; } }
-    const optional = field.get("required") === false;
-    return h("div", { className: "ruth-img", id: forID },
-      src ? h("img", { className: "ruth-img__pic", src, alt: "", onClick: this.open })
-          : h("button", { type: "button", className: "ruth-img__empty", onClick: this.open }, "עוד אין כאן תמונה"),
-      h("div", { className: "ruth-img__acts" },
-        h("button", { type: "button", className: "ruth-img__btn", onClick: this.open }, value ? "להחליף תמונה" : "להוסיף תמונה"),
-        optional && value ? h("button", { type: "button", className: "ruth-img__rm", onClick: this.clear }, "להסיר") : null));
-  }
-});
-const RuthImagePreview = createClass({
-  render() { const { value, getAsset, field } = this.props; return value ? h("img", { src: String(getAsset(value, field) || value), alt: "" }) : null; }
-});
-CMS.registerWidget("ruthimage", RuthImageControl, RuthImagePreview);
 
 /* "לקוחות" in the side menu: opens Ruth's Google Sheet with the enquiries, through customers.html.
    Decap has no way to add a menu link of our own, so we copy its last item each time the menu is drawn. */
@@ -82,11 +31,18 @@ new MutationObserver(() => {
   item.closest("ul").append(li);
 }).observe(document.body, { childList: true, subtree: true });
 
-CMS.registerPreviewStyle("preview.css");
+</script>
+<script src="../js/photo.js"></script>
+<script src="kit.js"></script>
+<script src="pairs.js"></script>
+<script src="words.js"></script>
+<script src="panel.js"></script>
+<script>
 CMS.init({
   config: {
     load_config_file: false,
-    logo_url: location.origin + "/assets/logo/name-gold-deep.svg",
+    logo_url: location.origin + "/assets/logo/name-gold-deep.svg",   // the sign-in page
+    logo: { src: location.origin + "/assets/logo/name-gold-deep.svg", show_in_header: true },
     locale: "he",
     backend: { name: "github", repo: REPO, branch: BRANCH, base_url: location.origin, auth_endpoint: "api/auth",
       commit_messages: { update: "עדכון {{collection}}: {{slug}}", uploadMedia: "העלאת תמונה: {{path}}", deleteMedia: "מחיקת תמונה: {{path}}" } },
@@ -96,36 +52,35 @@ CMS.init({
     public_folder: "/assets/uploads",
     collections: [
       {
-        name: "works", label: "תמונות לפני / אחרי",
+        name: "works", label: "תמונות לפני / אחרי", editor: { preview: false },
         files: [{
           name: "works", label: "גלריית העבודות", file: DIR + "content/works.json",
           fields: [
-            { name: "brows", label: "גבות", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair },
-            { name: "lips", label: "שפתיים", label_singular: "זוג תמונות לפני ואחרי", widget: "list", summary: "{{fields.cap}}", fields: pair }
+            { name: "brows", label: "גבות", widget: "ruthpairs" },
+            { name: "lips", label: "שפתיים", widget: "ruthpairs" }
           ]
         }]
       },
       {
-        name: "site", label: "תוכן האתר",
+        name: "site", label: "תוכן האתר", editor: { preview: false },
         files: [{
-          name: "site", label: "טקסטים ופרטים", file: DIR + "content/site.json",
+          name: "site", label: "מחיר, טקסטים ושאלות", file: DIR + "content/site.json",
           fields: [
-            { name: "settings", label: "פרטים כלליים", widget: "object", fields: [
-              { name: "whatsapp", label: "מספר וואטסאפ", widget: "string", required: false, hint: "למשל 050-1234567. כל כפתורי הוואטסאפ באתר יפתחו שיחה למספר הזה" },
-              { name: "price", label: "מחיר לטיפול (בלי ₪)", widget: "string", hint: "למשל 1,800. מתעדכן בכל המקומות באתר" }
+            { name: "settings", label: "מחיר וטלפון", widget: "ruthtexts", parts: [
+              { name: "price", look: "price", label: "מחיר לטיפול", note: "מתעדכן בכל המקומות באתר" },
+              { name: "whatsapp", look: "phone", label: "מספר הוואטסאפ שלך", note: "כל כפתורי הוואטסאפ באתר פותחים שיחה למספר הזה" }
             ]},
-            { name: "hero", label: "פתיחת הדף", widget: "object", fields: [
-              { name: "lead", label: "משפט הפתיחה", widget: "text" },
-              { name: "lead_strong", label: "הסיום המודגש", widget: "string" }
+            { name: "hero", label: "הפתיחה של האתר", widget: "ruthtexts", parts: [
+              { name: "lead", look: "text", label: "משפט הפתיחה" },
+              { name: "lead_strong", look: "strong", label: "הסוף שלו, בהדגשה" }
             ]},
-            { name: "faq", label: "שאלות נפוצות", label_singular: "שאלה", widget: "list", summary: "{{fields.q}}", fields: [
-              { name: "q", label: "שאלה", widget: "string" },
-              { name: "a", label: "תשובה", widget: "text" }
-            ]},
-            { name: "voices", label: "צילומי מסך מוואטסאפ", label_singular: "צילום מסך", widget: "list", summary: "{{fields.alt}}", fields: [
-              { name: "image", label: "צילום מסך", widget: "ruthimage", hint: PUBLIC },
-              { name: "alt", label: "תיאור קצר (לנגישות)", widget: "string", required: false }
-            ]}
+            { name: "faq", label: "שאלות ותשובות", widget: "ruthfaq", required: false }
+          ]
+        }, {
+          /* the same file, its own screen: Decap keeps the fields it doesn't show */
+          name: "voices", label: "הודעות מלקוחות", file: DIR + "content/site.json",
+          fields: [
+            { name: "voices", label: "הודעות מלקוחות", widget: "ruthvoices", required: false }
           ]
         }]
       }

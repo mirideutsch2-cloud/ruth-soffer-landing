@@ -7,16 +7,12 @@
 <title>לקוחות · רות סופר</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="admin.css">
-<style>
-.go{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;font-size:1.125rem;line-height:1.6}
-.go p{margin:0;max-width:30rem}
-.go a{color:var(--r-gold-deep)}
-</style>
+<link rel="stylesheet" href="panel.css">
 </head>
 <body>
 <!-- Opened by the panel's "לקוחות" button: asks our own server for the address of Ruth's Google Sheet and goes there.
      No customer details and no address are written in this file. -->
-<main class="go"><p id="say" role="status">פותחת את הגיליון…</p><a href="./">חזרה לפאנל</a></main>
+<main class="rc"><img src="icons/booking.svg" alt=""><h1>לקוחות</h1><p id="say" role="status">פותחת את הגיליון…</p><a class="rp__btn" href="./">חזרה לראשי</a></main>
 <script>
 (async function () {
   const say = t => { document.getElementById("say").textContent = t; };

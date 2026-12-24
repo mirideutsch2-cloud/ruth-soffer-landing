@@ -107,12 +107,13 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   const W = window.RUTH_WORKS || {};
   const showPair = (box, item) => {
     const after = $("[data-after]", box), before = $("[data-before]", box), empty = $("[data-before-empty]", box);
-    after.src = item.after; after.alt = "אחרי: " + item.cap;
-    if (item.before) { before.src = item.before; before.alt = "לפני: " + item.cap; before.hidden = false; empty.hidden = true; }
+    const now = window.ruthPhoto(item.after), was = window.ruthPhoto(item.before);
+    after.src = now.src; Object.assign(after.style, now.style); after.alt = "אחרי: " + item.cap;
+    if (was.src) { before.src = was.src; Object.assign(before.style, was.style); before.alt = "לפני: " + item.cap; before.hidden = false; empty.hidden = true; }
     else { before.removeAttribute("src"); before.hidden = true; empty.hidden = false; }
     /* no 'before' photo yet: show the 'after' photo whole, without the slider or an empty slot */
-    box.classList.toggle("is-solo", !item.before);
-    const fig = box.closest("figure"); if (fig) fig.classList.toggle("is-solo", !item.before);
+    box.classList.toggle("is-solo", !was.src);
+    const fig = box.closest("figure"); if (fig) fig.classList.toggle("is-solo", !was.src);
     const cap = $(`[data-cap-out=${box.dataset.cmp}]`); if (cap) cap.textContent = item.cap;
   };
   const galIdx = {};
@@ -143,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       list.forEach((item, i) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap); b.setAttribute("aria-pressed", String(!i));
-        const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = item.after; b.append(im);
+        const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; const ph = window.ruthPhoto(item.after); im.src = ph.src; Object.assign(im.style, ph.style); b.append(im);
         b.addEventListener("click", () => galGo(kind, i));
         wrap.append(b);
       });

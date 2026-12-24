@@ -16,6 +16,8 @@ window.__ruthCms = (function () {
   function str(v) { return typeof v === "string" ? v.trim() : ""; }
   function path(v) { return str(v).replace(/^\/+/, ""); }   /* the admin saves "/assets/…"; the page uses "assets/…" */
 
+  function photo(v) { const p = window.ruthPhoto(v); return { src: path(p.src), zoom: p.zoom, x: p.x, y: p.y }; }
+
   function apply(site, works) {
     const S = site.settings || {};
 
@@ -66,7 +68,7 @@ window.__ruthCms = (function () {
 
     /* before / after pairs for the works gallery (read by main.js) */
     if (works && (works.brows || works.lips)) {
-      const clean = list => (list || []).filter(x => str(x.after)).map(x => ({ cap: str(x.cap), before: path(x.before), after: path(x.after) }));
+      const clean = list => (list || []).map(x => ({ cap: str(x.cap), before: photo(x.before), after: photo(x.after) })).filter(x => x.after.src);
       const W = { brows: clean(works.brows), lips: clean(works.lips) };
       if (W.brows.length || W.lips.length) window.RUTH_WORKS = Object.assign({}, window.RUTH_WORKS, W.brows.length ? { brows: W.brows } : {}, W.lips.length ? { lips: W.lips } : {});
     }
