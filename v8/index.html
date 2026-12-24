@@ -35,7 +35,7 @@
 <script defer src="js/works-data.js"></script>
 <script defer src="js/cms.js"></script>
 <script defer src="js/main.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "רות סופר · איפור קבוע לגבות ולשפתיים", "url": "https://ruth-soffer.pages.dev/", "image": "https://ruth-soffer.pages.dev/assets/og.jpg", "telephone": "+972526358724", "description": "איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא. ירושלים (קריית משה) ומעלות.", "priceRange": "₪1,800", "areaServed": [{"@type": "City", "name": "ירושלים"}, {"@type": "City", "name": "מעלות"}], "founder": {"@type": "Person", "name": "רות סופר"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "רות סופר · איפור קבוע לגבות ולשפתיים", "url": "https://ruth-soffer.pages.dev/", "image": "https://ruth-soffer.pages.dev/assets/og.jpg", "telephone": "+972526358724", "description": "איפור קבוע לגבות ולשפתיים במראה טבעי ומחמיא. ירושלים (קריית משה) ומעלות.", "priceRange": "₪1,800", "address": {"@type": "PostalAddress", "addressLocality": "ירושלים", "addressCountry": "IL"}, "areaServed": [{"@type": "City", "name": "ירושלים"}, {"@type": "City", "name": "מעלות"}], "founder": {"@type": "Person", "name": "רות סופר"}}</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -548,7 +548,7 @@
         <ol class="cs__line" aria-hidden="true"><li>טיפול ראשון</li><li>החלמה</li><li>מפגש שני</li><li>האירוע שלך</li></ol>
       </div>
 
-    <!-- FORM: no backend in this draft — JS shows the confirmation. Connect to CRM / email before launch. -->
+    <!-- FORM: js/main.js sends it to functions/api/leads.js, which saves a row in Ruth's Google Sheet. -->
     <form class="form" id="lead" novalidate>
       <h3 class="h3 form__t">אני רוצה פרטים</h3>
       <div class="f">
@@ -569,6 +569,8 @@
       </fieldset>
       <label class="consent"><input type="checkbox" name="ok" required id="f-ok" aria-describedby="e-ok"><span>מאשרת שרות תחזור אליי. <a href="privacy.html">מדיניות פרטיות</a></span></label>
       <span class="f__err" id="e-ok" role="alert" hidden>צריך לאשר כדי שאוכל לחזור אלייך.</span>
+      <!-- trap for spam robots: people never see it, and an enquiry that fills it is refused -->
+      <div hidden><input id="f-trap" name="trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
       <button class="pill pill--solid form__go" type="submit">אני רוצה פרטים</button>
       <p class="form__fine">אחרי השליחה אחזור אלייך לשיחה אישית. בלי התחייבות.</p>
       <div class="form__done" id="done" role="status" aria-live="polite" hidden></div>
@@ -600,7 +602,7 @@
 </main>
 
 <a class="wa" href="#consult" data-wa aria-label="שליחת הודעה לרות בוואטסאפ" title="וואטסאפ לרות"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
-<div class="dock" aria-label="פעולה מהירה">
+<div class="dock" role="group" aria-label="פעולה מהירה">
   <a class="pill pill--solid dock__cta" href="#consult" data-cta>אני רוצה פרטים</a>
   <a class="dock__wa" href="#consult" data-wa aria-label="וואטסאפ לרות"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </div>

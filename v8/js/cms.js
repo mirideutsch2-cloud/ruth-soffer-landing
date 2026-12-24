@@ -57,8 +57,11 @@ window.__ruthCms = (function () {
     /* WhatsApp screenshots */
     const wall = document.querySelector(".voices__wall"), shots = (site.voices || []).filter(x => str(x.image));
     if (wall && shots.length) {
+      /* the page's own markup already has each picture's size: keep it, so nothing jumps while they load */
+      const size = {};
+      wall.querySelectorAll("img").forEach(i => { size[i.getAttribute("src")] = { width: i.getAttribute("width"), height: i.getAttribute("height") }; });
       wall.textContent = "";
-      shots.forEach(x => wall.append(el("figure", {}, [el("img", { src: path(x.image), alt: str(x.alt) || "הודעת וואטסאפ מלקוחה", loading: "lazy" })])));
+      shots.forEach(x => wall.append(el("figure", {}, [el("img", { ...size[path(x.image)], src: path(x.image), alt: str(x.alt) || "הודעת וואטסאפ מלקוחה", loading: "lazy" })])));
     }
 
     /* before / after pairs for the works gallery (read by main.js) */

@@ -9,3 +9,19 @@
 
 /admin/*
   Cache-Control: no-cache
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# The visitors' pages run scripts only from this site and from the animation library's address.
+# It is a second policy beside the one above (browsers apply both). The panel is not included: Decap needs more.
+/
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'
+/index
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'
+/thanks
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'
+/privacy
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'
+/accessibility
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'

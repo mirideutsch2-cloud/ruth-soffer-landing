@@ -52,6 +52,9 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const t = document.querySelector(id); if (!t) return;
     e.preventDefault(); closeSheet();
     if (id === "#lead" || id === "#consult") { openForm(); return; }
+    /* the keyboard goes along with the scroll, so the next Tab continues from there */
+    if (!t.hasAttribute("tabindex")) t.tabIndex = -1;
+    t.focus({ preventScroll: true });
     const st = id === "#faq" && window.__faqST;   /* pinned FAQ: land where it is fully revealed */
     if (st && window.__lenis) { window.__lenis.scrollTo(st.end, { duration: 1.2 }); return; }
     if (st) { scrollTo({ top: st.end, behavior: reduced ? "auto" : "smooth" }); return; }
@@ -64,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   const hd = $(".hd"), menuBtn = $(".hd__menu"), sheet = $("#hd-sheet");
   function closeSheet() { if (!sheet.hidden) { sheet.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } }
   menuBtn.addEventListener("click", () => { const open = sheet.hidden; sheet.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) { closeSheet(); menuBtn.focus(); } });
   let lastY = scrollY;
   addEventListener("scroll", () => {
     const y = scrollY;
@@ -117,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   const galGo = (kind, i, dir) => {
     const list = W[kind], box = $(`[data-cmp=${kind}]`); if (!list || !list.length || !box) return;
     i = (i + list.length) % list.length; galIdx[kind] = i;
-    const p = $(`.ans__p[data-a=${kind}]`); if (p) $$(".th", p).forEach((x, k) => x.classList.toggle("is-on", k === i));
+    const p = $(`.ans__p[data-a=${kind}]`); if (p) $$(".th", p).forEach((x, k) => { x.classList.toggle("is-on", k === i); x.setAttribute("aria-pressed", String(k === i)); });
     const item = list[i];
     if (hasGsap && !reduced) gsap.to(box, { opacity: .2, x: dir ? dir * 24 : 0, duration: .2, onComplete: () => { showPair(box, item); gsap.fromTo(box, { x: dir ? -dir * 24 : 0 }, { opacity: 1, x: 0, duration: .5, ease: "power2.out", clearProps: "opacity,transform" }); } });
     else showPair(box, item);
@@ -139,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
       wrap.innerHTML = "";
       list.forEach((item, i) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap);
+        b.type = "button"; b.className = "th" + (i ? "" : " is-on"); b.setAttribute("aria-label", item.cap); b.setAttribute("aria-pressed", String(!i));
         const im = document.createElement("img"); im.loading = "lazy"; im.alt = ""; im.src = item.after; b.append(im);
         b.addEventListener("click", () => galGo(kind, i));
         wrap.append(b);
@@ -236,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     healRing(p);
     paintHeal(Math.round(f));
   };
-  ticks.forEach(li => { li.tabIndex = 0; li.setAttribute("role", "button"); li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.click(); } }); });
+  /* a plain list for screen readers: the days change with the scroll, and a click is only a shortcut */
   ticks.forEach((li, i) => li.addEventListener("click", () => {
     if (!healPinned()) return paintHeal(i);
     const dist = pin.offsetHeight - innerHeight + 96, y = scrollY + pin.getBoundingClientRect().top + dist * i / (ticks.length - 1);
@@ -296,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const vName = name.value.trim().length > 1, vPhone = /^0\d{8,9}$/.test(digits) || /^972\d{8,9}$/.test(digits), vOk = ok.checked;
     name.setAttribute("aria-invalid", String(!vName)); err("e-name", !vName);
     phone.setAttribute("aria-invalid", String(!vPhone)); err("e-phone", !vPhone);
-    err("e-ok", !vOk);
+    ok.setAttribute("aria-invalid", String(!vOk)); err("e-ok", !vOk);
     if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vOk) return ok.focus();
     /* the enquiry becomes a row in Ruth's Google Sheet (functions/api/leads.js), and only a saved one reaches the thank-you page */
     const kinds = { brows: "איפור קבוע לגבות", lips: "איפור קבוע לשפתיים", both: "איפור קבוע לגבות ולשפתיים" };
@@ -304,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     const go = $(".form__go", form), done = $("#done", form);
     if (go.disabled) return;
     go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = "שולחת…"; done.hidden = true;
-    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), kind: kinds[kind] }) })
+    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), kind: kinds[kind], trap: $("#f-trap").value }) })
       .then(async r => { if (!r.ok) throw new Error(r.status + " " + await r.text()); })
       .then(() => {
         /* the first name and the treatment for the thank-you page (this tab only, never in the URL) */

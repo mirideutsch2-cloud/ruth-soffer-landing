@@ -9,7 +9,9 @@ const DIR = RTL ? -1 : 1;                       // multiply physical x by DIR fo
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-if (reduced) {
+const missing = ["Lenis", "SplitText"].filter(k => !window[k]);
+if (missing.length) console.error("animations are off, these files did not load:", missing.join(", "));
+if (reduced || missing.length) {
   document.querySelectorAll("[data-reveal],[data-split]").forEach(el => (el.style.opacity = 1));
 } else {
   /* smooth scroll */
@@ -24,6 +26,7 @@ if (reduced) {
     document.querySelectorAll("[data-split]").forEach(el => {
       SplitText.create(el, {
         type: "lines,words", mask: "lines", autoSplit: true,
+        aria: el.matches("h1,h2,h3") ? "auto" : "none",   /* a label is allowed on headings only; other text stays readable word by word */
         onSplit: self => gsap.from(self.lines, {
           yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.09,
           scrollTrigger: { trigger: el, start: "top 88%", once: true }

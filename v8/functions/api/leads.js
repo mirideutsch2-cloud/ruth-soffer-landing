@@ -22,8 +22,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (from && from !== "same-origin") return fail(403, "the form was sent from another site");
   if (!env.LEADS_SCRIPT_URL) return fail(503, "LEADS_SCRIPT_URL is not set");
 
+  if (!/^application\/json\b/i.test(request.headers.get("Content-Type") || "")) return fail(415, "the form sends JSON only");
+  const raw = await request.text();
+  if (raw.length > 2000) return fail(413, "too long for the form");
   let d;
-  try { d = await request.json(); } catch (e) { return fail(400, "bad request"); }
+  try { d = JSON.parse(raw); } catch (e) { return fail(400, "bad request"); }
+  if (d && d.trap) return fail(400, "the robots' trap field was filled");   // the page then offers WhatsApp, so nobody real is lost quietly
   const clean = (v, max) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "";
   const lead = { name: clean(d && d.name, 80), phone: clean(d && d.phone, 24), kind: clean(d && d.kind, 60) };
   const digits = lead.phone.replace(/\D/g, "");
