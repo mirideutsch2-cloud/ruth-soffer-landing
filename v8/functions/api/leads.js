@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (lead.name.length < 2 || !lead.kind || !/^(0|972)\d{8,9}$/.test(digits)) return fail(400, "missing or wrong details");
 
   const saving = askSheet(env, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
-  waitUntil(saving.catch(() => {}));   // finish saving even if the visitor already left for WhatsApp; the error is reported below
+  waitUntil(saving.catch(() => {}));   // finish saving even if the visitor closes the page; the error is reported below
   try { await saving; return json(200, { ok: true }); }
   catch (e) { return fail(502, e.message); }
 }
