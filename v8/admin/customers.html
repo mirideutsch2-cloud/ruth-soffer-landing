@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>לקוחות · רות סופר</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<style>
+.go{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;font-size:1.125rem;line-height:1.6}
+.go p{margin:0;max-width:30rem}
+.go a{color:var(--r-gold-deep)}
+</style>
+</head>
+<body>
+<!-- Opened by the panel's "לקוחות" button: asks our own server for the address of Ruth's Google Sheet and goes there.
+     No customer details and no address are written in this file. -->
+<main class="go"><p id="say" role="status">פותחת את הגיליון…</p><a href="./">חזרה לפאנל</a></main>
+<script>
+(async function () {
+  const say = t => { document.getElementById("say").textContent = t; };
+  const WHY = {
+    401: "צריך להתחבר קודם לפאנל, ואז ללחוץ שוב על לקוחות.",
+    403: "לחשבון הזה אין הרשאה לערוך את האתר, ולכן הגיליון לא נפתח.",
+    503: "הגיליון של גוגל עוד לא חובר לאתר."
+  };
+  let token = "";
+  try { token = (JSON.parse(localStorage.getItem("decap-cms-user")) || {}).token || ""; } catch (e) { console.error("customers: could not read the panel sign-in", e); }
+  if (!token) return say(WHY[401]);
+  try {
+    const r = await fetch("/api/leads", { headers: { Authorization: "Bearer " + token } });
+    const d = await r.json();
+    if (r.ok && d.ok) return location.replace(d.url);
+    console.error("customers:", r.status, d.error);
+    say(WHY[r.status] || "הגיליון לא ענה כרגע. אפשר לנסות שוב בעוד דקה, ואם זה חוזר, לספר למירי.");
+  } catch (e) {
+    console.error("customers:", e);
+    say("הגיליון לא ענה כרגע. אפשר לנסות שוב בעוד דקה, ואם זה חוזר, לספר למירי.");
+  }
+})();
+</script>
+</body>
+</html>

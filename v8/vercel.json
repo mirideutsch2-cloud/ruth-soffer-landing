@@ -4,6 +4,9 @@
     { "source": "/admin", "destination": "https://ruth-soffer.pages.dev/admin/", "permanent": false },
     { "source": "/admin/(.*)", "destination": "https://ruth-soffer.pages.dev/admin/$1", "permanent": false }
   ],
+  "rewrites": [
+    { "source": "/api/leads", "destination": "https://ruth-soffer.pages.dev/api/leads" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

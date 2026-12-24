@@ -70,6 +70,18 @@ const RuthImagePreview = createClass({
 });
 CMS.registerWidget("ruthimage", RuthImageControl, RuthImagePreview);
 
+/* "לקוחות" in the side menu: opens Ruth's Google Sheet with the enquiries, through customers.html.
+   Decap has no way to add a menu link of our own, so we copy its last item each time the menu is drawn. */
+new MutationObserver(() => {
+  const item = document.querySelector('a[data-testid="site"]');
+  if (!item || document.querySelector('a[data-testid="customers"]')) return;
+  const li = item.closest("li").cloneNode(true), a = li.querySelector("a");
+  a.classList.remove("sidebar-active"); a.removeAttribute("aria-current");
+  a.dataset.testid = "customers"; a.href = "customers"; a.target = "_blank"; a.rel = "noopener";
+  [...a.childNodes].filter(n => n.nodeType === 3).forEach((n, i) => { n.textContent = i ? "" : "לקוחות"; });
+  item.closest("ul").append(li);
+}).observe(document.body, { childList: true, subtree: true });
+
 CMS.registerPreviewStyle("preview.css");
 CMS.init({
   config: {
