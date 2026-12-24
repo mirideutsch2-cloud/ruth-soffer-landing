@@ -23,8 +23,18 @@
    - `GITHUB_CLIENT_SECRET`
 
    אחר כך: Deployments ← Retry deployment.
-5. רות צריכה חשבון גיטהאב עם הרשאת כתיבה למאגר: Settings ← Collaborators ← Add people.
+5. מי שנכנסת עם גיטהאב צריכה הרשאת כתיבה למאגר: Settings ← Collaborators ← Add people. רות לא צריכה את זה, היא נכנסת עם Google (למטה).
 6. נכנסים ל־`https://<האתר>/admin` ← Login with GitHub.
+
+## כניסה עם Google (בלי חשבון גיטהאב)
+מי שכתובת הגוגל שלו מאושרת נכנס בלחיצה על "התחברות עם Google". הבדיקה נעשית בשרת, בכל בקשה. הכניסה עם גיטהאב ממשיכה לעבוד לידה.
+
+שלושה ערכים ב־Cloudflare: Workers & Pages ← ruth-soffer ← Settings ← Variables and Secrets. אחרי כל שינוי בהם: Deployments ← Retry deployment.
+- `GOOGLE_CLIENT_ID`: ה־Client ID של אפליקציית הכניסה בגוגל (Google Auth Platform ← Clients ← Web application). ב־Authorized redirect URIs: `https://ruth-soffer.pages.dev/api/google/callback`. אין צורך ב־Client secret.
+- `PANEL_EMAILS`: הכתובות שמותר להן להיכנס, עם פסיק ביניהן. זו הרשימה היחידה: מורידים ממנה כתובת, והיא יוצאת גם מפאנל פתוח.
+- `PANEL_GITHUB_TOKEN` (Secret): מפתח גיטהאב מסוג Fine-grained, למאגר הזה בלבד, עם הרשאת Contents: Read and write. הוא נשאר בשרת. החלפה שלו מנתקת את כולן, וצריך להתחבר שוב.
+
+מה אפשר לשמור בכניסה הזאת: רק `content/works.json`, `content/site.json` ותמונות ב־`assets/uploads`. קוד לא. כל שמירה נרשמת ב־commit עם השם שבחשבון הגוגל, בלי כתובת המייל, כי המאגר ציבורי. הכניסה נשמרת 30 יום במכשיר ומתחדשת בכל פתיחה של הפאנל.
 
 ## לקוחות: הפניות מהטופס בגוגל שיטס
 כל פנייה מהטופס נכנסת כשורה בגיליון שבחשבון הגוגל של רות (לשונית "פניות"), והוואטסאפ נפתח כרגיל. כפתור "לקוחות" בתפריט הפאנל פותח את הגיליון. במאגר לא נשמרים שמות, טלפונים או כתובת הגיליון.
@@ -36,7 +46,7 @@
 הכתובת הזאת פרטית: מי שמחזיק בה יכול להוסיף שורות לגיליון. אם שמירה נכשלת, הוואטסאפ נפתח בכל מקרה, השגיאה נרשמת בלוג של Cloudflare, ובלחיצה על "לקוחות" מופיעה הודעה שמסבירה מה חסר.
 
 ## אם עוברים לדומיין משלכם
-מעדכנים את שתי הכתובות ב־OAuth App של גיטהאב לדומיין החדש.
+מעדכנים את שתי הכתובות ב־OAuth App של גיטהאב לדומיין החדש, ומוסיפים בגוגל את `https://<הדומיין>/api/google/callback` ל־Authorized redirect URIs.
 
 
 ## Vercel
