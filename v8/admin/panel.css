@@ -340,7 +340,7 @@ body:has(>.rc){margin:0}
 .rl__say[hidden]{display:none}
 .rl__none{padding:36px 0;color:var(--r-faint);font-size:1.125rem}
 .rl__all{margin:0 0 32px;padding:0;list-style:none;border-top:1px solid var(--r-line)}
-.rl__all li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto auto;align-items:center;gap:10px clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--r-line)}
+.rl__all li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 150px 316px;align-items:center;gap:10px clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--r-line)}
 .rl__all li>:not(.rl__acts,.rl__marks){grid-row:1/3}
 .rl__all b{display:block;font-size:1.375rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .rl__all li span{display:block;color:var(--r-faint);font-size:1.0625rem}
