@@ -80,8 +80,8 @@
   document.body.prepend(door);
 
   const hello = () => { const t = new Date().getHours(); return t >= 5 && t < 12 ? "בוקר טוב," : t < 17 && t >= 12 ? "צהריים טובים," : t < 21 && t >= 17 ? "ערב טוב," : "לילה טוב,"; };
-  const row = (href, icon, name, note, more, out) =>
-    el("a", Object.assign({ className: "rh__row", href }, out ? { target: "_blank", rel: "noopener" } : {}),
+  const row = (href, icon, name, note, more) =>
+    el("a", { className: "rh__row", href },
       el("img", { className: "rh__icon", src: "icons/" + icon + ".svg", alt: "" }),
       el("span", { className: "rh__text" }, el("b", null, name), el("small", null, note)), more || null,
       el("i", { className: "rh__go", "aria-hidden": "true" }));
@@ -100,7 +100,7 @@
           row("#/collections/works/entries/works", "before-after", "תמונות לפני ואחרי", works ? all.length + " עבודות באתר" : missing, minis),
           row("#/collections/site/entries/voices", "whatsapp", "הודעות מלקוחות", site ? (site.voices || []).length + " הודעות באתר" : missing),
           row("#/collections/site/entries/site", "consultation", "מחיר, טקסטים ושאלות", site ? "₪" + (site.settings || {}).price + " לטיפול, " + (site.faq || []).length + " שאלות" : missing),
-          row("customers", "booking", "לקוחות", "הפניות שהגיעו מהאתר", null, true))),
+          row("customers", "booking", "לקוחות", "הפניות שהגיעו מהאתר"))),
       all[0] ? el("a", { className: "rh__view", href: "#/collections/works/entries/works", "aria-label": "התמונה הראשונה באתר. לפתוח את התמונות" },
         window.ruthDisc(el, all[0], url), el("span", { className: "rh__tag" }, "עכשיו באתר")) : "");
   }

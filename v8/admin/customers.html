@@ -10,31 +10,20 @@
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-<!-- Opened by the panel's "לקוחות" button: asks our own server for the address of Ruth's Google Sheet and goes there.
-     No customer details and no address are written in this file. -->
-<main class="rc"><img src="icons/booking.svg" alt=""><h1>לקוחות</h1><p id="say" role="status">פותחת את הגיליון…</p><a class="rp__btn" href="./">חזרה לראשי</a></main>
-<script>
-(async function () {
-  const say = t => { document.getElementById("say").textContent = t; };
-  const WHY = {
-    401: "צריך להתחבר קודם לפאנל, ואז ללחוץ שוב על לקוחות.",
-    403: "לחשבון הזה אין הרשאה לערוך את האתר, ולכן הגיליון לא נפתח.",
-    503: "הגיליון של גוגל עוד לא חובר לאתר."
-  };
-  let token = "";
-  try { token = (JSON.parse(localStorage.getItem("decap-cms-user")) || {}).token || ""; } catch (e) { console.error("customers: could not read the panel sign-in", e); }
-  if (!token) return say(WHY[401]);
-  try {
-    const r = await fetch("/api/leads", { headers: { Authorization: "Bearer " + token } });
-    const d = await r.json();
-    if (r.ok && d.ok) return location.replace(d.url);
-    console.error("customers:", r.status, d.error);
-    say(WHY[r.status] || "הגיליון לא ענה כרגע. אפשר לנסות שוב בעוד דקה, ואם זה חוזר, לספר למירי.");
-  } catch (e) {
-    console.error("customers:", e);
-    say("הגיליון לא ענה כרגע. אפשר לנסות שוב בעוד דקה, ואם זה חוזר, לספר למירי.");
-  }
-})();
-</script>
+<!-- The panel's "לקוחות" screen. No customer details are written in this file: customers.js asks our own server for them,
+     and the server reads them from Ruth's Google Sheet only for someone who is signed in to the panel. -->
+<main class="rc" id="moment">
+  <img src="icons/booking.svg" alt=""><h1>לקוחות</h1><p id="say" role="status">קוראת את הפניות…</p>
+  <div class="rc__acts"><a class="rp__btn" id="instead" target="_blank" rel="noopener" hidden>לפתוח את הגיליון</a><a class="rp__btn" href="./">חזרה לראשי</a></div>
+</main>
+<div class="rl" id="leads" hidden>
+  <header class="rl__bar"><a href="./"><i aria-hidden="true">→</i>חזרה לראשי</a></header>
+  <main class="rp">
+    <div class="rp__head"><h2>לקוחות</h2><p id="count"></p></div>
+    <ul class="rl__all" id="all"></ul>
+    <a class="rp__btn rp__btn--quiet" id="sheet" target="_blank" rel="noopener">לפתוח את הגיליון</a>
+  </main>
+</div>
+<script src="customers.js"></script>
 </body>
 </html>

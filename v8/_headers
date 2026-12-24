@@ -10,6 +10,10 @@
 /admin/*
   Cache-Control: no-cache
 
+# this page shows visitors' names and phones, and needs nothing from outside
+/admin/customers
+  Content-Security-Policy: script-src 'self'; connect-src 'self'
+
 /fonts/*
   Cache-Control: public, max-age=2592000
 

@@ -1,7 +1,9 @@
 // Enquiries from the site's form (Cloudflare Pages function). Nothing is stored here or in the repo:
 //   POST  the form sends { name, phone, kind }, and we pass it to the script in Ruth's Google Sheet, which adds a row.
-//   GET   the admin panel's "לקוחות" button asks for the sheet's address; only someone who can edit the site gets it.
-// Needs LEADS_SCRIPT_URL (a Secret) in the Cloudflare Pages project's variables: the web app address of google-sheet/leads.gs.
+//   GET   for the admin panel's "לקוחות" screen: ?list gives all the enquiries, and without it only the sheet's address.
+//         Only someone who can edit the site gets either.
+// Needs two Secrets in the Cloudflare Pages project's variables: LEADS_SCRIPT_URL, the web app address of google-sheet/leads.gs,
+// and LEADS_READ_KEY, the key that script makes for itself. Without the key nobody can read the enquiries, even with the address.
 // Error logs never include the visitor's details.
 const REPO = "mirideutsch2-cloud/ruth-soffer-landing";   // keep the same as REPO in admin/index.html
 
@@ -53,8 +55,17 @@ export async function onRequestGet({ request, env }) {
 
   if (!env.LEADS_SCRIPT_URL) return fail(503, "LEADS_SCRIPT_URL is not set");
   try {
+    if (new URL(request.url).searchParams.has("list")) {
+      if (!env.LEADS_READ_KEY) return fail(503, "LEADS_READ_KEY is not set");
+      const { leads, url } = await askSheet(env, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "list", key: env.LEADS_READ_KEY.trim() }) });
+      if (!Array.isArray(leads)) throw new Error("the script did not return a list");
+      return json(200, { ok: true, leads, url });
+    }
     const { url } = await askSheet(env);
     if (!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(url)) throw new Error("the script did not return a sheet address");
     return json(200, { ok: true, url });
-  } catch (e) { return fail(502, e.message); }
+  } catch (e) {
+    // "missing details" is how the script answered before it learned to list: Ruth has not pasted the new code yet
+    return fail(/refused: (wrong key|Error: missing details)$/.test(e.message) ? 503 : 502, e.message);
+  }
 }

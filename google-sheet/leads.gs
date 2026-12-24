@@ -1,22 +1,34 @@
 /** @OnlyCurrentDoc */
 // Lives in Ruth's Google Sheet (Extensions > Apps Script), deployed as a web app.
 // Every enquiry from the site's form becomes one row in the tab below, and a mail to the sheet's owner (Ruth).
-// The web app address is private: keep it only in Cloudflare, never in this repo.
+// The admin panel's "לקוחות" screen reads the rows back from here, with a key that this script makes for itself.
+// The web app address and the key are private: keep them only here and in Cloudflare, never in this repo.
 const TAB = "פניות";
 const HEADERS = ["תאריך ושעה", "שם", "טלפון", "טיפול"];
+const KEY = "PANEL_KEY";
 
-// Run this once by hand after pasting the code: Google asks to allow sending mail, and a test mail arrives.
+// Run this once by hand after pasting the code: Google asks to allow sending mail, a test mail arrives,
+// and the panel's key shows in the log below the code (the same key every time).
 // It stays first, so it is the function that the Run button picks.
 function testMail() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty(KEY)) props.setProperty(KEY, (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ""));
+  console.log("המפתח לפאנל:\n" + props.getProperty(KEY));
   sendLeadMail({ name: "בדיקה", phone: "050-0000000", kind: "בדיקת מייל" });
 }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
   let d, dateCell;
   try {
-    lock.waitLock(10000);
     d = JSON.parse(e.postData.contents);
+    if (d.action === "list") return listLeads(d.key);
+  } catch (err) {
+    console.error(err);
+    return answer({ ok: false, error: String(err) });
+  }
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
     if (!d.name || !d.phone || !d.kind) throw new Error("missing details");
     const sheet = leadsTab();
     sheet.appendRow([new Date(), asText(d.name), asText(d.phone), asText(d.kind)]);
@@ -49,6 +61,19 @@ function sendLeadMail(d) {
     "",
     "כל הפניות בגיליון: " + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join("\n"));
+}
+
+// Every enquiry, newest first, only for whoever holds the key (the site's server, after it checked who is signed in to the panel).
+function listLeads(key) {
+  const mine = PropertiesService.getScriptProperties().getProperty(KEY);
+  if (!mine || key !== mine) return answer({ ok: false, error: "wrong key" });
+  const book = SpreadsheetApp.getActiveSpreadsheet(), sheet = book.getSheetByName(TAB);
+  const count = sheet ? sheet.getLastRow() - 1 : 0;
+  const rows = count > 0 ? sheet.getRange(2, 1, count, HEADERS.length).getValues() : [];
+  const leads = rows.filter(r => r.some(v => v !== "")).map(r => ({
+    at: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), name: String(r[1]), phone: String(r[2]), kind: String(r[3])
+  })).reverse();
+  return answer({ ok: true, leads, url: book.getUrl() });
 }
 
 // The admin panel asks where the sheet is. The address opens only for people Ruth shared it with.

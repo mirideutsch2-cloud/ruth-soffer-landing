@@ -19,14 +19,14 @@ const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
 const BRANCH = "main";
 const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
 
-/* "לקוחות" in the side menu: opens Ruth's Google Sheet with the enquiries, through customers.html.
+/* "לקוחות" in the side menu: opens the list of enquiries, customers.html.
    Decap has no way to add a menu link of our own, so we copy its last item each time the menu is drawn. */
 new MutationObserver(() => {
   const item = document.querySelector('a[data-testid="site"]');
   if (!item || document.querySelector('a[data-testid="customers"]')) return;
   const li = item.closest("li").cloneNode(true), a = li.querySelector("a");
   a.classList.remove("sidebar-active"); a.removeAttribute("aria-current");
-  a.dataset.testid = "customers"; a.href = "customers"; a.target = "_blank"; a.rel = "noopener";
+  a.dataset.testid = "customers"; a.href = "customers";
   [...a.childNodes].filter(n => n.nodeType === 3).forEach((n, i) => { n.textContent = i ? "" : "לקוחות"; });
   item.closest("ul").append(li);
 }).observe(document.body, { childList: true, subtree: true });
