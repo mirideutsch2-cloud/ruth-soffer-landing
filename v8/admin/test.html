@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><script>{const q=new URLSearchParams(location.search).get("hour");if(q)Date.prototype.getHours=()=>+q}try{indexedDB.deleteDatabase("localforage")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>תצוגת בדיקה · רות סופר</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<!-- Admin panel (Decap CMS). Ruth signs in with GitHub; every save is a commit to the repo, and Cloudflare Pages redeploys the site.
+     Set REPO below to the GitHub repository ("owner/name"). Sign-in goes through /api/auth and /api/callback (see ADMIN.md). -->
+<script>window.CMS_MANUAL_INIT = true;</script>
+<script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script><!-- pinned: the theme in admin.css relies on this version's class names -->
+<script>
+const REPO = "mirideutsch2-cloud/ruth-soffer-landing";
+const BRANCH = "main";
+const DIR = "v8/";   // the site lives in this folder of the repo (Cloudflare root directory = v8)
+
+/* "לקוחות" in the side menu: opens the list of enquiries, customers.html.
+   Decap has no way to add a menu link of our own, so we copy its last item each time the menu is drawn. */
+new MutationObserver(() => {
+  const item = document.querySelector('a[data-testid="site"]');
+  if (!item || document.querySelector('a[data-testid="customers"]')) return;
+  const li = item.closest("li").cloneNode(true), a = li.querySelector("a");
+  a.classList.remove("sidebar-active"); a.removeAttribute("aria-current");
+  a.dataset.testid = "customers"; a.href = "customers";
+  [...a.childNodes].filter(n => n.nodeType === 3).forEach((n, i) => { n.textContent = i ? "" : "לקוחות"; });
+  item.closest("ul").append(li);
+}).observe(document.body, { childList: true, subtree: true });
+
+</script>
+<script src="../js/photo.js"></script>
+<script src="kit.js"></script>
+<script src="pairs.js"></script>
+<script src="words.js"></script>
+<script src="panel.js"></script>
+<script>
+Promise.all(["works","site"].map(n=>fetch("../content/"+n+".json").then(r=>r.text()))).then(([w,st])=>Promise.all(["b1","b2","b3","b4","b5","l1","l2","l3","l4","l5","w1","w2","w3","w4","w5","w6","w7","w8"].map(n=>fetch("../assets/uploads/"+n+".jpg").then(r=>r.blob()).then(b=>[n+".jpg",{path:"v8/assets/uploads/"+n+".jpg",fileObj:new File([b],n+".jpg"),toString(){return URL.createObjectURL(b)}}]))).then(m=>[w,st,m])).then(([w,st,m])=>{const up={};m.forEach(([k,v])=>up[k]={content:v,path:v.path});window.repoFiles={v8:{content:{"works.json":{content:w,path:"v8/content/works.json"},"site.json":{content:st,path:"v8/content/site.json"}},assets:{uploads:up}}};
+CMS.init({
+  config: {
+    load_config_file: false,
+    logo_url: location.origin + "/assets/logo/name-gold-deep.svg",   // the sign-in page
+    logo: { src: location.origin + "/assets/logo/name-gold-deep.svg", show_in_header: true },
+    locale: "he",
+    backend: { name: "test-repo", _real: "github", repo: REPO, branch: BRANCH, base_url: location.origin, auth_endpoint: "api/auth",
+      commit_messages: { update: "עדכון {{collection}}: {{slug}}", uploadMedia: "העלאת תמונה: {{path}}", deleteMedia: "מחיקת תמונה: {{path}}" } },
+    site_url: location.origin,
+    display_url: location.origin,
+    media_folder: DIR + "assets/uploads",
+    public_folder: "/assets/uploads",
+    collections: [
+      {
+        name: "works", label: "תמונות לפני / אחרי", editor: { preview: false },
+        files: [{
+          name: "works", label: "גלריית העבודות", file: DIR + "content/works.json",
+          fields: [
+            { name: "brows", label: "גבות", widget: "ruthpairs" },
+            { name: "lips", label: "שפתיים", widget: "ruthpairs" }
+          ]
+        }]
+      },
+      {
+        name: "site", label: "תוכן האתר", editor: { preview: false },
+        files: [{
+          name: "site", label: "מחיר, טקסטים ושאלות", file: DIR + "content/site.json",
+          fields: [
+            { name: "settings", label: "מחיר וטלפון", widget: "ruthtexts", parts: [
+              { name: "price", look: "price", label: "מחיר לטיפול", note: "מתעדכן בכל המקומות באתר" },
+              { name: "whatsapp", look: "phone", label: "מספר הוואטסאפ שלך", note: "כל כפתורי הוואטסאפ באתר פותחים שיחה למספר הזה" }
+            ]},
+            { name: "hero", label: "הפתיחה של האתר", widget: "ruthtexts", parts: [
+              { name: "lead", look: "text", label: "משפט הפתיחה" },
+              { name: "lead_strong", look: "strong", label: "הסוף שלו, בהדגשה" }
+            ]},
+            { name: "faq", label: "שאלות ותשובות", widget: "ruthfaq", required: false }
+          ]
+        }, {
+          /* the same file, its own screen: Decap keeps the fields it doesn't show */
+          name: "voices", label: "הודעות מלקוחות", file: DIR + "content/site.json",
+          fields: [
+            { name: "voices", label: "הודעות מלקוחות", widget: "ruthvoices", required: false }
+          ]
+        }]
+      }
+    ]
+  }
+});});
+</script>
+</body>
+</html>

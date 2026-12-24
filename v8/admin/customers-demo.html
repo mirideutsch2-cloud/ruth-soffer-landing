@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>תצוגת בדיקה · לקוחות · רות סופר</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<!-- The panel's "לקוחות" screen. No customer details are written in this file: customers.js asks our own server for them,
+     and the server reads them from Ruth's Google Sheet only for someone who is signed in to the panel. -->
+<main class="rc" id="moment">
+  <img src="icons/booking.svg" alt=""><h1>לקוחות</h1><p id="say" role="status">קוראת את הפניות…</p>
+  <div class="rc__acts"><a class="rp__btn" id="instead" target="_blank" rel="noopener" hidden>לפתוח את הגיליון</a><a class="rp__btn" href="./">חזרה לראשי</a></div>
+</main>
+<div class="rl" id="leads" hidden>
+  <header class="rl__bar"><a href="./"><i aria-hidden="true">→</i>חזרה לראשי</a></header>
+  <main class="rp">
+    <div class="rp__head"><h2>לקוחות</h2><p id="count"></p></div>
+    <div class="rl__pick" id="pick" role="group" aria-label="איזה לקוחות להציג"></div>
+    <p class="rl__say" id="oops" role="alert" hidden></p>
+    <ul class="rl__all" id="all"></ul>
+    <a class="rp__btn rp__btn--quiet" id="sheet" target="_blank" rel="noopener">לפתוח את הגיליון</a>
+  </main>
+</div>
+<script src="demo-data.js"></script>
+<script src="customers.js"></script>
+</body>
+</html>
