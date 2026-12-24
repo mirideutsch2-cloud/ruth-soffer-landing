@@ -199,8 +199,8 @@ mark.tbc{background:none;color:var(--accent);font-size:var(--fs-micro);font-weig
 .form__t{margin-bottom:4px}
 .f{display:grid;gap:6px;border:0;margin:0;padding:0;min-width:0}
 .f label,.f legend{font-size:var(--fs-micro);font-weight:600;color:var(--on-night-dim);padding:0}
-.f input[type=text],.f input[type=tel]{font:inherit;color:var(--on-night);background:transparent;border:0;border-bottom:1px solid rgba(246,242,236,.4);border-radius:0;min-height:52px;padding:6px 0;font-size:var(--fs-lead)}
-.f input[type=tel]{text-align:end}
+.f input[type=text],.f input[type=tel],.f input[type=email]{font:inherit;color:var(--on-night);background:transparent;border:0;border-bottom:1px solid rgba(246,242,236,.4);border-radius:0;min-height:52px;padding:6px 0;font-size:var(--fs-lead)}
+.f input[type=tel],.f input[type=email]{text-align:end}
 .f input::placeholder{color:rgba(246,242,236,.38)}
 .f input:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
 .f input[aria-invalid=true]{border-bottom-color:#D9BC86}
@@ -925,8 +925,8 @@ html:not(.js) .ft__browwrap{--rv:130}
 .cs__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:start}
 .consult--v2 .form{grid-column:auto;background:#FFFDFB;color:var(--ink);border:0;box-shadow:0 60px 120px -60px rgba(0,0,0,.65),0 0 0 1px rgba(217,188,134,.25);
   --on-night:var(--ink);--on-night-dim:var(--ink-dim);--night-line:rgba(138,106,60,.3)}
-.consult--v2 .f input[type=text],.consult--v2 .f input[type=tel]{border-bottom-color:rgba(46,33,26,.55);transition:border-color .3s,box-shadow .3s}
-.consult--v2 .f input[type=text]:focus,.consult--v2 .f input[type=tel]:focus{outline:none;border-bottom-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
+.consult--v2 .f input[type=text],.consult--v2 .f input[type=tel],.consult--v2 .f input[type=email]{border-bottom-color:rgba(46,33,26,.55);transition:border-color .3s,box-shadow .3s}
+.consult--v2 .f input[type=text]:focus,.consult--v2 .f input[type=tel]:focus,.consult--v2 .f input[type=email]:focus{outline:none;border-bottom-color:var(--gold-deep);box-shadow:0 1px 0 var(--gold-deep)}
 .consult--v2 .chipr input:checked+span{background:linear-gradient(135deg,#E2C894,#B08D57);color:var(--accent-ink);border-color:transparent}
 .consult--v2 .f__err{color:#A4462E}
 .consult--v2 .form__done{background:rgba(176,141,87,.1)}
@@ -1294,7 +1294,7 @@ html.has-fsheet .dock,html.has-fsheet .wa{opacity:0;pointer-events:none}
 
 
 /* form on the light card / sheet: readable underline (3:1) and placeholder (4.5:1) */
-.fsheet .f input[type=text],.fsheet .f input[type=tel]{border-bottom-color:rgba(46,33,26,.55)}
+.fsheet .f input[type=text],.fsheet .f input[type=tel],.fsheet .f input[type=email]{border-bottom-color:rgba(46,33,26,.55)}
 .consult--v2 .f input::placeholder,.fsheet .f input::placeholder{color:var(--ink-faint);opacity:1}
 
 /* works: a pair without a 'before' photo shows the 'after' photo whole (design check, 2026-12-22) */

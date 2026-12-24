@@ -289,26 +289,28 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
   /* ---------- form → Google Sheet → thank-you page ---------- */
   const err = (id, on) => { $("#" + id).hidden = !on; };
   /* a fixed field drops its error right away */
-  [["f-name", "e-name"], ["f-phone", "e-phone"], ["f-ok", "e-ok"]].forEach(([f, e]) => {
+  [["f-name", "e-name"], ["f-phone", "e-phone"], ["f-mail", "e-mail"], ["f-ok", "e-ok"]].forEach(([f, e]) => {
     const n = $("#" + f); if (!n) return;
     n.addEventListener(n.type === "checkbox" ? "change" : "input", () => { if (n.getAttribute("aria-invalid") === "true" || !$("#" + e).hidden) { n.removeAttribute("aria-invalid"); err(e, false); } });
   });
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const name = $("#f-name"), phone = $("#f-phone"), ok = $("#f-ok");
+    const name = $("#f-name"), phone = $("#f-phone"), mail = $("#f-mail"), ok = $("#f-ok");
     const digits = phone.value.replace(/\D/g, "");
     const vName = name.value.trim().length > 1, vPhone = /^0\d{8,9}$/.test(digits) || /^972\d{8,9}$/.test(digits), vOk = ok.checked;
     name.setAttribute("aria-invalid", String(!vName)); err("e-name", !vName);
     phone.setAttribute("aria-invalid", String(!vPhone)); err("e-phone", !vPhone);
+    const vMail = !mail.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim());   // optional: empty is fine
+    mail.setAttribute("aria-invalid", String(!vMail)); err("e-mail", !vMail);
     ok.setAttribute("aria-invalid", String(!vOk)); err("e-ok", !vOk);
-    if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vOk) return ok.focus();
+    if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vMail) return mail.focus(); if (!vOk) return ok.focus();
     /* the enquiry becomes a row in Ruth's Google Sheet (functions/api/leads.js), and only a saved one reaches the thank-you page */
     const kinds = { brows: "איפור קבוע לגבות", lips: "איפור קבוע לשפתיים", both: "איפור קבוע לגבות ולשפתיים" };
     const kind = $("input[name=kind]:checked", form).value;
     const go = $(".form__go", form), done = $("#done", form);
     if (go.disabled) return;
     go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = "שולחת…"; done.hidden = true;
-    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), kind: kinds[kind], trap: $("#f-trap").value }) })
+    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), mail: mail.value.trim(), kind: kinds[kind], trap: $("#f-trap").value }) })
       .then(async r => { if (!r.ok) throw new Error(r.status + " " + await r.text()); })
       .then(() => {
         /* the first name and the treatment for the thank-you page (this tab only, never in the URL) */

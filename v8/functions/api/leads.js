@@ -1,9 +1,10 @@
 // Enquiries from the site's form (Cloudflare Pages function). Nothing is stored here or in the repo:
-//   POST  the form sends { name, phone, kind }, and we pass it to the script in Ruth's Google Sheet, which adds a row.
+//   POST  the form sends { name, phone, mail, kind } (mail may be empty), and we pass it to the script in Ruth's Google Sheet, which adds a row.
 //   GET   for the admin panel's "לקוחות" screen: ?list gives all the enquiries, and without it only the sheet's address.
-//         Only someone who can edit the site gets either.
+//   PATCH from the same screen: marks one enquiry in the sheet ("חזרתי אליה", "ליצור קשר שוב", or nothing).
+//         Only someone who can edit the site gets to read or to mark.
 // Needs two Secrets in the Cloudflare Pages project's variables: LEADS_SCRIPT_URL, the web app address of google-sheet/leads.gs,
-// and LEADS_READ_KEY, the key that script makes for itself. Without the key nobody can read the enquiries, even with the address.
+// and LEADS_READ_KEY, the key that script makes for itself. Without the key nobody can read or mark, even with the address.
 // Error logs never include the visitor's details.
 const REPO = "mirideutsch2-cloud/ruth-soffer-landing";   // keep the same as REPO in admin/index.html
 
@@ -31,9 +32,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
   try { d = JSON.parse(raw); } catch (e) { return fail(400, "bad request"); }
   if (d && d.trap) return fail(400, "the robots' trap field was filled");   // the page then offers WhatsApp, so nobody real is lost quietly
   const clean = (v, max) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "";
-  const lead = { name: clean(d && d.name, 80), phone: clean(d && d.phone, 24), kind: clean(d && d.kind, 60) };
+  const lead = { name: clean(d && d.name, 80), phone: clean(d && d.phone, 24), mail: clean(d && d.mail, 120), kind: clean(d && d.kind, 60) };
   const digits = lead.phone.replace(/\D/g, "");
   if (lead.name.length < 2 || !lead.kind || !/^(0|972)\d{8,9}$/.test(digits)) return fail(400, "missing or wrong details");
+  if (lead.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.mail)) return fail(400, "the mail address is not an address");
 
   const saving = askSheet(env, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
   waitUntil(saving.catch(() => {}));   // finish saving even if the visitor closes the page; the error is reported below
@@ -41,7 +43,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   catch (e) { return fail(502, e.message); }
 }
 
-export async function onRequestGet({ request, env }) {
+async function fromPanel({ request, env }) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ")) return fail(401, "not signed in to the panel");
   let repo;
@@ -55,9 +57,16 @@ export async function onRequestGet({ request, env }) {
 
   if (!env.LEADS_SCRIPT_URL) return fail(503, "LEADS_SCRIPT_URL is not set");
   try {
-    if (new URL(request.url).searchParams.has("list")) {
+    const marking = request.method === "PATCH";
+    if (marking || new URL(request.url).searchParams.has("list")) {
       if (!env.LEADS_READ_KEY) return fail(503, "LEADS_READ_KEY is not set");
-      const { leads, url } = await askSheet(env, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "list", key: env.LEADS_READ_KEY.trim() }) });
+      const ask = more => askSheet(env, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...more, key: env.LEADS_READ_KEY.trim() }) });
+      if (marking) {
+        const { at, name, phone, status } = JSON.parse((await request.text()).slice(0, 2000));
+        await ask({ action: "mark", at, name, phone, status });
+        return json(200, { ok: true });
+      }
+      const { leads, url } = await ask({ action: "list" });
       if (!Array.isArray(leads)) throw new Error("the script did not return a list");
       return json(200, { ok: true, leads, url });
     }
@@ -66,6 +75,8 @@ export async function onRequestGet({ request, env }) {
     return json(200, { ok: true, url });
   } catch (e) {
     // "missing details" is how the script answered before it learned to list: Ruth has not pasted the new code yet
-    return fail(/refused: (wrong key|Error: missing details)$/.test(e.message) ? 503 : 502, e.message);
+    if (/refused: Error: (wrong key|missing details)$/.test(e.message)) return fail(503, e.message);
+    return fail(/no such enquiry$/.test(e.message) ? 404 : 502, e.message);
   }
 }
+export const onRequestGet = fromPanel, onRequestPatch = fromPanel;
