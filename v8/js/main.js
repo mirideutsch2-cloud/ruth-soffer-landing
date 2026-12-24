@@ -282,24 +282,13 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     v.src = v.dataset.src; if (!reduced) v.play().catch(() => {});
   }, { rootMargin: "200px" }).observe(v));
 
-  /* ---------- form: saves the enquiry and opens WhatsApp ---------- */
+  /* ---------- form → Google Sheet → thank-you page ---------- */
   const err = (id, on) => { $("#" + id).hidden = !on; };
   /* a fixed field drops its error right away */
   [["f-name", "e-name"], ["f-phone", "e-phone"], ["f-ok", "e-ok"]].forEach(([f, e]) => {
     const n = $("#" + f); if (!n) return;
     n.addEventListener(n.type === "checkbox" ? "change" : "input", () => { if (n.getAttribute("aria-invalid") === "true" || !$("#" + e).hidden) { n.removeAttribute("aria-invalid"); err(e, false); } });
   });
-  /* every enquiry is also saved as a row in Ruth's Google Sheet (functions/api/leads.js).
-     It runs beside WhatsApp and never holds it back; a failed save is reported in the console. */
-  let savedLead = "";
-  const saveLead = lead => {
-    const body = JSON.stringify(lead);
-    if (body === savedLead) return;   /* the same details pressed twice: one row is enough */
-    savedLead = body;
-    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true })
-      .then(async r => { if (!r.ok) throw new Error(r.status + " " + await r.text()); })
-      .catch(e => { savedLead = ""; console.error("the enquiry was not saved to the sheet:", e); });
-  };
   form.addEventListener("submit", e => {
     e.preventDefault();
     const name = $("#f-name"), phone = $("#f-phone"), ok = $("#f-ok");
@@ -309,16 +298,29 @@ document.addEventListener("DOMContentLoaded", () => (window.__ruthCms || Promise
     phone.setAttribute("aria-invalid", String(!vPhone)); err("e-phone", !vPhone);
     err("e-ok", !vOk);
     if (!vName) return name.focus(); if (!vPhone) return phone.focus(); if (!vOk) return ok.focus();
-    /* the details also go to Ruth as a ready WhatsApp message that the visitor sends herself */
+    /* the enquiry becomes a row in Ruth's Google Sheet (functions/api/leads.js), and only a saved one reaches the thank-you page */
     const kinds = { brows: "איפור קבוע לגבות", lips: "איפור קבוע לשפתיים", both: "איפור קבוע לגבות ולשפתיים" };
-    const kind = ($("input[name=kind]:checked", form) || {}).value || "both";
-    const msg = `היי רות, אני ${name.value.trim()}. אשמח לשמוע פרטים על ${kinds[kind] || kinds.both}. הטלפון שלי: ${phone.value.trim()}`;
-    saveLead({ name: name.value.trim(), phone: phone.value.trim(), kind: kinds[kind] || kinds.both });
-    const url = "https://wa.me/" + (window.RUTH_WA_CMS || RUTH_WA) + "?text=" + encodeURIComponent(msg);
-    const done = $("#done", form);
-    if (done) { done.textContent = "נפתחה שיחת וואטסאפ עם הפרטים שלך. נשאר רק ללחוץ שליחה."; done.hidden = false; }
-    const w = window.open(url, "_blank");   /* "noopener" would make open() return null, so cut the link by hand */
-    if (w) w.opener = null; else location.href = url;
+    const kind = $("input[name=kind]:checked", form).value;
+    const go = $(".form__go", form), done = $("#done", form);
+    if (go.disabled) return;
+    go.dataset.label = go.dataset.label || go.textContent; go.disabled = true; go.textContent = "שולחת…"; done.hidden = true;
+    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), kind: kinds[kind] }) })
+      .then(async r => { if (!r.ok) throw new Error(r.status + " " + await r.text()); })
+      .then(() => {
+        /* the first name and the treatment for the thank-you page (this tab only, never in the URL) */
+        try {
+          sessionStorage.setItem("ruthLeadName", name.value.trim().split(/\s+/)[0]);
+          sessionStorage.setItem("ruthLeadKind", kind);
+        } catch (_) {}
+        location.href = "thanks.html";
+      })
+      .catch(e => {
+        console.error("the enquiry was not saved to the sheet:", e);
+        go.disabled = false; go.textContent = go.dataset.label;
+        done.innerHTML = 'הפרטים לא נשלחו. אפשר לנסות שוב, או <a target="_blank" rel="noopener">לכתוב לרות בוואטסאפ</a>.';
+        $("a", done).href = "https://wa.me/" + (window.RUTH_WA_CMS || RUTH_WA) + "?text=" + encodeURIComponent("היי רות, אשמח לשמוע פרטים על איפור קבוע");
+        done.hidden = false;
+      });
   });
   addEventListener("pageshow", e => {
     if (!e.persisted) return;
