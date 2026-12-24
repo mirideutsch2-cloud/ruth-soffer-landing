@@ -886,6 +886,8 @@ html:not(.js) .ft__browwrap{--rv:130}
 .ft--v2 a:not(.pill):hover{color:var(--gold-deep)}
 .ft__base{display:flex;justify-content:space-between;gap:var(--gutter);margin-top:clamp(20px,2.4vw,32px);font-size:var(--fs-micro);color:var(--ink-dim)}
 .ft--v2 .ft__credit{margin:0}
+/* a 44px tap area that takes no extra room in the row */
+.ft--v2 .ft__credit a{margin-block:-12px;color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 @media (max-width:820px){
   .ft__grid{grid-template-columns:minmax(0,1fr)}
   .ft__legal{justify-content:flex-start}
