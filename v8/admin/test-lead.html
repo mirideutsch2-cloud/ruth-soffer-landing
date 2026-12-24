@@ -1,0 +1,9 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>בדיקת שמירה</title>
+<button id="go">לשמור פנייה מומצאת אחת</button><p id="out" role="status">עוד לא נשלח</p>
+<script>
+document.getElementById("go").onclick = async e => {
+  e.target.disabled = true;
+  const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "בדיקה של מירי, אפשר למחוק", phone: "050-0000000", kind: "איפור קבוע לגבות" }) });
+  document.getElementById("out").textContent = r.status + " " + await r.text();
+};
+</script></html>
