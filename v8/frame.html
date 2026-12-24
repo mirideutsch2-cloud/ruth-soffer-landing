@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>frame</title>
+<style>body{margin:0;background:#E9E1D8;display:flex;justify-content:center;gap:24px}iframe{border:0;background:#fff;flex:none}</style><body><script>
+/* ?u=page (one or more, side by side) &w &h; taps for the first page: do0=c<selector> (or do), for the second: do1=... c tap, s scroll to, t type "text" as t<selector>~text, m measure */
+const q=new URLSearchParams(location.search),wait=ms=>new Promise(r=>setTimeout(r,ms)),out=[];
+q.getAll("u").forEach((u,i)=>{const f=document.createElement("iframe");f.width=q.get("w")||390;f.height=q.get("h")||844;f.setAttribute("aria-hidden","true");f.src=u;document.body.append(f);
+f.onload=async()=>{f.onload=null;await wait(2500);const d=()=>f.contentDocument;
+ for(const s of (i?[]:q.getAll("do")).concat(q.getAll("do"+i))){const k=s[0],[sel,text]=s.slice(1).split("~");const n=[...d().querySelectorAll(sel.split("@")[0])][+(sel.split("@")[1]||0)];if(!n){out.push("missing "+sel);continue}
+  if(k=="c")n.click();if(k=="m"){const r=n.getBoundingClientRect();out.push("["+[r.left,r.right,r.top,r.bottom].map(Math.round)+"]")}
+  if(k=="s"){n.scrollIntoView({block:"start",behavior:"instant"})}
+  if(k=="t"){Object.getOwnPropertyDescriptor(f.contentWindow[n.tagName=="TEXTAREA"?"HTMLTextAreaElement":"HTMLInputElement"].prototype,"value").set.call(n,text);n.dispatchEvent(new f.contentWindow.Event("input",{bubbles:true}))}
+  await wait(1200)}
+ const e=d().documentElement;out.push("ready"+i+(e.scrollWidth>e.clientWidth?" OVERFLOW "+e.scrollWidth:""));document.title=out.join(" ")}});
+</script>
