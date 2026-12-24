@@ -2,8 +2,18 @@
   "brows": [
     {
       "cap": "גבות פודרה, תקריב",
-      "before": "/assets/uploads/b3.jpg",
-      "after": "/assets/uploads/b5.jpg"
+      "before": {
+        "src": "/assets/uploads/b3.jpg",
+        "zoom": 1,
+        "x": 50,
+        "y": 75
+      },
+      "after": {
+        "src": "/assets/uploads/b5.jpg",
+        "zoom": 1,
+        "x": 0,
+        "y": 50
+      }
     },
     {
       "cap": "גבות פודרה, מבט מלמעלה",
@@ -17,8 +27,18 @@
     },
     {
       "cap": "גבות בגימור עדין",
-      "before": "",
-      "after": "/assets/uploads/b4.jpg"
+      "before": {
+        "src": "/assets/uploads/b4.jpg",
+        "zoom": 1.02,
+        "x": 0,
+        "y": 40
+      },
+      "after": {
+        "src": "/assets/uploads/b2.jpg",
+        "zoom": 1,
+        "x": 100,
+        "y": 50
+      }
     },
     {
       "cap": "גבות מיד אחרי הטיפול",
